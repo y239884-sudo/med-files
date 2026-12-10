@@ -51,11 +51,10 @@
   .sec{margin:26px 0 0}
   .sec-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
   .sec-badge{
-    width:36px;height:36px;border-radius:12px;display:block;text-align:center;
-    font-size:18px;line-height:34px;overflow:hidden;
-    background:#f1f0eb; background:color-mix(in srgb, var(--accent) 12%, #fff);
-    border:1px solid #e6e2d9; border-color:color-mix(in srgb, var(--accent) 22%, #fff);
+    width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+    background:var(--accent);color:#fff;box-shadow:0 3px 10px color-mix(in srgb, var(--accent) 30%, transparent);
   }
+  .sec-badge svg{width:19px;height:19px}
   .sec-head h2{margin:0;font-size:1.04rem;font-weight:700;color:var(--accent)}
   .sec-head .count{margin-left:auto;font-size:.76rem;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 9px}
 
@@ -132,6 +131,29 @@
   var app = document.getElementById('app');
   var KEY = 'medfiles.opened.v1';
 
+  var ICONS = {
+    user: '<circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c0-3.3 2.9-5.6 6.5-5.6s6.5 2.3 6.5 5.6"/>',
+    heart: '<path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9z"/>',
+    bolt: '<path d="M13 3 5 14h5l-1 7 8-11h-5l1-7z"/>',
+    target: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/>',
+    search: '<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',
+    dna: '<path d="M7 4c0 6 10 10 10 16"/><path d="M17 4c0 6-10 10-10 16"/><path d="M9 7.5h6M9 16.5h6"/>',
+    sprout: '<path d="M12 20v-6.5"/><path d="M12 13.5c0-3 2-5 5-5 0 3-2 5-5 5z"/><path d="M12 15.5c0-2.5-1.7-4-4-4 0 2.5 1.7 4 4 4z"/>',
+    layers: '<path d="m12 4 8 4-8 4-8-4 8-4z"/><path d="m4 12 8 4 8-4"/><path d="m4 16 8 4 8-4"/>',
+    eyeoff: '<path d="M4 4l16 16"/><path d="M9.6 7a9.6 9.6 0 0 1 2.4-.3c6 0 9.5 5.3 9.5 5.3a17 17 0 0 1-3.3 3.8"/><path d="M6.2 8.4A17 17 0 0 0 2.5 12S6 17.3 12 17.3c1 0 1.9-.2 2.7-.5"/>',
+    bulb: '<path d="M9.5 17.5h5"/><path d="M10.5 20.5h3"/><path d="M12 3.5a6 6 0 0 0-3.4 10.9v3.1h6.8v-3.1A6 6 0 0 0 12 3.5z"/>',
+    chat: '<path d="M4.5 5.5h15v9.5h-9l-6 4.5V5.5z"/><path d="M12 7.8v4.9M9.6 10.2h4.9"/>',
+    shield: '<path d="M12 3.5l6.8 2.9v5.5c0 4.4-2.9 7.4-6.8 8.6-3.9-1.2-6.8-4.2-6.8-8.6V6.4L12 3.5z"/>',
+    drop: '<path d="M12 3.5s5.8 6.1 5.8 9.8a5.8 5.8 0 0 1-11.6 0C6.2 9.6 12 3.5 12 3.5z"/>',
+    pulse: '<path d="M3 12h3.6l2.4-6 4 12L15.6 12H21"/>'
+  };
+
+  function icon(name) {
+    var body = ICONS[name] || ICONS.user;
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+           'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+  }
+
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
@@ -168,7 +190,7 @@
       var accent = sec.accent || '#0f5f5a';
       html += '<section class="sec" style="--accent:' + esc(accent) + '">' +
               '<div class="sec-head">' +
-                '<span class="sec-badge" aria-hidden="true">' + esc(sec.icon || '•') + '</span>' +
+                '<span class="sec-badge">' + icon(sec.icon) + '</span>' +
                 '<h2>' + esc(sec.title) + '</h2>' +
                 '<span class="count">' + sec.items.length + ' files</span>' +
               '</div><div class="grid">';
@@ -177,7 +199,7 @@
         var ts = opened[it.file];
         if (ts) seen++;
         html += '<a class="card' + (ts ? ' is-opened' : '') + '" href="' + encodeURI(it.file) + '" data-file="' + esc(it.file) + '">' +
-                  '<span class="ico" aria-hidden="true">' + esc(it.icon || '📄') + '</span>' +
+                  '<span class="ico">' + icon(it.icon) + '</span>' +
                   '<span class="body">' +
                     '<span class="t">' + esc(it.title) + '</span>' +
                     '<span class="d">' + esc(it.desc || '') + '</span>' +
