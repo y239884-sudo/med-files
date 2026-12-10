@@ -1,30 +1,34 @@
 {
-  "site": { "name": "ملفات الطب", "tagline": "ملفات تفاعلية للمراجعة والتحصيل" },
+  "site": { "name": "ملفات الطب", "tagline": "Interactive study files" },
   "sections": [
     {
       "id": "psychology",
-      "title": "علم النفس",
+      "title": "Psychology",
+      "icon": "🧠",
+      "accent": "#5b5bd6",
       "items": [
-        { "file": "Personality_Psychology_Interactive.html", "title": "الشخصية", "desc": "نظريات الشخصية ومحاورها في محاضرة تفاعلية" },
-        { "file": "Emotion_Module_Interactive.html", "title": "الانفعالات", "desc": "مكونات الانفعال ونظرياته مع أسئلة تفاعلية" },
-        { "file": "Psychology_of_Stress_Interactive.html", "title": "الضغط النفسي", "desc": "مصادر الضغط واستجابات الجسم والنفس له" },
-        { "file": "Psychology_of_Motivation_Interactive.html", "title": "الدافعية", "desc": "نظريات الدافعية والحوافز وعلاقتها بالسلوك" },
-        { "file": "Psychology_of_Attention_Interactive.html", "title": "الانتباه", "desc": "أنواع الانتباه وخصائصه وتجاربه التفاعلية" },
-        { "file": "Biological_Bases_of_Behavior_Interactive.html", "title": "الأسس البيولوجية للسلوك", "desc": "الجهاز العصبي والغدد وأثرها على السلوك" },
-        { "file": "Developmental_Psychology_Interactive.html", "title": "علم نفس النمو", "desc": "مراحل النمو من الحمل حتى المراهقة" },
-        { "file": "Constructing_Reality_Interactive.html", "title": "بناء الواقع", "desc": "كيف يبني المخ إدراكنا للعالم من حولنا" },
-        { "file": "Sensory_Deprivation_Interactive.html", "title": "الحرمان الحسي", "desc": "أثر غياب الحواس على الإدراك والسلوك" },
-        { "file": "Thinking_Interactive.html", "title": "التفكير", "desc": "أنواع التفكير وحل المشكلات والتفكير الإبداعي" },
-        { "file": "Doctor_Patient_Relationship_Interactive.html", "title": "علاقة الطبيب بالمريض", "desc": "مهارات التواصل وبناء الثقة مع المريض" },
-        { "file": "Frustration_Defense_Mechanisms_Interactive.html", "title": "الإحباط وميكانيزمات الدفاع", "desc": "ردود الفعل النفسية للمرضى وطرق التعامل معها" }
+        { "file": "Personality_Psychology_Interactive.html", "title": "Psychology of Personality", "desc": "Theories of personality and their dimensions", "icon": "🎭" },
+        { "file": "Emotion_Module_Interactive.html", "title": "Emotion Module", "desc": "Components and theories of emotion, with practice questions", "icon": "💗" },
+        { "file": "Psychology_of_Stress_Interactive.html", "title": "Psychology of Stress", "desc": "Sources of stress and how body and mind respond", "icon": "⚡" },
+        { "file": "Psychology_of_Motivation_Interactive.html", "title": "Psychology of Motivation", "desc": "Theories of motivation, incentives and behaviour", "icon": "🎯" },
+        { "file": "Psychology_of_Attention_Interactive.html", "title": "The Psychology of Attention", "desc": "Types and properties of attention, with interactive tests", "icon": "🔍" },
+        { "file": "Biological_Bases_of_Behavior_Interactive.html", "title": "Biological Bases of Behavior", "desc": "Nervous system and glands, and their effect on behaviour", "icon": "🧬" },
+        { "file": "Developmental_Psychology_Interactive.html", "title": "Developmental Psychology", "desc": "Development from conception to adolescence", "icon": "🌱" },
+        { "file": "Constructing_Reality_Interactive.html", "title": "Constructing Reality", "desc": "How the brain builds our perception of the world", "icon": "🧩" },
+        { "file": "Sensory_Deprivation_Interactive.html", "title": "Sensory Deprivation", "desc": "What losing the senses does to perception and behaviour", "icon": "👁️" },
+        { "file": "Thinking_Interactive.html", "title": "Thinking", "desc": "Types of thinking, problem solving and creativity", "icon": "💡" },
+        { "file": "Doctor_Patient_Relationship_Interactive.html", "title": "Doctor-Patient Relationship", "desc": "Communication skills and building trust with patients", "icon": "🩺" },
+        { "file": "Frustration_Defense_Mechanisms_Interactive.html", "title": "Frustration & Defense Mechanisms", "desc": "Patients' psychological reactions and how to handle them", "icon": "🛡️" }
       ]
     },
     {
       "id": "physiology",
-      "title": "الفسيولوجي",
+      "title": "Physiology",
+      "icon": "🫀",
+      "accent": "#0e7c66",
       "items": [
-        { "file": "Renal_Physiology_MCQs_Interactive.html", "title": "أسئلة الكُلى", "desc": "بنك أسئلة تفاعلي على منهج الكُلى بالإجابات" },
-        { "file": "Physiology_CVS_QA_Interactive.html", "title": "أسئلة القلب والأوعية", "desc": "بنك أسئلة تفاعلي على القلب والأوعية بالإجابات" }
+        { "file": "Renal_Physiology_MCQs_Interactive.html", "title": "Renal Physiology MCQs", "desc": "Interactive question bank on renal physiology, with answers", "icon": "🫘" },
+        { "file": "Physiology_CVS_QA_Interactive.html", "title": "Physiology CVS Q&A", "desc": "Interactive question bank on cardiovascular physiology, with answers", "icon": "🫀" }
       ]
     }
   ]
