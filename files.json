@@ -1,0 +1,31 @@
+{
+  "site": { "name": "ملفات الطب", "tagline": "ملفات تفاعلية للمراجعة والتحصيل" },
+  "sections": [
+    {
+      "id": "psychology",
+      "title": "علم النفس",
+      "items": [
+        { "file": "Personality_Psychology_Interactive.html", "title": "الشخصية", "desc": "نظريات الشخصية ومحاورها في محاضرة تفاعلية" },
+        { "file": "Emotion_Module_Interactive.html", "title": "الانفعالات", "desc": "مكونات الانفعال ونظرياته مع أسئلة تفاعلية" },
+        { "file": "Psychology_of_Stress_Interactive.html", "title": "الضغط النفسي", "desc": "مصادر الضغط واستجابات الجسم والنفس له" },
+        { "file": "Psychology_of_Motivation_Interactive.html", "title": "الدافعية", "desc": "نظريات الدافعية والحوافز وعلاقتها بالسلوك" },
+        { "file": "Psychology_of_Attention_Interactive.html", "title": "الانتباه", "desc": "أنواع الانتباه وخصائصه وتجاربه التفاعلية" },
+        { "file": "Biological_Bases_of_Behavior_Interactive.html", "title": "الأسس البيولوجية للسلوك", "desc": "الجهاز العصبي والغدد وأثرها على السلوك" },
+        { "file": "Developmental_Psychology_Interactive.html", "title": "علم نفس النمو", "desc": "مراحل النمو من الحمل حتى المراهقة" },
+        { "file": "Constructing_Reality_Interactive.html", "title": "بناء الواقع", "desc": "كيف يبني المخ إدراكنا للعالم من حولنا" },
+        { "file": "Sensory_Deprivation_Interactive.html", "title": "الحرمان الحسي", "desc": "أثر غياب الحواس على الإدراك والسلوك" },
+        { "file": "Thinking_Interactive.html", "title": "التفكير", "desc": "أنواع التفكير وحل المشكلات والتفكير الإبداعي" },
+        { "file": "Doctor_Patient_Relationship_Interactive.html", "title": "علاقة الطبيب بالمريض", "desc": "مهارات التواصل وبناء الثقة مع المريض" },
+        { "file": "Frustration_Defense_Mechanisms_Interactive.html", "title": "الإحباط وميكانيزمات الدفاع", "desc": "ردود الفعل النفسية للمرضى وطرق التعامل معها" }
+      ]
+    },
+    {
+      "id": "physiology",
+      "title": "الفسيولوجي",
+      "items": [
+        { "file": "Renal_Physiology_MCQs_Interactive.html", "title": "أسئلة الكُلى", "desc": "بنك أسئلة تفاعلي على منهج الكُلى بالإجابات" },
+        { "file": "Physiology_CVS_QA_Interactive.html", "title": "أسئلة القلب والأوعية", "desc": "بنك أسئلة تفاعلي على القلب والأوعية بالإجابات" }
+      ]
+    }
+  ]
+}
