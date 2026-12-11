@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="medicosis-version" content="20261212v">
+<meta name="medicosis-version" content="20261212v2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -732,7 +732,7 @@ footer{margin-bottom:0!important}
   function newItems() {
     var now = Date.now(), out = [];
     (NEWS || []).forEach(function (n) {
-      if (!n || !n.file || n.notice === false) return;
+      if (!n || !n.file) return;
       var at = new Date(n.at).getTime();
       if (!isFinite(at)) return;
       var days = (n.days > 0 ? n.days : NEW_DAYS);
@@ -743,9 +743,8 @@ footer{margin-bottom:0!important}
     return out;
   }
   function newFor(file) {
-    var hit = null;
-    newItems().forEach(function (n) { if (n.file === file) hit = n; });
-    return hit;
+    var list = newItems();
+    return (list.length && list[0].file === file) ? list[0] : null;
   }
   function isDismissed(file) { try { return localStorage.getItem('med-new-x:' + file) === '1'; } catch (e) { return false; } }
   function dismissNew(file) { try { localStorage.setItem('med-new-x:' + file, '1'); } catch (e) {} }
@@ -991,7 +990,7 @@ footer{margin-bottom:0!important}
   window.addEventListener('hashchange', route);
 
   Promise.all([
-    fetch('files.json?v=4', { cache: 'no-cache' }).then(function (r) {
+    fetch('files.json?v=5', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
     }),
     fetch('news.json?t=' + Date.now(), { cache: 'no-store' })
