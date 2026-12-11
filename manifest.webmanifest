@@ -1,6 +1,6 @@
 {
-  "name": "Studiosis",
-  "short_name": "Studiosis",
+  "name": "Medicosis",
+  "short_name": "Medicosis",
   "description": "Your medical study library",
   "lang": "ar",
   "dir": "rtl",
@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#f7f6f2",
-  "theme_color": "#0f5f5a",
+  "background_color": "#f4f5f8",
+  "theme_color": "#0b1220",
   "icons": [
     {
       "src": "icon.svg",
