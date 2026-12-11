@@ -29,7 +29,14 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);paddi
 #me{position:fixed;bottom:4px;left:50%;transform:translateX(-50%);font-size:11px;background:#f6c90e;color:#222;padding:1px 8px;border-radius:8px;z-index:24;font-weight:700}
 footer{text-align:center;color:var(--mu);padding:20px}.hide{display:none!important}svg text{fill:var(--tx);font:12px system-ui}
 @media print{#nav,#tools,.fl,#pb,.btn,.o{display:none!important}.o.ok,.o.no{display:block}.sec{display:block!important}.e{display:block!important}.fc div{display:block!important;background:none;color:#000}#me{display:block}}
-</style></head><body><div id="pb"></div>
+</style><style id="tabcap">@media (min-width:700px){
+  html{background:#eceae2}
+  body{max-width:560px;margin-left:auto;margin-right:auto;
+    box-shadow:0 0 0 1px rgba(15,40,50,.05),0 0 60px rgba(15,40,50,.07)}
+  #prog{max-width:560px}
+
+}</style>
+</head><body><div id="pb"></div>
 <div class="hero"><h1>Constructing Reality</h1><div>The Mechanics of Human Perception</div><span class="chip">Perception</span><span class="chip">Gestalt</span><span class="chip">Depth</span><span class="chip">Illusion vs Hallucination</span><br><span class="badge">Prepared by Yahya Ali</span><br><button class="btn" id="go">Start learning ▶</button></div>
 <div id="nav"></div><div id="tools"><input id="s" placeholder="🔍 Search..."><button class="btn" id="th">🌓</button><button class="btn" onclick="window.print()">🖨️</button></div>
 <div id="app"></div><button class="fl" id="pv">‹</button><button class="fl" id="nx">›</button><div id="me">Yahya Ali</div><footer>Prepared by Yahya Ali · Works offline</footer>
