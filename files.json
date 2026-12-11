@@ -8,13 +8,13 @@
       "id": "psychology",
       "title": "Psychology",
       "icon": "bulb",
-      "accent": "#2563eb",
+      "accent": "#6366f1",
       "subjects": [
         {
           "id": "psychology",
           "title": "Psychology",
           "icon": "bulb",
-          "accent": "#2563eb",
+          "accent": "#6366f1",
           "items": [
             {
               "file": "Personality_Psychology_Interactive.html",
@@ -129,7 +129,7 @@
           "id": "biochemistry",
           "title": "Biochemistry",
           "icon": "flask",
-          "accent": "#d97706",
+          "accent": "#f59e0b",
           "items": [
             {
               "file": "Biochemistry_CVS_Interactive.html",
@@ -146,13 +146,13 @@
       "id": "renal",
       "title": "Renal",
       "icon": "drop",
-      "accent": "#0891b2",
+      "accent": "#0ea5e9",
       "subjects": [
         {
           "id": "physiology",
           "title": "Physiology",
           "icon": "drop",
-          "accent": "#0891b2",
+          "accent": "#0ea5e9",
           "items": [
             {
               "file": "Renal_Physiology_MCQs_Interactive.html",
