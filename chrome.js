@@ -27,6 +27,7 @@
     + 'box-shadow:0 24px 50px rgba(10,42,38,.28);padding:14px;color:#172033}'
     + '.cl-panel[hidden]{display:none}'
     + '.cl-panel h4{margin:0 0 2px;font:800 14px/1.2 "Segoe UI",system-ui,sans-serif;color:' + GREEN + '}'
+    + '.cl-panel .cl-empty{margin:2px 2px 6px;font:600 12.5px/1.55 "Segoe UI",system-ui,sans-serif;color:#6b7280}'
     + '.cl-panel .sub{display:block;font:600 11.5px/1.3 "Segoe UI",system-ui,sans-serif;color:#8a8f98;margin-bottom:11px}'
     + '.cl-row{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid rgba(15,59,54,.12);'
     + 'border-radius:12px;padding:10px 11px;margin-bottom:8px;text-decoration:none;color:inherit;'
@@ -59,13 +60,18 @@
   }
 
   var news = null, panel = null, bell = null;
+  /* every file that was already on the site when the baseline was set counts as seen,
+     on every device, so the bell starts at zero and nothing carries NEW until a real addition */
+  var BASE = 0;
 
   function seenAt() { try { return +(localStorage.getItem(SEEN) || 0); } catch (e) { return 0; } }
   function markSeen() { try { localStorage.setItem(SEEN, String(Date.now())); } catch (e) {} }
 
+  function isFresh(n) { return new Date(n.at).getTime() > BASE; }
+
   function unread() {
     if (!news) return 0;
-    var t = seenAt();
+    var t = Math.max(seenAt(), BASE);
     return news.filter(function (n) { return new Date(n.at).getTime() > t; }).length;
   }
 
@@ -91,7 +97,13 @@
 
   function paintPanel() {
     if (!panel || !news) return;
-    var rows = news.slice(0, 12).map(function (n) {
+    var fresh = news.filter(isFresh);
+    if (!fresh.length) {
+      panel.innerHTML = '<h4>Recent additions</h4><span class="sub">Nothing new yet</span>'
+        + '<p class="cl-empty">New files will appear here as they are added.</p>';
+      return;
+    }
+    var rows = fresh.slice(0, 12).map(function (n) {
       return '<a class="cl-row" href="' + n.file + '">'
         + '<span class="cl-ico">' + BELL + '</span>'
         + '<span class="cl-txt"><span class="cl-t">' + n.title + '</span>'
@@ -149,7 +161,10 @@
     if (!news) return;
     var recent = {};
     var cutoff = Date.now() - 7 * 864e5;
-    news.forEach(function (n) { if (new Date(n.at).getTime() > cutoff) recent[n.file] = 1; });
+    news.forEach(function (n) {
+      var t = new Date(n.at).getTime();
+      if (t > BASE && t > cutoff) recent[n.file] = 1;
+    });
     var links = document.querySelectorAll('a[href]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i], f = (a.getAttribute('href') || '').split('/').pop().split('?')[0];
@@ -169,6 +184,7 @@
     fetch('news.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
+        BASE = (d && d.base) ? new Date(d.base).getTime() : 0;
         news = (d && d.items) || [];
         news.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
         syncCount(); markNew();
