@@ -595,6 +595,29 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', widen);
     else widen();
   })();
+  /* keep the floating chips from covering page text at the end of the document */
+  (function () {
+    function reserve() {
+      var vh = window.innerHeight, need = 0;
+      var chips = [document.getElementById('credit'), document.querySelector('.askai')];
+      for (var i = 0; i < chips.length; i++) {
+        var c = chips[i];
+        if (!c) continue;
+        if (getComputedStyle(c).position !== 'fixed') continue;
+        var r = c.getBoundingClientRect();
+        if (!r.height) continue;
+        need = Math.max(need, vh - r.top);
+      }
+      if (need > 0) document.body.style.paddingBottom = Math.round(need + 16) + 'px';
+    }
+    function go() { reserve(); setTimeout(reserve, 400); setTimeout(reserve, 1500); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go);
+    else go();
+    window.addEventListener('load', reserve);
+    window.addEventListener('resize', reserve);
+    window.addEventListener('orientationchange', reserve);
+  })();
+
   /* mark pages that carry prev/next arrows so the text keeps clear of them */
   (function () {
     function mark() {
