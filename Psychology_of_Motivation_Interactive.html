@@ -101,6 +101,14 @@ footer .by{font-size:22px;font-weight:800;color:var(--purple)}
 .navbtns button[disabled]{opacity:.35;cursor:default}
 .signature{position:fixed;right:10px;bottom:10px;z-index:95;background:#ffd23f;color:#3a2a00;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
 
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .opt{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+}
 @media print{
   .tabbar,.hero .btn,.navbtns,#progress,.score{display:none!important}
   .sec{display:block!important;page-break-inside:avoid}
@@ -108,14 +116,6 @@ footer .by{font-size:22px;font-weight:800;color:var(--purple)}
   .signature{position:fixed;right:8px;bottom:8px}
 }
 </style>
-<style id="tabcap">@media (min-width:700px){
-  html{background:#eceae2}
-  body{max-width:560px;margin-left:auto;margin-right:auto;
-    box-shadow:0 0 0 1px rgba(15,40,50,.05),0 0 60px rgba(15,40,50,.07)}
-  #prog{max-width:560px}
-  .signature{right:calc(50vw - 280px + 10px)!important}
-  .signature{right:calc(50vw - 280px + 8px)!important}
-}</style>
 </head>
 <body>
 <div id="progress"></div>
