@@ -40,7 +40,7 @@
   box.innerHTML = '<a id="askaiGo" href="https://chatgpt.com/" target="_blank" rel="noopener">' + MARK
     + '<span class="lbl">Ask <b>ChatGPT</b></span></a>'
     + '<button id="askaiCopy" type="button" title="Copy the question" aria-label="Copy the question">' + COPY + '</button>'
-    + '<span class="cpmsg" role="status">Copied - paste it in ChatGPT</span>';
+    + '<span class="cpmsg" role="status">On its way - paste if ChatGPT is empty</span>';
   document.body.appendChild(box);
 
   var go = document.getElementById('askaiGo'), cp = document.getElementById('askaiCopy');
@@ -66,12 +66,32 @@
     for (var i = 0; i < junk.length; i++) { if (junk[i].parentNode) junk[i].parentNode.removeChild(junk[i]); }
     return { name: sec.getAttribute('data-title') || '', text: c.innerText || c.textContent || '' };
   }
+  /* the question card the reader is standing at: nearest the middle of the screen */
+  function cardAtMiddle() {
+    var cands = document.querySelectorAll('.wq.card, .card, .q, details');
+    var mid = (window.innerHeight || 800) / 2, best = null, bestD = 1e9;
+    for (var i = 0; i < cands.length; i++) {
+      var r = cands[i].getBoundingClientRect();
+      if (r.height < 40 || r.bottom < 0 || r.top > (window.innerHeight || 800)) continue;
+      var d = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (d < bestD) { bestD = d; best = cands[i]; }
+    }
+    return best;
+  }
   function passage() {
     var sel = '';
     try { sel = String(window.getSelection ? window.getSelection().toString() : ''); } catch (e) {}
     sel = clean(sel);
-    if (sel.length > 3) return { text: trim(sel, 1400), fromSelection: true };
-    return { text: trim(section().text, 1400), fromSelection: false };
+    if (sel.length > 3) return { text: trim(sel, 900), fromSelection: true };
+    var card = cardAtMiddle();
+    if (card) {
+      var c = card.cloneNode(true);
+      var junk = c.querySelectorAll('button,.bt,.askai,.toolbar');
+      for (var i = 0; i < junk.length; i++) { if (junk[i].parentNode) junk[i].parentNode.removeChild(junk[i]); }
+      var t = clean(c.innerText || c.textContent || '');
+      if (t.length > 40) return { text: trim(t, 950), fromSelection: false, card: true };
+    }
+    return { text: trim(section().text, 900), fromSelection: false };
   }
   function question() {
     var h1 = document.querySelector('h1');
@@ -80,7 +100,9 @@
     var out = 'I am a second-year medical student at Al-Azhar University.\n';
     out += 'Lecture: "' + lecture + '"' + (sec ? ' | Section: ' + sec : '') + '\n\n';
     if (p.text) {
-      out += (p.fromSelection ? 'The passage I selected:\n' : 'The section I am reading:\n');
+      out += (p.fromSelection ? 'The passage I selected:\n'
+            : p.card ? 'The question I am looking at, with its answer:\n'
+            : 'The section I am reading:\n');
       out += '"' + p.text + '"\n\n';
     }
     out += 'My question: ' + QUESTION;
