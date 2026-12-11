@@ -51,7 +51,15 @@ details{margin:6px 0}#nm{position:fixed;left:8px;bottom:calc(8px + env(safe-area
 footer{text-align:center;color:var(--mu);padding:16px;font-size:14px}
 @media(max-width:520px){.fc{width:calc(100% - 8px)}.hero h1{font-size:23px}}
 @media print{#bar,#nv,.zc,.tools,#sc,.done input,#pg{display:none!important}.sec{display:block!important;page-break-after:always}.rc .pt{filter:none}.q .ex{display:block}.mmw{overflow:visible}.fc .bk{display:block}#nm{position:fixed}}
-</style></head><body>
+</style><style id="tabcap">@media (min-width:700px){
+  html{background:#eceae2}
+  body{max-width:560px;margin-left:auto;margin-right:auto;
+    box-shadow:0 0 0 1px rgba(15,40,50,.05),0 0 60px rgba(15,40,50,.07)}
+  #prog{max-width:560px}
+  #nm{left:calc(50vw - 280px + 8px)!important}
+  #nv{right:calc(50vw - 280px + 10px)!important}
+}</style>
+</head><body>
 <div id="pg"></div>
 <div id="bar"><div id="tabs"></div><div class="tools"><button id="tm">🌙 Mode</button><button id="rc">🙈 Recall mode</button><button id="pr">🖨 Print</button><input id="sq" placeholder="Search… بحث"></div></div>
 <div class="wrap" id="app"></div>
