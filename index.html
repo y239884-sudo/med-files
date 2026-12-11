@@ -126,19 +126,28 @@
   .fcontact svg{width:14px;height:14px}
   .fcontact a:hover{color:var(--yellow)}
   /* home module cards: white surfaces, teal marks, yellow action */
-  .mods:not(.sub) .mod{background:#fff;border-color:#e7e3d6;box-shadow:0 2px 4px rgba(15,59,54,.05),0 14px 30px rgba(15,59,54,.07)}
-  .mods:not(.sub) .mod::before{background:
+  .mod{background:#fff;border-color:#e7e3d6;box-shadow:0 2px 4px rgba(15,59,54,.05),0 14px 30px rgba(15,59,54,.07)}
+  .mod::before{background:
       radial-gradient(120% 130% at 88% 0%,rgba(248,192,32,.10),transparent 62%),
       linear-gradient(160deg,#ffffff,#fbfaf4 62%)}
-  .mods:not(.sub) .mod-t{color:#0a2a26}
-  .mods:not(.sub) .mod-sub{color:#6f6a5c}
-  .mods:not(.sub) .mod-glyph{color:#0f3b36;opacity:.09}
-  .mods:not(.sub) .mod-ico{color:#fff;background:linear-gradient(145deg,#12453d,#0f3b36);
+  .mod-t{color:#0a2a26}
+  .mod-sub{color:#6f6a5c}
+  .mod-glyph{color:#0f3b36;opacity:.09}
+  .mod-ico{color:#fff;background:linear-gradient(145deg,#12453d,#0f3b36);
     box-shadow:0 8px 18px rgba(15,59,54,.24)}
-  .mods:not(.sub) .pill{color:#0f3b36;background:rgba(15,59,54,.06);border:1px solid rgba(15,59,54,.12)}
-  .mods:not(.sub) .mod-open{color:#0f3b36;opacity:.7}
-  .mods:not(.sub) .mod:hover{border-color:rgba(15,59,54,.35)}
+  .pill{color:#0f3b36;background:rgba(15,59,54,.06);border:1px solid rgba(15,59,54,.12)}
+  .mod-open{color:#0f3b36;opacity:.7}
+  .mod:hover{border-color:rgba(15,59,54,.35)}
   .mods.sub .mod{min-height:0;padding:15px 16px;border-radius:var(--r-md)}
+  .mods.sub .mod-ico{color:color-mix(in srgb,var(--accent) 60%,#0a2a26);
+    background:color-mix(in srgb,var(--accent) 12%,#fff);
+    border:1px solid color-mix(in srgb,var(--accent) 24%,#fff);box-shadow:none}
+  .mods.sub .mod::before{background:
+      radial-gradient(120% 130% at 92% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 60%),
+      linear-gradient(160deg,#fff,#fbfaf4 62%)}
+  .mods.sub .pill{color:color-mix(in srgb,var(--accent) 62%,#0a2a26);
+    background:color-mix(in srgb,var(--accent) 9%,#fff);
+    border:1px solid color-mix(in srgb,var(--accent) 20%,#fff)}
   .mods.sub .mod-ico{width:40px;height:40px;border-radius:13px}
   .mods.sub .mod-ico svg{width:19px;height:19px}
   .mods.sub .mod-t{font-size:1.02rem}
