@@ -796,6 +796,13 @@
       if (dupes >= 2) {
         var bell = ownRow && ownRow.querySelector('.cl-bell');
         if (bell) row.insertBefore(bell, tb.querySelector('#yn-theme'));
+        /* chrome.js adds the bell after this runs: move it up when it appears */
+        [300, 900, 1800, 3000].forEach(function (t) {
+          setTimeout(function () {
+            var b = document.querySelector('.cl-bell');
+            if (b && !document.querySelector('#topbar .cl-bell')) row.insertBefore(b, tb.querySelector('#yn-theme'));
+          }, t);
+        });
         if (ownRow) ownRow.style.setProperty('display', 'none', 'important');
         if (!ownHdr.querySelector('h1,h2,h3') && !(ownHdr.innerText || '').replace(/\s/g, '')) {
           ownHdr.style.setProperty('display', 'none', 'important');
