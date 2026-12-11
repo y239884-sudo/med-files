@@ -208,8 +208,11 @@
 
   .note{margin:30px 0 0;padding:13px 15px;border-radius:var(--r-md);background:#f1eee4;
     color:#403c31;font-size:.81rem;border:1px solid #e9e4d6}
-  footer{margin:26px -16px -48px;padding:22px 16px 26px;background:#0a2a26;color:rgba(255,253,246,.6);
+  footer{position:relative;margin:26px 0 -48px;padding:22px 16px 26px;color:rgba(255,253,246,.6);
     font-size:.72rem;text-align:center;line-height:1.8}
+  footer::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;
+    transform:translateX(-50%);background:#0a2a26;z-index:-1}
+  footer>*{position:relative}
   footer b{color:var(--ink-2);font-weight:650}
   .err{padding:16px;border-radius:14px;background:#fff1f2;color:#881337;border:1px solid #fecdd3}
   .skeleton{height:132px;border-radius:var(--r-lg);
