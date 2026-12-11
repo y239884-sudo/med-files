@@ -76,7 +76,9 @@
 
   function unread() {
     if (!news) return 0;
-    var t = Math.max(seenAt(), BASE);
+    var s = seenAt();
+    if (!s) return 0;                    /* never opened the panel on this device: no badge */
+    var t = Math.max(s, BASE);
     return news.filter(function (n) { return new Date(n.at).getTime() > t; }).length;
   }
 
