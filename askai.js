@@ -649,6 +649,8 @@
       '#topbar #progress{height:4px;width:0;background:linear-gradient(90deg,#0d9488,#7c3aed,#dc2626,#d97706)}',
       '#topbar .bar-row{display:flex;align-items:center;gap:14px;padding:6px 10px;flex-wrap:nowrap}',
       '#yn-navrow{flex:1 1 auto;min-width:0;display:flex;overflow:hidden}',
+      '#topbar #nav{scrollbar-width:none}',
+      '#topbar #nav::-webkit-scrollbar{display:none}',
       '#topbar #tabs{display:flex!important;gap:8px!important;overflow-x:auto!important;flex:1 1 auto!important;min-width:0!important;padding:2px 0!important;margin:0!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important}',
       '#topbar #tabs::-webkit-scrollbar{display:none}',
       '#topbar #tabs>*{flex:0 0 auto!important;white-space:nowrap!important;border:0!important;background:#eef2f7!important;color:#1e293b!important;border-radius:999px!important;padding:7px 13px!important;margin:0!important;font-size:13px!important;font-weight:600!important;box-shadow:none!important;transform:none!important;min-width:0!important;height:auto!important;width:auto!important}',
