@@ -119,6 +119,15 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
   .card{padding:14px}
   #search{width:90px}
 }
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .opt{padding:13px 15px;font-size:1.02rem;margin:8px 0}
+}
 @media print{
   #topbar,#floatnav,.hero .btn,#scorebox,.no-print{display:none!important}
   body{background:#fff;color:#000}
@@ -153,14 +162,6 @@ footer b{font-size:20px;color:var(--teal)}
 #credit{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(90deg,#fde047,#fbbf24);color:#1e1b4b;font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none}
 @media print{#credit{display:block!important;position:fixed;bottom:6px;left:8px}}
 </style>
-<style id="tabcap">@media (min-width:700px){
-  html{background:#eceae2}
-  body{max-width:560px;margin-left:auto;margin-right:auto;
-    box-shadow:0 0 0 1px rgba(15,40,50,.05),0 0 60px rgba(15,40,50,.07)}
-  #prog{max-width:560px}
-  #floatnav{right:calc(50vw - 280px + 14px)!important}
-  #credit{left:calc(50vw - 280px + 10px)!important}
-}</style>
 </head>
 <body>
 
