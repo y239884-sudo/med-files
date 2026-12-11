@@ -759,13 +759,6 @@
       if (b) b.click(); else window.print();
     });
 
-    if (!document.getElementById('credit')) {
-      var c = document.createElement('div');
-      c.id = 'credit';
-      c.textContent = '✍️ Yahya Ali';
-      document.body.appendChild(c);
-    }
-
     var pr = tb.querySelector('#progress');
     var onScroll = function () {
       var h = document.documentElement;
@@ -782,7 +775,7 @@
 
   function boot() {
     addStyle();
-    Array.prototype.forEach.call(document.querySelectorAll('#credit,.corner'), function (e) { e.remove(); });
+    Array.prototype.forEach.call(document.querySelectorAll('#credit,.corner,#mark'), function (e) { e.remove(); });
     document.documentElement.classList.add('has-askai');
     var existing = document.querySelector('#topbar #nav');
     if (existing) { watchFade(existing); return; }
