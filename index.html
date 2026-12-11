@@ -411,13 +411,15 @@
     footer{margin-bottom:-56px}
   }
   @media (min-width:760px){
-    .hero{padding:26px 30px 22px}
+    .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(272px,.54fr);column-gap:44px;
+      align-items:center;padding:26px 30px 24px}
+    .hero-in{grid-column:1}
     .hero-top{margin-bottom:16px}
     .mark{width:56px;height:56px;border-radius:18px}
     .mark img{width:44px;height:44px}
     .subline{color:color-mix(in srgb,var(--tint) 22%,#fff)}
-    .acad{margin:24px 0 0;padding:15px 2px 0;max-width:none;
-      border-top:1px solid rgba(248,192,32,.24)}
+    .acad{grid-column:2;align-self:center;margin:0;padding:0 0 0 18px;max-width:34ch;
+      border-left:1px solid rgba(248,192,32,.26);font-size:.78rem;line-height:1.62}
     .stats{width:auto;max-width:max-content;padding:8px 16px;gap:6px 22px}
     .stats b{font-size:1.02rem}
     .stats span{letter-spacing:.16em}
