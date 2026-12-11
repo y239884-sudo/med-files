@@ -166,6 +166,10 @@
   .card .ico svg{width:18px;height:18px}
   .card .body{min-width:0}
   .card .t{display:block;font-weight:650;font-size:.99rem;line-height:1.35}
+  .card .lec{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 5px;margin-right:7px;
+    border-radius:7px;vertical-align:1px;font-size:.73rem;font-weight:750;letter-spacing:.02em;
+    color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,#fff);
+    border:1px solid color-mix(in srgb,var(--accent) 26%,#fff)}
   .card .d{display:block;color:var(--mut);font-size:.84rem;margin-top:2px}
   .card .tags{display:block;margin-top:7px}
   .card .tags .dept{margin-top:0;margin-right:5px}
@@ -480,7 +484,7 @@
               (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
                 '<span class="ico">' + icon(it.icon && ty === 'html' ? it.icon : info.icon) + '</span>' +
                 '<span class="body">' +
-                  '<span class="t">' + esc(it.title) + '</span>' +
+                  '<span class="t">' + (it.lec ? '<span class="lec">Lec ' + esc(it.lec) + '</span>' : '') + esc(it.title) + '</span>' +
                   '<span class="d">' + esc(it.desc || '') + '</span>' +
                   '<span class="tags">' +
                     (it.dept ? '<span class="dept">' + esc(it.dept) + '</span>' : '') +
