@@ -46,6 +46,14 @@ body{background:linear-gradient(160deg,#ede9fe,#e0f2fe,#fef3c7) fixed}html.dark 
   .me{bottom:72px!important}
   .fnav button{pointer-events:auto!important}
 }
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
 </style>
 </head><body>
 <header><div class="bar"><input id="find" placeholder="Search"><button id="rc">🙈 Recall mode</button><button id="th">🌓</button><button id="pr">🖨️</button></div><nav id="nav"></nav><div id="pg"></div></header>
@@ -186,5 +194,5 @@ function paint(el,c){el.style.setProperty("--k",c);el.style.setProperty("--s",c+
 [].forEach.call(d.querySelectorAll("button.q,div.q>button"),function(b){b.style.background=""});
 mem();sc();show(0);H.classList.add("js");
 })();
-</script><script src="askai.js?v=20261211q" defer></script>
+</script><script src="askai.js?v=20261211r" defer></script>
 </body></html>
