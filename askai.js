@@ -40,7 +40,7 @@
   box.innerHTML = '<a id="askaiGo" href="https://chatgpt.com/" target="_blank" rel="noopener">' + MARK
     + '<span class="lbl">Ask <b>ChatGPT</b></span></a>'
     + '<button id="askaiCopy" type="button" title="Copy the question" aria-label="Copy the question">' + COPY + '</button>'
-    + '<span class="cpmsg" role="status">On its way - paste if ChatGPT is empty</span>';
+    + '<span class="cpmsg" role="status">Copied - paste it in ChatGPT</span>';
   document.body.appendChild(box);
 
   var go = document.getElementById('askaiGo'), cp = document.getElementById('askaiCopy');
@@ -205,7 +205,7 @@
   box.addEventListener('focusin', function () { open(0); });
   box.addEventListener('focusout', function () { shut(); });
 
-  var press = null, copied = false, msgTimer;
+  var msgTimer;
   function showCopied() {
     box.classList.add('copied');
     clearTimeout(msgTimer);
@@ -229,20 +229,20 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, legacy);
     else legacy();
   }
-  go.addEventListener('pointerdown', function () {
-    copied = false;
-    clearTimeout(press);
-    press = setTimeout(function () { copied = true; writeClip(question(true)); }, 550);
-  });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
-    go.addEventListener(ev, function () { clearTimeout(press); });
-  });
-  go.addEventListener('click', function (e) {
-    if (copied) { e.preventDefault(); copied = false; return; }
-    /* the same tap that opens ChatGPT also puts the question on the clipboard */
-    writeClip(question(true));
+  /* one tap opens ChatGPT with the question already in it; the clipboard is
+     only touched when the browser blocks the popup */
+  function openChat() {
+    var q = question(true);
+    var url = 'https://chatgpt.com/?q=' + encodeURIComponent(q);
+    var win = null;
+    try { win = window.open(url, '_blank'); } catch (err) { win = null; }
+    if (win) { try { win.opener = null; } catch (e) {} return true; }
+    writeClip(q);
     showCopied();
-  });
+    try { location.href = url; } catch (e) {}
+    return false;
+  }
+  go.addEventListener('click', function (e) { e.preventDefault(); openChat(); });
   go.addEventListener('contextmenu', function (e) { if (!box.classList.contains('open')) e.preventDefault(); });
   cp.addEventListener('click', function (e) { e.preventDefault(); writeClip(question(true)); });
 })();
