@@ -47,12 +47,12 @@
   .hero{position:relative;overflow:hidden;border-radius:26px;padding:18px 18px 15px;
     color:#fffdf6;background:linear-gradient(160deg,#12453d,#0a2a26 70%);
     box-shadow:0 22px 50px rgba(10,42,38,.3);isolation:isolate}
-  .mesh{position:absolute;inset:-30% -20%;z-index:-1;filter:blur(46px);opacity:.95;
+  .mesh{position:absolute;inset:-30% -20%;z-index:-1;filter:blur(52px);opacity:.72;
     background:
-      radial-gradient(38% 44% at 16% 18%,rgba(248,192,32,.34),transparent 68%),
-      radial-gradient(34% 38% at 86% 12%,rgba(45,148,128,.55),transparent 72%),
+      radial-gradient(42% 46% at 16% 18%,rgba(248,192,32,.22),transparent 70%),
+      radial-gradient(38% 40% at 86% 12%,rgba(45,148,128,.40),transparent 74%),
       radial-gradient(40% 44% at 76% 92%,rgba(12,90,78,.7),transparent 72%),
-      radial-gradient(26% 30% at 30% 96%,rgba(248,192,32,.16),transparent 74%);
+      radial-gradient(28% 32% at 30% 96%,rgba(248,192,32,.10),transparent 76%);
     animation:drift 26s var(--ease) infinite alternate}
   @keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.1)}}
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
@@ -412,16 +412,6 @@
 <div class="wrap">
   <header class="hero">
     <div class="mesh" aria-hidden="true"></div>
-    <svg class="deco" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
-      <circle cx="322" cy="86" r="104" fill="none" stroke="rgba(248,192,32,.26)" stroke-width="1.3"/>
-      <circle cx="322" cy="86" r="66" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.3"/>
-      <circle cx="352" cy="212" r="40" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1.3"/>
-      <circle cx="238" cy="228" r="22" fill="none" stroke="rgba(248,192,32,.18)" stroke-width="1.3"/>
-      <path d="M330 30 L334 44 L348 48 L334 52 L330 66 L326 52 L312 48 L326 44 Z" fill="#f8c020" opacity=".9"/>
-      <path d="M262 132 L264.4 139.6 L272 142 L264.4 144.4 L262 152 L259.6 144.4 L252 142 L259.6 139.6 Z" fill="#fffdf6" opacity=".4"/>
-      <circle cx="296" cy="176" r="2.6" fill="rgba(248,192,32,.75)"/>
-      <circle cx="256" cy="60" r="2" fill="rgba(255,253,246,.45)"/>
-    </svg>
     <div class="hero-in">
       <div class="hero-top">
         <div class="mark"><img src="icon.svg" alt="Medicosis"></div>
@@ -432,10 +422,6 @@
       </div>
       <h1 class="headline">Every lecture,<br><em>ready to revise.</em></h1>
       <p class="subline">Every file in one place. Read, practise, and pick up where you left off.</p>
-      <div class="cta">
-        <a class="btn primary" href="#psychology">Start with Psychology</a>
-        <a class="btn ghost" href="#cvs">Open CVS</a>
-      </div>
     </div>
     <div class="progress">
       <div class="row"><span id="meterLabel">Getting your files ready</span><span id="meterCount"></span></div>
