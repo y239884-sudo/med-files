@@ -223,6 +223,56 @@
     .grid{grid-template-columns:repeat(auto-fill,minmax(288px,1fr))}
     .head h2{font-size:1.6rem}
   }
+
+  body{padding-top:64px}
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:120;
+    background:rgba(245,246,250,.86);backdrop-filter:saturate(180%) blur(16px);
+    -webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line)}
+  .topbar-in{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+  .brand{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+  .brand img{width:32px;height:32px;border-radius:10px;box-shadow:0 4px 10px rgba(12,18,34,.18)}
+  .brand span{font-size:1.02rem;font-weight:780;letter-spacing:-.03em}
+  .nav{display:flex;align-items:center;gap:2px;margin-left:auto}
+  .nav a{font-size:.82rem;font-weight:600;color:var(--mut);padding:7px 10px;border-radius:99px;
+    transition:color .15s var(--ease), background .15s var(--ease)}
+  .nav a:hover{color:var(--ink);background:rgba(12,18,34,.05)}
+  .nav .go{margin-left:6px;padding:7px 14px;border-radius:99px;color:#fff;
+    background:linear-gradient(140deg,#4f46e5,#7c3aed);font-weight:700;
+    box-shadow:0 6px 16px rgba(79,70,229,.32)}
+  .nav .go:hover{color:#fff;transform:translateY(-1px)}
+  @media (max-width:620px){
+    .nav a[data-nav]{display:none}
+  }
+  .eyebrow{margin:0 0 10px;font-size:.68rem;font-weight:700;letter-spacing:.22em;
+    text-transform:uppercase;color:rgba(247,249,255,.6)}
+  .headline{margin:0;font-size:2.5rem;line-height:1.02;font-weight:800;letter-spacing:-.045em;
+    color:#fff}
+  .headline em{font-style:normal;background:linear-gradient(100deg,#a5b4fc,#67e8f9 60%,#7ee0a1);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .subline{margin:14px 0 0;font-size:.95rem;line-height:1.55;color:rgba(247,249,255,.72);max-width:34ch}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:12px 20px;border-radius:99px;
+    font-size:.9rem;font-weight:700;letter-spacing:-.01em;transition:transform .16s var(--ease), box-shadow .16s var(--ease)}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{color:#0b1020;background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .btn.ghost{color:#fff;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22)}
+  .btn.ghost:hover{background:rgba(255,255,255,.16)}
+  .hero{display:block}
+  .hero-in{display:block}
+  .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:20px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:34px 0 0;
+    padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s)}
+  .stats div{text-align:center}
+  .stats b{display:block;font-size:1.5rem;font-weight:790;letter-spacing:-.04em}
+  .stats span{display:block;font-size:.7rem;font-weight:650;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--mut);margin-top:2px}
+  @media (min-width:700px){
+    .headline{font-size:3.6rem}
+    .subline{font-size:1.02rem}
+    .stats{margin-top:40px;padding:22px}
+    .stats b{font-size:1.9rem}
+  }
+
   @media (prefers-reduced-motion:reduce){
     .mesh,.intro,.intro-glow,.intro-sweep,.mod,.card,.skeleton{animation:none !important}
     .wordmark span,.intro-name span,.intro-sub,.intro-skip,.intro-line{animation:none !important;opacity:1;transform:none}
@@ -286,14 +336,34 @@
 })();
 </script>
 
+<nav class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#"><img src="icon.svg" alt=""><span>Medicosis</span></a>
+    <div class="nav">
+      <a data-nav href="#psychology">Psychology</a>
+      <a data-nav href="#cvs">CVS</a>
+      <a data-nav href="#renal">Renal</a>
+      <a class="go" href="#psychology">Start</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
   <header class="hero">
     <div class="mesh" aria-hidden="true"></div>
     <div class="hero-in">
-      <div class="mark"><img src="icon.svg" alt="Medicosis"></div>
-      <div>
-        <h1 class="wordmark" id="wordmark"></h1>
-        <p class="by" id="byline">Yahya Ali</p>
+      <div class="hero-top">
+        <div class="mark"><img src="icon.svg" alt="Medicosis"></div>
+        <div>
+          <p class="eyebrow" style="margin:0">Medicosis</p>
+          <p class="by" style="margin:2px 0 0">Yahya Ali</p>
+        </div>
+      </div>
+      <h1 class="headline">Every lecture,<br><em>ready to revise.</em></h1>
+      <p class="subline">Your medical study files in one place: read, practise, and pick up exactly where you left off.</p>
+      <div class="cta">
+        <a class="btn primary" href="#psychology">Start with Psychology</a>
+        <a class="btn ghost" href="#cvs">Open CVS</a>
       </div>
     </div>
     <div class="progress">
@@ -307,7 +377,7 @@
   </main>
 
   <p class="note">Add this page to your home screen from the share menu and it opens like an app. Every file opens on its own, nothing to install.</p>
-  <footer>Medicosis · a study library by <b>Yahya Ali</b></footer>
+  <footer><b>Medicosis</b> · a study library by Yahya Ali</footer>
 </div>
 
 <script>
@@ -385,17 +455,6 @@
 
   var DATA = null;
 
-  (function () {
-    var el = document.getElementById('wordmark');
-    var w = 'Medicosis';
-    for (var i = 0; i < w.length; i++) {
-      var s = document.createElement('span');
-      s.textContent = w.charAt(i);
-      s.style.setProperty('--n', i);
-      el.appendChild(s);
-    }
-  })();
-
   function eachFile(fn) {
     (DATA.modules || []).forEach(function (m) {
       (m.subjects || []).forEach(function (s) { (s.items || []).forEach(function (it) { fn(it, s, m); }); });
@@ -454,7 +513,10 @@
       if (seen) pills.push(seen + ' opened');
       html += modCard('#' + encodeURIComponent(mod.id), mod.accent, mod.icon || 'folder', mod.title, sub, pills, i);
     });
-    html += '</div></section>';
+    html += '</div></section>' +
+            '<section class="stats"><div><b>' + totals().total + '</b><span>files</span></div>' +
+            '<div><b>' + mods.length + '</b><span>modules</span></div>' +
+            '<div><b>0</b><span>installs</span></div></section>';
     app.innerHTML = html;
     document.title = (DATA.site && DATA.site.name) || 'Medicosis';
     updateMeter(); window.scrollTo(0, 0);
