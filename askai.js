@@ -312,8 +312,8 @@
     /* phones and small tablets: whole diagram scaled to the card, full-screen reader on demand */
     + '@media (max-width:900px){.yn-wide{overflow:visible!important;padding:0!important;margin:0!important;max-width:100%!important}'
     + '.yn-wide svg{display:block;width:100%!important;height:auto!important;min-width:0!important;max-width:100%!important}'
-    + '.yn-zoom{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;font:600 13px system-ui,-apple-system,Segoe UI,Roboto;'
-    + 'padding:9px 15px;border-radius:99px;border:0;background:#0f3b36;color:#fff;box-shadow:0 4px 14px rgba(10,42,38,.22);cursor:pointer}'
+    + '.yn-zoom{display:inline-flex;align-items:center;gap:5px;margin:0 0 8px;font:600 11.5px system-ui,-apple-system,Segoe UI,Roboto;'
+    + 'padding:5px 11px;border-radius:99px;border:0;background:#0f3b36;color:#fff;box-shadow:0 1px 4px rgba(10,42,38,.18);cursor:pointer;line-height:1.35}'
     + '.yn-wide.yn-fs{position:fixed!important;inset:0!important;z-index:2147483000!important;background:#0b2b27!important;'
     + 'overflow:auto!important;padding:0 12px 12px!important;margin:0!important;max-width:none!important;box-sizing:border-box!important}'
     + '.yn-wide.yn-fs svg{min-width:0!important;max-width:none!important;margin:0 auto!important}'
