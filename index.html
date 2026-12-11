@@ -266,8 +266,9 @@
     color:color-mix(in srgb,var(--accent) 72%,#0a2a26)}
   .card.is-opened .opened{display:block}
 
-  .note{margin:16px 0 0;padding:7px 12px;border-radius:11px;background:#f2efe5;
-    color:#5a5546;font-size:.72rem;line-height:1.35;border:1px solid var(--edge)}
+  .note{display:none;margin:14px auto 0;max-width:440px;font-size:.7rem;line-height:1.55;
+    color:color-mix(in srgb,var(--tint) 34%,#fff);opacity:.92}
+  body.is-home .note{display:block}
   footer{position:relative;margin:26px 0 -48px;padding:22px 16px 26px;color:color-mix(in srgb,var(--tint) 34%,#fff);
     font-size:.72rem;text-align:center;line-height:1.8}
   footer::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;
@@ -423,6 +424,7 @@
     footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
       gap:12px 30px;text-align:left;padding:24px 0 30px}
     footer .fmark{margin:0}
+    footer .note{grid-column:1/-1;justify-self:center;margin-top:4px}
     .fcontact{justify-content:flex-end;margin-top:0;gap:7px}
     .fcontact a{min-height:34px;padding:6px 11px;font-size:.74rem}
   }
@@ -510,7 +512,6 @@
     <section class="sec"><div class="mods"><div class="skeleton"></div><div class="skeleton"></div></div></section>
   </main>
 
-  <p class="note" dir="rtl">يمكنك إضافة الصفحة للشاشة الرئيسية لسرعة الوصول</p>
   <footer>
     <p class="fmark"><svg class="fsp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.7 9.6 20 11.3 13.7 13 12 19.4 10.3 13 4 11.3 10.3 9.6z"/></svg><b>Medicosis</b> · a study library by <span class="sig-f">Yahya Ali</span></p>
     <div class="fcontact">
@@ -518,6 +519,7 @@
       <a href="https://t.me/JustYahya" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#29a9eb"/><path fill="#fff" d="M34.9 13.4 10.9 22.7c-1.6.6-1.6 1.6-.3 2l6.2 1.9 2.4 7.2c.3.8.5 1.1 1.2 1.1.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.2-1l4-18.9c.4-1.7-.7-2.5-1.8-2.1zM19.3 25.9l11.5-7.3c.5-.3 1 .1.6.5l-9.6 8.7-.4 4-2.1-5.9z"/></svg>@JustYahya</a>
       <a href="https://www.facebook.com/share/19DwVrCG4W/" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1877f2"/><path fill="#fff" d="M31 24.5h-4.6V40h-6.2V24.5h-3.3v-5.2h3.3v-3c0-4.4 2.6-6.8 6.6-6.8 1.9 0 3.5.2 4 .2v4.8h-2.7c-2.1 0-2.5 1-2.5 2.5v2.3h5.1l-.7 5.2z"/></svg>Yahya Ali</a>
     </div>
+    <p class="note" dir="rtl">يمكنك إضافة الصفحة للشاشة الرئيسية لسرعة الوصول</p>
   </footer>
 </div>
 
