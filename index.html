@@ -334,7 +334,16 @@
     box-shadow:0 6px 16px rgba(248,192,32,.38)}
   .nav .go:hover{color:#0a2a26;transform:translateY(-1px)}
   @media (max-width:620px){
-    .nav a[data-nav]{display:none}
+    .topbar-in{flex-wrap:wrap;row-gap:8px;padding-bottom:8px}
+    .nav{flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto auto;
+      align-items:center;column-gap:6px;row-gap:6px;margin-left:0}
+    .nav > *:not(a[data-nav]){grid-row:1}
+    .nav a[data-nav]{display:inline-flex;grid-row:2;align-items:center;justify-content:center;gap:5px;
+      font-size:.76rem;font-weight:650;padding:7px 4px;border-radius:10px;
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+      color:color-mix(in srgb,var(--tint) 22%,#fff)}
+    .nav a[data-nav] svg{width:14px;height:14px;flex:0 0 auto;opacity:.9}
+    .nav .go{justify-self:end}
   }
   .eyebrow{margin:0 0 10px;font-size:.68rem;font-weight:700;letter-spacing:.22em;
     text-transform:uppercase;color:color-mix(in srgb,var(--tint) 34%,#fff)}
@@ -1031,6 +1040,6 @@ main#app{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0
 }
 </style>
 <script src="chrome.js?v=3"></script>
-<script src="askai.js?v=20261211z35"></script>
+<script src="askai.js?v=20261211z36"></script>
 </body>
 </html>
