@@ -57,6 +57,14 @@ footer{text-align:center;color:var(--mu);padding:20px}.hide{display:none!importa
   .tab,#tabs>*{flex:0 0 auto!important}
 }
 </style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .fnav button{pointer-events:auto!important}
+}
+</style>
 </head><body><div id="pb"></div>
 <div class="hero"><h1>Constructing Reality</h1><div>The Mechanics of Human Perception</div><span class="chip">Perception</span><span class="chip">Gestalt</span><span class="chip">Depth</span><span class="chip">Illusion vs Hallucination</span><br><span class="badge">Prepared by Yahya Ali</span><br><button class="btn" id="go">Start learning ▶</button></div>
 <div id="nav"></div><div id="tools"><input id="s" placeholder="🔍 Search..."><button class="btn" id="th">🌓</button><button class="btn" onclick="window.print()">🖨️</button></div>
