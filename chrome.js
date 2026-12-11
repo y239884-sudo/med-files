@@ -159,16 +159,22 @@
 
   function markNew() {
     if (!news) return;
-    var recent = {};
-    var cutoff = Date.now() - 7 * 864e5;
+    /* only the single newest addition is ever flagged, and only while it is inside its window */
+    var now = Date.now(), top = null, topT = 0;
     news.forEach(function (n) {
+      if (!n || !n.file) return;
       var t = new Date(n.at).getTime();
-      if (t > BASE && t > cutoff) recent[n.file] = 1;
+      if (!isFinite(t) || t > now) return;
+      var days = (n.days > 0 ? n.days : 14);
+      if (now - t > days * 864e5) return;
+      if (t > topT) { topT = t; top = n; }
     });
+    if (!top) return;
     var links = document.querySelectorAll('a[href]');
     for (var i = 0; i < links.length; i++) {
       var a = links[i], f = (a.getAttribute('href') || '').split('/').pop().split('?')[0];
-      if (!recent[f]) continue;
+      if (f !== top.file) continue;
+      if (a.closest('.newbar')) continue;
       if (a.querySelector('.newpill')) continue;
       var s = document.createElement('span');
       s.className = 'newpill'; s.textContent = 'NEW';
