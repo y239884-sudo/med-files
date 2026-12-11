@@ -849,7 +849,8 @@
   var SVG2='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#29a9eb"/><path fill="#fff" d="M34.9 13.4 10.9 22.7c-1.6.6-1.6 1.6-.3 2l6.2 1.9 2.4 7.2c.3.8.5 1.1 1.2 1.1.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.2-1l4-18.9c.4-1.7-.7-2.5-1.8-2.1zM19.3 25.9l11.5-7.3c.5-.3 1 .1.6.5l-9.6 8.7-.4 4-2.1-5.9z"/></svg>';
   var SVG3='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1877f2"/><path fill="#fff" d="M31 24.5h-4.6V40h-6.2V24.5h-3.3v-5.2h3.3v-3c0-4.4 2.6-6.8 6.6-6.8 1.9 0 3.5.2 4 .2v4.8h-2.7c-2.1 0-2.5 1-2.5 2.5v2.3h5.1l-.7 5.2z"/></svg>';
   var CSS=[
-    '.yn-cbar{margin:34px 0 0!important;padding:26px 16px 30px!important;background:#0b2b23;color:#cfe3dc;text-align:center;font-size:13px;line-height:1.8;border-top:1px solid rgba(255,255,255,.08);clear:both}',
+    'html body main{padding-bottom:26px!important}',
+    '.yn-cbar{margin:22px 0 0!important;padding:26px 16px 30px!important;background:#0b2b23;color:#cfe3dc;text-align:center;font-size:13px;line-height:1.8;border-top:1px solid rgba(255,255,255,.08);clear:both}',
     '.yn-cbar .yn-cfmark{margin:0;font-size:13px;color:#cfe3dc}',
     '.yn-cbar .yn-cfmark b{color:#f8c020;font-size:14px;letter-spacing:.4px}',
     '.yn-cbar .yn-cfmark span{color:#fff}',
@@ -879,6 +880,7 @@
       + '<p class="yn-cnote" dir="rtl">يمكنك إضافة الصفحة للشاشة الرئيسية لسرعة الوصول</p>';
     document.body.appendChild(f);
     var cr=document.getElementById('credit'); if(cr) cr.style.display='none';
+    document.body.style.paddingBottom='0px'; document.documentElement.style.paddingBottom='0px';
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
