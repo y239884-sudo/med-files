@@ -786,6 +786,23 @@
       });
     } else { s.style.display = 'none'; }
 
+    /* one row of controls: hide the page's own duplicate toolbar row (search / theme / print),
+       keeping anything unique to it by moving it up into the shared bar */
+    var ownHdr = legacy && legacy.closest('#top,.bar,header');
+    if (ownHdr) {
+      var ownRow = legacy.closest('.tools,.hdr,.bar-row,.row') || legacy.parentElement;
+      var dupes = 0;
+      ['#theme', '#th', '#print', '#recall'].forEach(function (sel) { if (ownHdr.querySelector(sel)) dupes++; });
+      if (dupes >= 2) {
+        var bell = ownRow && ownRow.querySelector('.cl-bell');
+        if (bell) row.insertBefore(bell, tb.querySelector('#yn-theme'));
+        if (ownRow) ownRow.style.setProperty('display', 'none', 'important');
+        if (!ownHdr.querySelector('h1,h2,h3') && !(ownHdr.innerText || '').replace(/\s/g, '')) {
+          ownHdr.style.setProperty('display', 'none', 'important');
+        }
+      }
+    }
+
     tb.querySelector('#yn-theme').addEventListener('click', function () {
       var b = document.getElementById('theme') || document.getElementById('th');
       if (b) { b.click(); return; }
