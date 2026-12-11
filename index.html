@@ -435,7 +435,11 @@
     .fcontact a{min-height:30px;padding:5px 8px;font-size:.63rem;gap:5px}
     .fcontact svg{width:12px;height:12px}
   }
-  </style>
+  .inside{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ipill{font-size:11.5px;font-weight:650;color:var(--ink-2);background:#f4f1e8;border:1px solid var(--line);border-radius:999px;padding:3px 9px;letter-spacing:.01em;line-height:1.35}
+.card .inside{margin-top:10px}
+@media (max-width:520px){.ipill{font-size:11px;padding:3px 8px}.inside{gap:5px}}
+</style>
 
 <style id="herotype">
 @media (max-width:559px){
@@ -854,6 +858,7 @@ footer{margin-bottom:0!important}
                     (it.dept && it.dept !== sub.title ? '<span class="tag">' + esc(it.dept) + '</span>' : '') +
                     (info.label ? '<span class="tag type">' + esc(info.label) + '</span>' : '') +
                   '</span>' +
+                  ((it.inside && it.inside.length) ? '<span class="inside">' + it.inside.map(function (x) { return '<span class="ipill">' + esc(x) + '</span>'; }).join('') + '</span>' : '') +
                   '<span class="opened">' + (ts ? esc(ago(ts)) : '') + '</span>' +
                 '</span>' +
               '</a>';
@@ -1026,6 +1031,6 @@ main#app{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0
 }
 </style>
 <script src="chrome.js?v=3"></script>
-<script src="askai.js?v=20261211z23"></script>
+<script src="askai.js?v=20261211z27"></script>
 </body>
 </html>
