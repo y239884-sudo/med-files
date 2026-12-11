@@ -273,9 +273,20 @@
     .stats b{font-size:1.9rem}
   }
 
+
+  .brand-wm svg{display:block;height:17px;width:auto;color:var(--ink)}
+  .hero-wm svg{display:block;height:15px;width:auto;color:#fff}
+  .hero-nm{display:block;margin-top:7px}
+  .hero-nm svg{display:block;height:7px;width:auto;color:rgba(247,249,255,.55)}
+  .intro-wm svg{display:block;height:33px;width:auto}
+  .intro-nm{margin-top:14px}
+  .intro-nm svg{display:block;height:8px;width:auto;opacity:0;animation:fadeIn .6s 1.25s ease forwards}
+  .wm-a path,.nm-a path{stroke-dasharray:1;stroke-dashoffset:1;
+    animation:draw .46s var(--d,.6s) var(--ease) forwards}
+
   @media (prefers-reduced-motion:reduce){
     .mesh,.intro,.intro-glow,.intro-sweep,.mod,.card,.skeleton{animation:none !important}
-    .wordmark span,.intro-name span,.intro-sub,.intro-skip,.intro-line{animation:none !important;opacity:1;transform:none}
+    .wordmark span,.intro-name span,.intro-sub,.intro-skip,.intro-line,.wm-a path,.nm-a path,.intro-nm svg{animation:none !important;opacity:1;transform:none;stroke-dashoffset:0}
     .mod,.card,.bar span,.ico{transition:none !important}
     .mod,.card{opacity:1;transform:none}
   }
@@ -286,16 +297,9 @@
   <div class="intro-glow"></div>
   <div class="intro-sweep"></div>
   <div class="intro-inner">
-    <svg class="intro-mark" viewBox="0 0 100 100" aria-hidden="true">
-      <rect class="plate" x="6" y="6" width="88" height="88" rx="22" pathLength="1"/>
-      <path class="m y" style="--d:.42s" d="M35 22 L50 40 L65 22" pathLength="1"/>
-      <path class="m y" style="--d:.54s" d="M50 40 V46" pathLength="1"/>
-      <path class="m" style="--d:.64s" d="M50 46 L31 79" pathLength="1"/>
-      <path class="m" style="--d:.72s" d="M50 46 L69 79" pathLength="1"/>
-      <path class="m" style="--d:.80s" d="M39.5 65 H60.5" pathLength="1"/>
-    </svg>
-    <p class="intro-name" id="introName"></p>
-    <p class="intro-sub">Yahya Ali</p>
+    <svg class="intro-mark" viewBox="0 0 100 100" aria-hidden="true"><rect class="plate" x="5" y="5" width="90" height="90" rx="24" pathLength="1"/><path class="m" style="--d:.16s" d="M18 86 L50 16" pathLength="1"/><path class="m" style="--d:.22s" d="M82 86 L50 16" pathLength="1"/><path class="m y" style="--d:.30s" d="M50 16 V88" pathLength="1"/><path class="m y" style="--d:.40s" d="M29 62 H71" pathLength="1"/></svg>
+    <div class="intro-wm"><svg class="wm-a" viewBox="0 0 556 100" preserveAspectRatio="xMinYMid meet" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="butt" stroke-linejoin="miter"><g transform="translate(0.00,0)" style="--n:0"><path d="M10,100 L10,6 L37,64 L64,6 L64,100" pathLength="1" style="--d:0.62s"/></g><g transform="translate(80.00,0)" style="--n:1"><path d="M10,0 L10,100" pathLength="1" style="--d:0.68s"/><path d="M10,8 L56,8" pathLength="1" style="--d:0.68s"/><path d="M10,50 L48,50" pathLength="1" style="--d:0.68s"/><path d="M10,92 L56,92" pathLength="1" style="--d:0.68s"/></g><g transform="translate(152.00,0)" style="--n:2"><path d="M10,0 L10,100" pathLength="1" style="--d:0.73s"/><path d="M10,8 C50,8 60,28 60,50 C60,72 50,92 10,92" pathLength="1" style="--d:0.73s"/></g><g transform="translate(228.00,0)" style="--n:3"><path d="M10,0 L10,100" pathLength="1" style="--d:0.79s"/></g><g transform="translate(254.00,0)" style="--n:4"><path d="M56,22 C48,6 26,4 15,24 C7,39 7,61 15,76 C26,96 48,94 56,78" pathLength="1" style="--d:0.84s"/></g><g transform="translate(326.00,0)" style="--n:5"><path d="M32,8 C13,8 5,27 5,50 C5,73 13,92 32,92 C51,92 59,73 59,50 C59,27 51,8 32,8 Z" pathLength="1" style="--d:0.90s"/></g><g transform="translate(396.00,0)" style="--n:6"><path d="M55,22 C47,6 25,5 15,20 C6,34 13,47 30,51 C47,55 54,64 47,78 C37,96 15,92 8,76" pathLength="1" style="--d:0.95s"/></g><g transform="translate(466.00,0)" style="--n:7"><path d="M10,0 L10,100" pathLength="1" style="--d:1.00s"/></g><g transform="translate(492.00,0)" style="--n:8"><path d="M55,22 C47,6 25,5 15,20 C6,34 13,47 30,51 C47,55 54,64 47,78 C37,96 15,92 8,76" pathLength="1" style="--d:1.06s"/></g></svg></div>
+    <div class="intro-nm"><svg class="nm-a" viewBox="0 0 716 100" preserveAspectRatio="xMinYMid meet" fill="none" stroke="rgba(255,255,255,.62)" stroke-width="14" stroke-linecap="butt" stroke-linejoin="miter"><g transform="translate(0.00,0)" style="--n:0"><path d="M10,6 L30,54" pathLength="1" style="--d:1.42s"/><path d="M50,6 L30,54" pathLength="1" style="--d:1.42s"/><path d="M30,54 L30,100" pathLength="1" style="--d:1.42s"/></g><g transform="translate(90.00,0)" style="--n:1"><path d="M10,100 L30,6 L50,100" pathLength="1" style="--d:1.45s"/><path d="M18,70 L42,70" pathLength="1" style="--d:1.45s"/></g><g transform="translate(180.00,0)" style="--n:2"><path d="M10,0 L10,100" pathLength="1" style="--d:1.48s"/><path d="M58,0 L58,100" pathLength="1" style="--d:1.48s"/><path d="M10,50 L58,50" pathLength="1" style="--d:1.48s"/></g><g transform="translate(278.00,0)" style="--n:3"><path d="M10,6 L30,54" pathLength="1" style="--d:1.51s"/><path d="M50,6 L30,54" pathLength="1" style="--d:1.51s"/><path d="M30,54 L30,100" pathLength="1" style="--d:1.51s"/></g><g transform="translate(368.00,0)" style="--n:4"><path d="M10,100 L30,6 L50,100" pathLength="1" style="--d:1.54s"/><path d="M18,70 L42,70" pathLength="1" style="--d:1.54s"/></g><g transform="translate(458.00,0)" style="--n:5"></g><g transform="translate(514.00,0)" style="--n:6"><path d="M10,100 L30,6 L50,100" pathLength="1" style="--d:1.60s"/><path d="M18,70 L42,70" pathLength="1" style="--d:1.60s"/></g><g transform="translate(604.00,0)" style="--n:7"><path d="M10,0 L10,100" pathLength="1" style="--d:1.63s"/><path d="M10,92 L54,92" pathLength="1" style="--d:1.63s"/></g><g transform="translate(696.00,0)" style="--n:8"><path d="M10,0 L10,100" pathLength="1" style="--d:1.66s"/></g></svg></div>
     <div class="intro-line"></div>
   </div>
   <div class="intro-skip">tap to skip</div>
@@ -303,17 +307,9 @@
 <script>
 (function () {
   var el = document.getElementById('intro');
-  var nameEl = document.getElementById('introName');
-  var word = 'Medicosis';
-  for (var i = 0; i < word.length; i++) {
-    var sp = document.createElement('span');
-    sp.textContent = word.charAt(i);
-    sp.style.setProperty('--n', i);
-    nameEl.appendChild(sp);
-  }
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var seen = false;
-  try { seen = sessionStorage.getItem('medicosis.intro.v2') === '1'; } catch (e) {}
+  try { seen = sessionStorage.getItem('medicosis.intro.v3') === '1'; } catch (e) {}
   if (reduce || seen) return;
   el.hidden = false;
   document.documentElement.classList.add('intro-on');
@@ -321,7 +317,7 @@
   function end() {
     if (ended) return;
     ended = true;
-    try { sessionStorage.setItem('medicosis.intro.v2', '1'); } catch (e) {}
+    try { sessionStorage.setItem('medicosis.intro.v3', '1'); } catch (e) {}
     el.classList.add('out');
     setTimeout(function () {
       el.hidden = true; el.classList.remove('out');
@@ -338,7 +334,7 @@
 
 <nav class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#"><img src="icon.svg" alt=""><span>Medicosis</span></a>
+    <a class="brand" href="#"><img src="icon.svg" alt=""><span class="brand-wm"><svg class="" viewBox="0 0 556 100" preserveAspectRatio="xMinYMid meet" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="butt" stroke-linejoin="miter"><g transform="translate(0.00,0)"><path d="M10,100 L10,6 L37,64 L64,6 L64,100"/></g><g transform="translate(80.00,0)"><path d="M10,0 L10,100"/><path d="M10,8 L56,8"/><path d="M10,50 L48,50"/><path d="M10,92 L56,92"/></g><g transform="translate(152.00,0)"><path d="M10,0 L10,100"/><path d="M10,8 C50,8 60,28 60,50 C60,72 50,92 10,92"/></g><g transform="translate(228.00,0)"><path d="M10,0 L10,100"/></g><g transform="translate(254.00,0)"><path d="M56,22 C48,6 26,4 15,24 C7,39 7,61 15,76 C26,96 48,94 56,78"/></g><g transform="translate(326.00,0)"><path d="M32,8 C13,8 5,27 5,50 C5,73 13,92 32,92 C51,92 59,73 59,50 C59,27 51,8 32,8 Z"/></g><g transform="translate(396.00,0)"><path d="M55,22 C47,6 25,5 15,20 C6,34 13,47 30,51 C47,55 54,64 47,78 C37,96 15,92 8,76"/></g><g transform="translate(466.00,0)"><path d="M10,0 L10,100"/></g><g transform="translate(492.00,0)"><path d="M55,22 C47,6 25,5 15,20 C6,34 13,47 30,51 C47,55 54,64 47,78 C37,96 15,92 8,76"/></g></svg></span></a>
     <div class="nav">
       <a data-nav href="#psychology">Psychology</a>
       <a data-nav href="#cvs">CVS</a>
@@ -355,8 +351,8 @@
       <div class="hero-top">
         <div class="mark"><img src="icon.svg" alt="Medicosis"></div>
         <div>
-          <p class="eyebrow" style="margin:0">Medicosis</p>
-          <p class="by" style="margin:2px 0 0">Yahya Ali</p>
+          <span class="hero-wm"><svg class="" viewBox="0 0 556 100" preserveAspectRatio="xMinYMid meet" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="butt" stroke-linejoin="miter"><g transform="translate(0.00,0)"><path d="M10,100 L10,6 L37,64 L64,6 L64,100"/></g><g transform="translate(80.00,0)"><path d="M10,0 L10,100"/><path d="M10,8 L56,8"/><path d="M10,50 L48,50"/><path d="M10,92 L56,92"/></g><g transform="translate(152.00,0)"><path d="M10,0 L10,100"/><path d="M10,8 C50,8 60,28 60,50 C60,72 50,92 10,92"/></g><g transform="translate(228.00,0)"><path d="M10,0 L10,100"/></g><g transform="translate(254.00,0)"><path d="M56,22 C48,6 26,4 15,24 C7,39 7,61 15,76 C26,96 48,94 56,78"/></g><g transform="translate(326.00,0)"><path d="M32,8 C13,8 5,27 5,50 C5,73 13,92 32,92 C51,92 59,73 59,50 C59,27 51,8 32,8 Z"/></g><g transform="translate(396.00,0)"><path d="M55,22 C47,6 25,5 15,20 C6,34 13,47 30,51 C47,55 54,64 47,78 C37,96 15,92 8,76"/></g><g transform="translate(466.00,0)"><path d="M10,0 L10,100"/></g><g transform="translate(492.00,0)"><path d="M55,22 C47,6 25,5 15,20 C6,34 13,47 30,51 C47,55 54,64 47,78 C37,96 15,92 8,76"/></g></svg></span>
+          <span class="hero-nm"><svg class="" viewBox="0 0 716 100" preserveAspectRatio="xMinYMid meet" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="butt" stroke-linejoin="miter"><g transform="translate(0.00,0)"><path d="M10,6 L30,54"/><path d="M50,6 L30,54"/><path d="M30,54 L30,100"/></g><g transform="translate(90.00,0)"><path d="M10,100 L30,6 L50,100"/><path d="M18,70 L42,70"/></g><g transform="translate(180.00,0)"><path d="M10,0 L10,100"/><path d="M58,0 L58,100"/><path d="M10,50 L58,50"/></g><g transform="translate(278.00,0)"><path d="M10,6 L30,54"/><path d="M50,6 L30,54"/><path d="M30,54 L30,100"/></g><g transform="translate(368.00,0)"><path d="M10,100 L30,6 L50,100"/><path d="M18,70 L42,70"/></g><g transform="translate(458.00,0)"></g><g transform="translate(514.00,0)"><path d="M10,100 L30,6 L50,100"/><path d="M18,70 L42,70"/></g><g transform="translate(604.00,0)"><path d="M10,0 L10,100"/><path d="M10,92 L54,92"/></g><g transform="translate(696.00,0)"><path d="M10,0 L10,100"/></g></svg></span>
         </div>
       </div>
       <h1 class="headline">Every lecture,<br><em>ready to revise.</em></h1>
