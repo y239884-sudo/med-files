@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Medicosis preview</title>
+<style>
+  html,body{margin:0;background:#dfe4ec;font:13px -apple-system,system-ui,sans-serif}
+  iframe{display:block;border:0;margin:0 auto;background:#f4f5f8;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  body.phone iframe{width:390px;height:1500px}
+  body.ipad iframe{width:820px;height:1500px}
+</style></head>
+<body class="phone">
+<iframe id="f" src="index.html"></iframe>
+<script>
+  var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+  var parts = h.split('|');
+  document.body.className = parts[0] === 'ipad' ? 'ipad' : 'phone';
+  document.getElementById('f').src = 'index.html' + (parts[1] ? '#' + parts[1] : '');
+</script>
+</body></html>
