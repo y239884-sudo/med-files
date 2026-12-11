@@ -310,7 +310,8 @@
     + 'padding:9px 15px;border-radius:99px;border:0;background:#0f3b36;color:#fff;box-shadow:0 4px 14px rgba(10,42,38,.22);cursor:pointer}'
     + '.yn-wide.yn-fs{position:fixed!important;inset:0!important;z-index:2147483000!important;background:#0b2b27!important;'
     + 'overflow:auto!important;padding:0 12px 12px!important;margin:0!important;max-width:none!important;box-sizing:border-box!important}'
-    + '.yn-wide.yn-fs svg{width:auto!important;height:auto!important;min-width:0!important;max-width:none!important;margin:0 auto!important}'
+    + '.yn-wide.yn-fs svg{min-width:0!important;max-width:none!important;margin:0 auto!important}'
+    + '.yn-wide.yn-fs .yn-zoom{display:none!important}'
     + '.yn-zoombar{position:fixed;right:12px;top:12px;z-index:2147483001;display:flex;gap:8px}'
     + '.yn-zoombar button{font:600 16px system-ui,-apple-system,Segoe UI,Roboto;min-width:42px;height:42px;border-radius:99px;border:0;'
     + 'background:#fffdf6;color:#0f3b36;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}'
@@ -542,10 +543,10 @@
               var gw = wrap.clientWidth - 24, gh = wrap.clientHeight - 24;
               var fit = Math.min(gw / vb2[2], gh / vb2[3]);
               var sc = fit * zoom;
-              g.style.width = Math.round(vb2[2] * sc) + 'px';
-              g.style.height = Math.round(vb2[3] * sc) + 'px';
-              var padTop = Math.max(12, Math.round((wrap.clientHeight - g.offsetHeight) / 2));
-              wrap.style.paddingTop = padTop + 'px';
+              g.style.setProperty('width', Math.round(vb2[2] * sc) + 'px', 'important');
+              g.style.setProperty('height', Math.round(vb2[3] * sc) + 'px', 'important');
+              var padTop = Math.max(12, Math.round((wrap.clientHeight - vb2[3] * sc) / 2));
+              wrap.style.setProperty('padding-top', padTop + 'px', 'important');
               wrap.scrollLeft = Math.round((wrap.scrollWidth - wrap.clientWidth) / 2);
               wrap.scrollTop = Math.round((wrap.scrollHeight - wrap.clientHeight) / 2);
             }
