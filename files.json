@@ -14,107 +14,122 @@
           "file": "Personality_Psychology_Interactive.html",
           "title": "Psychology of Personality",
           "desc": "Theories of personality and their dimensions",
-          "icon": "user"
+          "icon": "user",
+          "dept": "Psychology"
         },
         {
           "file": "Emotion_Module_Interactive.html",
           "title": "Emotion Module",
           "desc": "Components and theories of emotion, with practice questions",
-          "icon": "heart"
+          "icon": "heart",
+          "dept": "Psychology"
         },
         {
           "file": "Psychology_of_Stress_Interactive.html",
           "title": "Psychology of Stress",
           "desc": "Sources of stress and how body and mind respond",
-          "icon": "bolt"
+          "icon": "bolt",
+          "dept": "Psychology"
         },
         {
           "file": "Psychology_of_Motivation_Interactive.html",
           "title": "Psychology of Motivation",
           "desc": "Theories of motivation, incentives and behaviour",
-          "icon": "target"
+          "icon": "target",
+          "dept": "Psychology"
         },
         {
           "file": "Psychology_of_Attention_Interactive.html",
           "title": "The Psychology of Attention",
           "desc": "Types and properties of attention, with interactive tests",
-          "icon": "search"
+          "icon": "search",
+          "dept": "Psychology"
         },
         {
           "file": "Biological_Bases_of_Behavior_Interactive.html",
           "title": "Biological Bases of Behavior",
           "desc": "Nervous system and glands, and their effect on behaviour",
-          "icon": "dna"
+          "icon": "dna",
+          "dept": "Psychology"
         },
         {
           "file": "Developmental_Psychology_Interactive.html",
           "title": "Developmental Psychology",
           "desc": "Development from conception to adolescence",
-          "icon": "sprout"
+          "icon": "sprout",
+          "dept": "Psychology"
         },
         {
           "file": "Constructing_Reality_Interactive.html",
           "title": "Constructing Reality",
           "desc": "How the brain builds our perception of the world",
-          "icon": "layers"
+          "icon": "layers",
+          "dept": "Psychology"
         },
         {
           "file": "Sensory_Deprivation_Interactive.html",
           "title": "Sensory Deprivation",
           "desc": "What losing the senses does to perception and behaviour",
-          "icon": "eyeoff"
+          "icon": "eyeoff",
+          "dept": "Psychology"
         },
         {
           "file": "Thinking_Interactive.html",
           "title": "Thinking",
           "desc": "Types of thinking, problem solving and creativity",
-          "icon": "bulb"
+          "icon": "bulb",
+          "dept": "Psychology"
         },
         {
           "file": "Doctor_Patient_Relationship_Interactive.html",
           "title": "Doctor-Patient Relationship",
           "desc": "Communication skills and building trust with patients",
-          "icon": "chat"
+          "icon": "chat",
+          "dept": "Psychology"
         },
         {
           "file": "Frustration_Defense_Mechanisms_Interactive.html",
           "title": "Frustration & Defense Mechanisms",
           "desc": "Patients' psychological reactions and how to handle them",
-          "icon": "shield"
+          "icon": "shield",
+          "dept": "Psychology"
         }
       ]
     },
     {
-      "id": "physiology",
-      "title": "Physiology",
+      "id": "cvs",
+      "title": "CVS",
       "icon": "pulse",
       "accent": "#e11d48",
+      "items": [
+        {
+          "file": "Physiology_CVS_QA_Interactive.html",
+          "title": "Physiology CVS Q&A",
+          "desc": "Interactive question bank on cardiovascular physiology, with answers",
+          "icon": "pulse",
+          "dept": "Physiology"
+        },
+        {
+          "file": "Biochemistry_CVS_Interactive.html",
+          "title": "Lipid, Cholesterol & Lipoprotein Metabolism",
+          "desc": "Lipids, lipoproteins and atherosclerosis for the CVS module",
+          "icon": "hex",
+          "dept": "Biochemistry"
+        }
+      ]
+    },
+    {
+      "id": "renal",
+      "title": "Renal",
+      "icon": "drop",
+      "accent": "#0891b2",
       "items": [
         {
           "file": "Renal_Physiology_MCQs_Interactive.html",
           "title": "Renal Physiology MCQs",
           "desc": "Interactive question bank on renal physiology, with answers",
-          "icon": "drop"
-        },
-        {
-          "file": "Physiology_CVS_QA_Interactive.html",
-          "title": "Physiology CVS Q&A",
-          "desc": "Interactive question bank on cardiovascular physiology, with answers",
-          "icon": "pulse"
-        }
-      ]
-    },
-    {
-      "id": "biochemistry",
-      "title": "Biochemistry",
-      "icon": "flask",
-      "accent": "#d97706",
-      "items": [
-        {
-          "file": "Biochemistry_CVS_Interactive.html",
-          "title": "Lipid, Cholesterol & Lipoprotein Metabolism",
-          "desc": "Lipids, lipoproteins and atherosclerosis for the CVS module",
-          "icon": "hex"
+          "icon": "drop",
+          "dept": "Physiology"
         }
       ]
     }
