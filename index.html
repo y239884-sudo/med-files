@@ -143,6 +143,10 @@
   .card .body{min-width:0}
   .card .t{display:block;font-weight:650;font-size:.99rem;line-height:1.35}
   .card .d{display:block;color:var(--mut);font-size:.84rem;margin-top:2px}
+  .card .dept{display:inline-block;margin-top:7px;padding:2px 8px;border-radius:99px;
+    font-size:.67rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,#fff);
+    border:1px solid color-mix(in srgb,var(--accent) 22%,#fff)}
   .card .opened{display:none;margin-top:6px;font-size:.72rem;color:var(--accent);opacity:.9}
   .card.is-opened .opened{display:block}
   .card.is-opened{border-color:color-mix(in srgb,var(--accent) 26%,#fff)}
@@ -270,7 +274,10 @@
     (DATA.sections || []).forEach(function (sec, i) {
       var items = sec.items || [];
       var seen = items.filter(function (it) { return opened[it.file]; }).length;
+      var depts = [];
+      items.forEach(function (it) { if (it.dept && depts.indexOf(it.dept) < 0) depts.push(it.dept); });
       var sub = items.length + (items.length === 1 ? ' file' : ' files') +
+                (depts.length ? ' · ' + depts.join(' + ') : '') +
                 (seen ? ' · ' + seen + ' opened' : '');
       html += '<a class="folder" href="#' + esc(sec.id) + '" style="--accent:' + esc(sec.accent) + ';--i:' + i + '">' +
                 '<span class="folder-ico">' + icon(sec.icon || 'folder') + '</span>' +
@@ -301,6 +308,7 @@
                 '<span class="body">' +
                   '<span class="t">' + esc(it.title) + '</span>' +
                   '<span class="d">' + esc(it.desc || '') + '</span>' +
+                  (it.dept ? '<span class="dept">' + esc(it.dept) + '</span>' : '') +
                   '<span class="opened">' + (ts ? esc(ago(ts)) : '') + '</span>' +
                 '</span>' +
               '</a>';
