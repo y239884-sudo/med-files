@@ -211,7 +211,7 @@
   .intro-mark{width:84px;height:84px;margin:0 auto 18px;display:block;overflow:visible}
   .intro-mark .plate{fill:none;stroke:var(--bar-fill);stroke-width:6;stroke-linejoin:round;
     stroke-dasharray:1;stroke-dashoffset:1;animation:draw .85s .10s cubic-bezier(.22,.61,.36,1) forwards}
-  .intro-mark .m{fill:none;stroke:var(--ink);stroke-width:8.4;stroke-linecap:round;stroke-linejoin:round;
+  .intro-mark .m{fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round;stroke-linejoin:round;
     stroke-dasharray:1;stroke-dashoffset:1;animation:draw .42s var(--d,.6s) cubic-bezier(.22,.61,.36,1) forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
   .intro-name{margin:0;font-size:2.05rem;font-weight:800;letter-spacing:-.01em;line-height:1.15;font-family:var(--font-head)}
@@ -260,10 +260,11 @@
   <div class="intro-inner">
     <svg class="intro-mark" viewBox="0 0 100 100" aria-hidden="true">
       <rect class="plate" x="6" y="6" width="88" height="88" rx="22" pathLength="1"/>
-      <path class="m" style="--d:.50s" d="M31 26 L50 49 L69 26" pathLength="1"/>
-      <path class="m" style="--d:.66s" d="M50 49 L33 77" pathLength="1"/>
-      <path class="m" style="--d:.74s" d="M50 49 L67 77" pathLength="1"/>
-      <path class="m" style="--d:.82s" d="M40.5 65.5 H59.5" pathLength="1"/>
+      <path class="m" style="--d:.44s" d="M35 21 L50 39 L65 21" pathLength="1"/>
+      <path class="m" style="--d:.58s" d="M50 39 V49" pathLength="1"/>
+      <path class="m" style="--d:.66s" d="M50 49 L32 80" pathLength="1"/>
+      <path class="m" style="--d:.74s" d="M50 49 L68 80" pathLength="1"/>
+      <path class="m" style="--d:.82s" d="M40.5 66.5 H59.5" pathLength="1"/>
     </svg>
     <p class="intro-name" id="introName"></p>
     <p class="intro-sub">Yahya Ali</p>
