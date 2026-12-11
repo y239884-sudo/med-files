@@ -21,6 +21,12 @@
     + '.cl-bell .cnt{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;'
     + 'background:' + GOLD + ';color:#3d2c00;font:800 10px/17px "Segoe UI",system-ui,sans-serif;text-align:center}'
     + '.cl-bell .cnt[hidden]{display:none}'
+    + '.cl-bell .dot{position:absolute;top:2px;right:3px;width:9px;height:9px;border-radius:99px;background:' + GOLD + ';'
+    + 'box-shadow:0 0 0 2px rgba(255,253,246,.55);animation:clpulse 2.4s ease-in-out infinite}'
+    + '.cl-bell .dot[hidden]{display:none}'
+    + '.topbar .cl-bell .dot{box-shadow:0 0 0 2px rgba(15,59,54,.45)}'
+    + '@keyframes clpulse{0%,100%{opacity:1}50%{opacity:.5}}'
+    + '@media (prefers-reduced-motion:reduce){.cl-bell .dot{animation:none}}'
     + '.topbar .cl-bell{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2);color:' + CREAM + '}'
     + '.cl-panel{position:fixed;z-index:120;top:64px;right:14px;width:min(380px,calc(100vw - 24px));max-height:min(70vh,520px);'
     + 'overflow:auto;background:' + CREAM + ';border:1px solid rgba(15,59,54,.16);border-radius:16px;'
@@ -121,10 +127,16 @@
 
   function syncCount() {
     if (!bell) return;
-    var c = bell.querySelector('.cnt');
+    var c = bell.querySelector('.cnt'), d = bell.querySelector('.dot');
     var n = unread();
+    /* a device that never opened the panel has no baseline to count from, so it gets a dot
+       (something was added inside the window); a device that opened before gets the number */
+    var fresh = !!(news && news.filter(isFresh).length);
+    var dot = !seenAt() && fresh;
     c.textContent = n;
-    c.hidden = n === 0;
+    c.hidden = dot || n === 0;
+    if (d) d.hidden = !dot;
+    bell.setAttribute('aria-label', (dot || n > 0) ? 'Recent additions, new' : 'Recent additions');
   }
 
   function toggle(open) {
@@ -141,7 +153,7 @@
     bell.className = 'cl-bell';
     bell.setAttribute('aria-label', 'Recent additions');
     bell.setAttribute('aria-expanded', 'false');
-    bell.innerHTML = BELL + '<span class="cnt" hidden>0</span>';
+    bell.innerHTML = BELL + '<span class="cnt" hidden>0</span><span class="dot" hidden></span>';
     bell.addEventListener('click', function (e) { e.stopPropagation(); toggle(); });
     document.addEventListener('click', function () { if (panel && !panel.hidden) toggle(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel && !panel.hidden) toggle(false); });
