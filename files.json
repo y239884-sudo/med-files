@@ -169,9 +169,26 @@
               "color": "#2e6f66"
             }
           ]
+        },
+        {
+          "id": "micro",
+          "title": "Micro",
+          "icon": "dna",
+          "accent": "#4b6c8c",
+          "items": [
+            {
+              "file": "CVS_Microbiology_Interactive.html",
+              "title": "شرح وحل أسئلة الميكرو والمرشدي والسنين السابقة",
+              "desc": "Written and MCQ, with worked answers",
+              "icon": "dna",
+              "dept": "Microbiology",
+              "type": "html",
+              "color": "#2e6f66"
+            }
+          ]
         }
       ],
-      "sub": "Physiology and Biochemistry"
+      "sub": "Physiology, Biochemistry and Microbiology"
     },
     {
       "id": "renal",
