@@ -65,6 +65,14 @@ footer{text-align:center;color:var(--mu);padding:20px}.hide{display:none!importa
   .me{bottom:72px!important}
   .fnav button{pointer-events:auto!important}
 }
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
 </style>
 </head><body><div id="pb"></div>
 <div class="hero"><h1>Constructing Reality</h1><div>The Mechanics of Human Perception</div><span class="chip">Perception</span><span class="chip">Gestalt</span><span class="chip">Depth</span><span class="chip">Illusion vs Hallucination</span><br><span class="badge">Prepared by Yahya Ali</span><br><button class="btn" id="go">Start learning ▶</button></div>
@@ -188,5 +196,5 @@ $("s").oninput=function(){var v=this.value.toLowerCase();P.forEach(function(p,k)
 $("th").onclick=function(){var d=document.documentElement.className.indexOf("dark")>-1;document.documentElement.className=(d?"":"dark ")+"js";try{localStorage.setItem("th",d?"l":"d")}catch(e){}};
 try{if(localStorage.getItem("th")=="d")document.documentElement.className="dark js"}catch(e){}
 })();
-</script><script src="askai.js?v=20261211q" defer></script>
+</script><script src="askai.js?v=20261211r" defer></script>
 </body></html>
