@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="medicosis-version" content="20261211v">
+<meta name="medicosis-version" content="20261212v">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -728,6 +728,38 @@ footer{margin-bottom:0!important}
   var DATA = null;
   var NEWS = null;
 
+  var NEW_DAYS = 14;
+  function newItems() {
+    var now = Date.now(), out = [];
+    (NEWS || []).forEach(function (n) {
+      if (!n || !n.file || n.notice === false) return;
+      var at = new Date(n.at).getTime();
+      if (!isFinite(at)) return;
+      var days = (n.days > 0 ? n.days : NEW_DAYS);
+      if (now - at > days * 864e5) return;
+      out.push(n);
+    });
+    out.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
+    return out;
+  }
+  function newFor(file) {
+    var hit = null;
+    newItems().forEach(function (n) { if (n.file === file) hit = n; });
+    return hit;
+  }
+  function isDismissed(file) { try { return localStorage.getItem('med-new-x:' + file) === '1'; } catch (e) { return false; } }
+  function dismissNew(file) { try { localStorage.setItem('med-new-x:' + file, '1'); } catch (e) {} }
+  function bannerHTML() {
+    var list = newItems().filter(function (n) { return !isDismissed(n.file); });
+    if (!list.length) return '';
+    var n = list[0], f = findItem(n.file);
+    var title = n.title || (f && f.it && f.it.title) || n.file;
+    var label = n.label || ('محاضرة ' + title);
+    return '<div class="newbar" id="newbar"><span class="nb-dot"></span>' +
+      '<a href="' + encodeURI(n.file) + '">جديد: ' + esc(label) + '</a>' +
+      '<button class="nb-x" type="button" aria-label="إخفاء" data-file="' + esc(n.file) + '">×</button></div>';
+  }
+
   function eachFile(fn) {
     (DATA.modules || []).forEach(function (m) {
       (m.subjects || []).forEach(function (s) { (s.items || []).forEach(function (it) { fn(it, s, m); }); });
@@ -842,7 +874,7 @@ footer{margin-bottom:0!important}
   function renderHome() {
     var opened = loadOpened();
     var mods = DATA.modules || [];
-    var html = '<section class="sec"><div class="sec-head"><h3 class="sec-title">Modules</h3>' +
+    var html = bannerHTML() + '<section class="sec"><div class="sec-head"><h3 class="sec-title">Modules</h3>' +
                '<span class="sec-count">' + files(totals().total) + '</span></div><div class="mods">';
     mods.forEach(function (mod, i) {
       var n = moduleCount(mod), seen = moduleSeen(mod, opened), sn = (mod.subjects || []).length;
@@ -886,7 +918,7 @@ footer{margin-bottom:0!important}
               (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
                 '<span class="ico">' + icon(it.icon && ty === 'html' ? it.icon : info.icon) + '</span>' +
                 '<span class="body">' +
-                  '<span class="t">' + esc(it.title) + '</span>' +
+                  '<span class="t">' + esc(it.title) + (newFor(it.file) ? '<span class="newchip">جديد</span>' : '') + '</span>' +
                   '<span class="tags">' +
                     (it.dept && it.dept !== sub.title ? '<span class="tag">' + esc(it.dept) + '</span>' : '') +
                     (info.label ? '<span class="tag type">' + esc(info.label) + '</span>' : '') +
@@ -948,10 +980,18 @@ footer{margin-bottom:0!important}
     saveOpened(o);
   });
 
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('.nb-x');
+    if (!b) return;
+    ev.preventDefault();
+    dismissNew(b.getAttribute('data-file'));
+    var bar = document.getElementById('newbar');
+    if (bar) bar.parentNode.removeChild(bar);
+  });
   window.addEventListener('hashchange', route);
 
   Promise.all([
-    fetch('files.json?v=3', { cache: 'no-cache' }).then(function (r) {
+    fetch('files.json?v=4', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
     }),
     fetch('news.json?t=' + Date.now(), { cache: 'no-store' })
@@ -1062,6 +1102,19 @@ main#app{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0
   footer .note{margin:0!important;max-width:52ch!important;font-size:1.08rem!important;line-height:1.62!important;
                grid-column:auto!important;justify-self:auto!important}
 }
+
+  /* new-item notice (banner + card chip) */
+  .newbar{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:10px 12px;border-radius:14px;
+    background:#fff8e1;border:1px solid rgba(248,192,32,.5);color:#4a3a00;font-size:13.5px;font-weight:650;line-height:1.45}
+  .newbar .nb-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#f8c020;box-shadow:0 0 0 4px rgba(248,192,32,.22)}
+  .newbar a{flex:1 1 auto;min-width:0;display:block;color:#4a3a00;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .newbar .nb-x{flex:0 0 auto;border:0;background:transparent;color:#8a7226;font-size:20px;line-height:1;padding:2px 4px;cursor:pointer;font-family:inherit}
+  html[data-theme="dark"] .newbar{background:#2a2410;border-color:rgba(248,192,32,.38);color:#ffe9a8}
+  html[data-theme="dark"] .newbar a{color:#ffe9a8}
+  html[data-theme="dark"] .newbar .nb-x{color:#c9b46a}
+  .newchip{display:inline-block;margin-inline-start:6px;padding:2px 8px;border-radius:999px;background:#f8c020;color:#3b2f00;
+    font-size:11px;font-weight:800;vertical-align:1px;letter-spacing:.2px}
+  @media (max-width:420px){.newbar{font-size:13px;padding:9px 11px}.newchip{font-size:10.5px;padding:2px 7px}}
 </style>
 <script src="chrome.js?v=3"></script>
 <script src="askai.js?v=20261212z52"></script>
