@@ -288,23 +288,12 @@
     + 'border-radius:3px;padding:0 1px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}'
     + 'canvas.yn-pen{position:absolute;left:0;top:0;width:100%;z-index:54;pointer-events:none;touch-action:none}'
     + 'canvas.yn-pen.on{pointer-events:auto;cursor:crosshair}'
-    + '.yn-b{position:absolute;right:6px;top:6px;z-index:6;width:28px;height:28px;border-radius:8px;'
-    + 'border:1px solid rgba(15,59,54,.25);background:' + CREAM + ';color:' + GREEN + ';font:700 13px/1 system-ui;'
-    + 'display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.55;padding:0}'
-    + '.yn-b:hover,.yn-b.on{opacity:1;border-color:' + GREEN + '}'
-    + '.yn-b.has{background:' + GOLD + ';border-color:' + GREEN + ';opacity:1}'
-    + '.yn-box{margin:8px 0 0;position:relative;z-index:5}'
-    + '.yn-box textarea{width:100%;min-height:64px;resize:vertical;border-radius:10px;'
-    + 'border:1px solid rgba(15,59,54,.3);background:' + CREAM + ';color:#172033;'
-    + 'font:15px/1.55 system-ui,sans-serif;padding:8px 10px;box-sizing:border-box}'
     + '.yn-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:64px;z-index:61;background:' + GREEN + ';'
     + 'color:' + CREAM + ';border:1px solid ' + GOLD + ';border-radius:99px;padding:8px 14px;'
     + 'font:700 12px/1 system-ui,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none}'
     + '.yn-toast.on{opacity:1}'
-    + '.dark .yn-b{background:#1d2739;color:' + GOLD + '}'
-    + '.dark .yn-box textarea{background:#111827;color:#eef2ff;border-color:#f8c02066}'
-    + '@media print{.yn-dock,.yn-chip,.yn-b,.yn-toast,canvas.yn-pen{display:none!important}'
-    + 'mark.yn-hl{background:none;color:inherit}.yn-box{display:none!important}}';
+    + '@media print{.yn-dock,.yn-chip,.yn-toast,canvas.yn-pen{display:none!important}'
+    + 'mark.yn-hl{background:none;color:inherit}}';
 
   var st = document.createElement('style');
   st.id = 'yn-style';
@@ -329,7 +318,7 @@
         var p = n.parentNode;
         if (!p || !n.nodeValue) return 2;
         if (SKIP.test(p.nodeName)) return 2;
-        if (p.closest && p.closest('.yn-dock,.yn-chip,.yn-box,.yn-b,.yn-toast,#askai')) return 2;
+        if (p.closest && p.closest('.yn-dock,.yn-chip,.yn-toast,#askai')) return 2;
         return 1;
       }
     });
@@ -566,7 +555,6 @@
     document.body.appendChild(dock);
     sizePen();
     applyHighlights();
-    buildBlockNotes();
     syncDock();
 
     document.getElementById('ynPen').addEventListener('click', function () {
@@ -584,19 +572,15 @@
     });
     document.getElementById('ynClear').addEventListener('click', function () {
       var p = P();
-      if (!p.pen.length && !p.hl.length && !Object.keys(p.notes).length) { toast('Nothing saved here'); return; }
-      if (!confirm('Clear your highlights, pen marks and notes on this page?')) return;
-      p.pen = []; p.hl = []; p.notes = {}; save();
+      if (!p.pen.length && !p.hl.length) { toast('Nothing saved here'); return; }
+      if (!confirm('Clear your highlights and pen marks on this page?')) return;
+      p.pen = []; p.hl = []; if (p.notes) delete p.notes; save();
       var marks = document.querySelectorAll('mark.yn-hl');
       for (var i = 0; i < marks.length; i++) {
         var mk = marks[i], par = mk.parentNode;
         while (mk.firstChild) par.insertBefore(mk.firstChild, mk);
         par.removeChild(mk); par.normalize();
       }
-      var tas = document.querySelectorAll('.yn-box textarea');
-      for (var k = 0; k < tas.length; k++) tas[k].value = '';
-      var bs = document.querySelectorAll('.yn-b.has');
-      for (var j = 0; j < bs.length; j++) bs[j].classList.remove('has');
       redrawPen(); syncDock();
       toast('Cleared');
     });
@@ -616,72 +600,6 @@
       var h = docH();
       if (Math.abs(h - cv.clientHeight) > 60) sizePen();
     }, 1500);
-  }
-
-  /* ---------- per-section notes ---------- */
-  function headingOf(el) {
-    var h = el.querySelector('h1,h2,h3,h4,summary,b');
-    var t = h ? (h.textContent || '') : '';
-    return t.replace(/\s+/g, ' ').trim().slice(0, 70);
-  }
-  function keyOf(el, i) {
-    var h = headingOf(el);
-    if (h) return 'h:' + h;
-    return 'i:' + i + ':' + (el.className || '');
-  }
-  function buildBlockNotes() {
-    var main = document.querySelector('main') || document.body;
-    var els = main.querySelectorAll('section,.card,.box,.q');
-    var seen = {}, n = 0;
-    for (var i = 0; i < els.length; i++) {
-      var el = els[i];
-      if (el.closest('.yn-box')) continue;
-      if (el.querySelector('section,.card')) continue;   /* outer wrapper: skip */
-      var key = keyOf(el, n++);
-      if (seen[key]) continue;
-      seen[key] = 1;
-      attachNote(el, key);
-    }
-  }
-  function attachNote(el, key) {
-    if (el.querySelector(':scope > .yn-b')) return;
-    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'yn-b'; b.title = 'Note on this section';
-    b.setAttribute('aria-label', 'Note on this section');
-    b.textContent = '\u270E';
-    var box = document.createElement('div');
-    box.className = 'yn-box'; box.hidden = true;
-    var ta = document.createElement('textarea');
-    ta.placeholder = 'Your note on this section...';
-    ta.setAttribute('aria-label', 'Note');
-    box.appendChild(ta);
-    el.appendChild(b);
-    el.appendChild(box);
-
-    var p = P();
-    if (p.notes[key]) {
-      ta.value = p.notes[key];
-      b.classList.add('has');
-    }
-    b.addEventListener('click', function (e) {
-      e.preventDefault(); e.stopPropagation();
-      box.hidden = !box.hidden;
-      b.classList.toggle('on', !box.hidden);
-      if (!box.hidden) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
-    });
-    var tmr = null;
-    ta.addEventListener('input', function () {
-      clearTimeout(tmr);
-      tmr = setTimeout(function () {
-        var q = P();
-        var v = ta.value.trim();
-        if (v) { q.notes[key] = ta.value; b.classList.add('has'); }
-        else { delete q.notes[key]; b.classList.remove('has'); }
-        save();
-      }, 400);
-    });
-    ta.addEventListener('click', function (e) { e.stopPropagation(); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startNotes);
