@@ -439,6 +439,27 @@
     .fcontact svg{width:12px;height:12px}
   }
   </style>
+
+<style id="herotype">
+@media (max-width:559px){
+  .hero{padding:22px 18px 20px!important}
+  .headline{font-size:2.05rem!important;line-height:1.05!important}
+  .subline{font-size:.95rem!important;line-height:1.5!important;max-width:42ch!important}
+  .hero-nm{font-size:18px!important}
+  .acad{font-size:.86rem!important;line-height:1.45!important}
+}
+@media (min-width:560px){
+  .hero{padding:34px 34px 30px!important}
+  .headline{font-size:2.9rem!important;line-height:1.02!important;max-width:26ch!important}
+  .subline{font-size:1.06rem!important;line-height:1.5!important;max-width:56ch!important}
+  .hero-nm{font-size:19px!important}
+  .acad{font-size:.95rem!important;line-height:1.5!important}
+}
+@media (min-width:1000px){
+  .headline{font-size:3.2rem!important}
+  .subline{font-size:1.12rem!important}
+}
+</style>
 </head>
 <body>
 <div id="intro" class="intro" hidden aria-hidden="true">
@@ -453,33 +474,7 @@
 </div>
 <script src="art-a.js?v=3"></script>
 <script src="art-b.js?v=3"></script>
-<script>
-(function () {
-  var el = document.getElementById('intro');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var seen = false;
-  try { seen = sessionStorage.getItem('medicosis.intro.v4') === '1'; } catch (e) {}
-  if (reduce || seen) return;
-  el.hidden = false;
-  document.documentElement.classList.add('intro-on');
-  var ended = false;
-  function end() {
-    if (ended) return;
-    ended = true;
-    try { sessionStorage.setItem('medicosis.intro.v4', '1'); } catch (e) {}
-    el.classList.add('out');
-    setTimeout(function () {
-      el.hidden = true; el.classList.remove('out');
-      document.documentElement.classList.remove('intro-on');
-    }, 700);
-  }
-  var t = setTimeout(end, 2650);
-  function skip() { clearTimeout(t); end(); }
-  el.addEventListener('click', skip);
-  el.addEventListener('touchstart', skip, { passive: true });
-  document.addEventListener('keydown', skip, { once: true });
-})();
-</script>
+<!-- opening motion now runs from intro2.js -->
 
 <nav class="topbar">
   <div class="topbar-in">
@@ -826,5 +821,6 @@ main#app{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0
   .stats{margin-top:0}
 }
 </style>
+<script src="intro2.js?v=1"></script>
 </body>
 </html>
