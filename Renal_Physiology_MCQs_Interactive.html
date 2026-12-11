@@ -71,6 +71,14 @@ footer{text-align:center;color:var(--mu);padding:20px 10px 10px;font-size:.85rem
   .me{bottom:72px!important}
   .fnav button{pointer-events:auto!important}
 }
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
 </style>
 </head><body>
 <div id="prog"></div><div id="mark">Yahya Ali</div>
@@ -149,5 +157,5 @@ document.getElementById("srch").oninput=function(){var v=this.value.toLowerCase(
  if(v){for(var k=0;k<secs.length;k++)secs[k].className="sec on"}else show(cur)};
 upd();updW();show(0);
 })();
-</script><script src="askai.js?v=20261211q" defer></script>
+</script><script src="askai.js?v=20261211r" defer></script>
 </body></html>
