@@ -292,7 +292,7 @@
     + 'font-size:13px!important;line-height:1!important;white-space:nowrap!important}'
     + '#pv,#prev{left:8px!important;right:auto!important}'
     + '#nx,#next{right:8px!important;left:auto!important}'
-    + '.nb{position:static!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}'
+    + '.nb{position:relative!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}'
     + 'html.has-nav main,html.has-nav #m,html.has-nav #main{padding-left:64px!important;padding-right:64px!important}'
     + '@media (max-width:559px){html.has-nav main,html.has-nav #m,html.has-nav #main{padding-left:52px!important;padding-right:52px!important}}'
     /* phones: smaller edge handles, set low enough to clear the sticky chip/search bar */
