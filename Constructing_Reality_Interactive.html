@@ -45,6 +45,17 @@ footer{text-align:center;color:var(--mu);padding:20px}.hide{display:none!importa
   #prog{max-width:560px}
 
 }</style>
+<style id="tabfix">
+/* tabfix: full-width tablet layout + wrapping section tabs */
+@media (min-width:560px){
+  body{max-width:none!important;margin-left:0!important;margin-right:0!important;box-shadow:none!important}
+  #prog{max-width:none!important;left:0!important;right:0!important}
+  #prev{left:12px!important}
+  #next{right:12px!important}
+  .tabs,#tabs{flex-wrap:wrap!important;overflow-x:visible!important;row-gap:6px}
+  .tab,#tabs>*{flex:0 1 auto!important}
+}
+</style>
 </head><body><div id="pb"></div>
 <div class="hero"><h1>Constructing Reality</h1><div>The Mechanics of Human Perception</div><span class="chip">Perception</span><span class="chip">Gestalt</span><span class="chip">Depth</span><span class="chip">Illusion vs Hallucination</span><br><span class="badge">Prepared by Yahya Ali</span><br><button class="btn" id="go">Start learning ▶</button></div>
 <div id="nav"></div><div id="tools"><input id="s" placeholder="🔍 Search..."><button class="btn" id="th">🌓</button><button class="btn" onclick="window.print()">🖨️</button></div>
