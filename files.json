@@ -1,203 +1,220 @@
 {
- "site": {
-  "name": "Medicosis",
-  "tagline": "Your medical study library"
- },
- "modules": [
-  {
-   "id": "psychology",
-   "title": "Psychology",
-   "icon": "bulb",
-   "accent": "#2b5c74",
-   "subjects": [
-    {
-     "id": "psychology",
-     "title": "Psychology",
-     "icon": "bulb",
-     "accent": "#2e6f66",
-     "items": [
-      {
-       "file": "Biological_Bases_of_Behavior_Interactive.html",
-       "title": "Biological Bases of Behavior",
-       "desc": "Nervous system and glands, and their effect on behaviour",
-       "icon": "dna",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#2e6f66"
-      },
-      {
-       "file": "Developmental_Psychology_Interactive.html",
-       "title": "Developmental Psychology",
-       "desc": "Development from conception to adolescence",
-       "icon": "sprout",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#3d7a63"
-      },
-      {
-       "file": "Emotion_Module_Interactive.html",
-       "title": "Emotion",
-       "desc": "Components and theories of emotion, with practice questions",
-       "icon": "heart",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#5a8250"
-      },
-      {
-       "file": "Psychology_of_Motivation_Interactive.html",
-       "title": "Motivation",
-       "desc": "Theories of motivation, incentives and behaviour",
-       "icon": "target",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#78893f"
-      },
-      {
-       "file": "Personality_Psychology_Interactive.html",
-       "title": "Personality",
-       "desc": "Theories of personality and their dimensions",
-       "icon": "user",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#96892f"
-      },
-      {
-       "file": "Psychology_of_Stress_Interactive.html",
-       "title": "Stress",
-       "desc": "Sources of stress and how body and mind respond",
-       "icon": "bolt",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#b08a26"
-      },
-      {
-       "file": "Psychology_of_Attention_Interactive.html",
-       "title": "Attention",
-       "desc": "Types and properties of attention, with interactive tests",
-       "icon": "search",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#bb7d33"
-      },
-      {
-       "file": "Constructing_Reality_Interactive.html",
-       "title": "Constructing Reality",
-       "desc": "How the brain builds our perception of the world",
-       "icon": "layers",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#b8703f"
-      },
-      {
-       "file": "Sensory_Deprivation_Interactive.html",
-       "title": "Sensory Deprivation",
-       "desc": "What losing the senses does to perception and behaviour",
-       "icon": "eyeoff",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#ae6449"
-      },
-      {
-       "file": "Doctor_Patient_Relationship_Interactive.html",
-       "title": "Doctor-Patient Relationship",
-       "desc": "Communication skills and building trust with patients",
-       "icon": "chat",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#a35b52"
-      },
-      {
-       "file": "Frustration_Defense_Mechanisms_Interactive.html",
-       "title": "Frustration & Defense Mechanisms",
-       "desc": "Patients' psychological reactions and how to handle them",
-       "icon": "shield",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#97575e"
-      },
-      {
-       "file": "Thinking_Interactive.html",
-       "title": "Thinking",
-       "desc": "Types of thinking, problem solving and creativity",
-       "icon": "bulb",
-       "dept": "Psychology",
-       "type": "html",
-       "color": "#8a5768"
-      }
-     ],
-     "sub": "Personality, emotion, stress, attention and more"
-    }
-   ],
-   "sub": "12 lectures · personality, emotion, thinking and more"
+  "site": {
+    "name": "Medicosis",
+    "tagline": "Your medical study library"
   },
-  {
-   "id": "cvs",
-   "title": "CVS",
-   "icon": "pulse",
-   "accent": "#2f6b63",
-   "subjects": [
+  "modules": [
     {
-     "id": "physiology",
-     "title": "Physiology",
-     "icon": "pulse",
-     "accent": "#3d7a63",
-     "items": [
-      {
-       "file": "Physiology_CVS_QA_Interactive.html",
-       "title": "Physiology CVS Q&A",
-       "desc": "Interactive question bank on cardiovascular physiology, with answers",
-       "icon": "pulse",
-       "dept": "Physiology",
-       "type": "html",
-       "color": "#2e6f66"
-      }
-     ]
+      "id": "psychology",
+      "title": "Psychology",
+      "icon": "bulb",
+      "accent": "#2b5c74",
+      "subjects": [
+        {
+          "id": "psychology",
+          "title": "Psychology",
+          "icon": "bulb",
+          "accent": "#2e6f66",
+          "items": [
+            {
+              "file": "Biological_Bases_of_Behavior_Interactive.html",
+              "title": "Biological Bases of Behavior",
+              "desc": "Nervous system and glands, and their effect on behaviour",
+              "icon": "dna",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#2e6f66"
+            },
+            {
+              "file": "Developmental_Psychology_Interactive.html",
+              "title": "Developmental Psychology",
+              "desc": "Development from conception to adolescence",
+              "icon": "sprout",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#3d7a63"
+            },
+            {
+              "file": "Emotion_Module_Interactive.html",
+              "title": "Emotion",
+              "desc": "Components and theories of emotion, with practice questions",
+              "icon": "heart",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#5a8250"
+            },
+            {
+              "file": "Psychology_of_Motivation_Interactive.html",
+              "title": "Motivation",
+              "desc": "Theories of motivation, incentives and behaviour",
+              "icon": "target",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#78893f"
+            },
+            {
+              "file": "Personality_Psychology_Interactive.html",
+              "title": "Personality",
+              "desc": "Theories of personality and their dimensions",
+              "icon": "user",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#96892f"
+            },
+            {
+              "file": "Psychology_of_Stress_Interactive.html",
+              "title": "Stress",
+              "desc": "Sources of stress and how body and mind respond",
+              "icon": "bolt",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#b08a26"
+            },
+            {
+              "file": "Psychology_of_Attention_Interactive.html",
+              "title": "Attention",
+              "desc": "Types and properties of attention, with interactive tests",
+              "icon": "search",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#bb7d33"
+            },
+            {
+              "file": "Constructing_Reality_Interactive.html",
+              "title": "Constructing Reality",
+              "desc": "How the brain builds our perception of the world",
+              "icon": "layers",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#b8703f"
+            },
+            {
+              "file": "Sensory_Deprivation_Interactive.html",
+              "title": "Sensory Deprivation",
+              "desc": "What losing the senses does to perception and behaviour",
+              "icon": "eyeoff",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#ae6449"
+            },
+            {
+              "file": "Doctor_Patient_Relationship_Interactive.html",
+              "title": "Doctor-Patient Relationship",
+              "desc": "Communication skills and building trust with patients",
+              "icon": "chat",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#a35b52"
+            },
+            {
+              "file": "Frustration_Defense_Mechanisms_Interactive.html",
+              "title": "Frustration & Defense Mechanisms",
+              "desc": "Patients' psychological reactions and how to handle them",
+              "icon": "shield",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#97575e"
+            },
+            {
+              "file": "Thinking_Interactive.html",
+              "title": "Thinking",
+              "desc": "Types of thinking, problem solving and creativity",
+              "icon": "bulb",
+              "dept": "Psychology",
+              "type": "html",
+              "color": "#8a5768"
+            }
+          ],
+          "sub": "Personality, emotion, stress, attention and more"
+        }
+      ],
+      "sub": "12 lectures · personality, emotion, thinking and more"
     },
     {
-     "id": "biochemistry",
-     "title": "Biochemistry",
-     "icon": "flask",
-     "accent": "#b08a26",
-     "items": [
-      {
-       "file": "Biochemistry_CVS_Interactive.html",
-       "title": "Lipid, Cholesterol & Lipoprotein Metabolism",
-       "desc": "Lipids, lipoproteins and atherosclerosis for the CVS module",
-       "icon": "hex",
-       "dept": "Biochemistry",
-       "type": "html",
-       "color": "#2e6f66"
-      }
-     ]
-    }
-   ],
-   "sub": "Physiology and Biochemistry"
-  },
-  {
-   "id": "renal",
-   "title": "Renal",
-   "icon": "drop",
-   "accent": "#4a4b7c",
-   "subjects": [
+      "id": "cvs",
+      "title": "CVS",
+      "icon": "pulse",
+      "accent": "#2f6b63",
+      "subjects": [
+        {
+          "id": "physiology",
+          "title": "Physiology",
+          "icon": "pulse",
+          "accent": "#3d7a63",
+          "items": [
+            {
+              "file": "Physiology_CVS_QA_Interactive.html",
+              "title": "Physiology CVS Q&A",
+              "desc": "Interactive question bank on cardiovascular physiology, with answers",
+              "icon": "pulse",
+              "dept": "Physiology",
+              "type": "html",
+              "color": "#2e6f66"
+            }
+          ]
+        },
+        {
+          "id": "biochemistry",
+          "title": "Biochemistry",
+          "icon": "flask",
+          "accent": "#b08a26",
+          "items": [
+            {
+              "file": "Biochemistry_CVS_Interactive.html",
+              "title": "Lipid, Cholesterol & Lipoprotein Metabolism",
+              "desc": "Lipids, lipoproteins and atherosclerosis for the CVS module",
+              "icon": "hex",
+              "dept": "Biochemistry",
+              "type": "html",
+              "color": "#2e6f66"
+            }
+          ]
+        },
+        {
+          "id": "micro",
+          "title": "Micro",
+          "icon": "dna",
+          "accent": "#4b6c8c",
+          "items": [
+            {
+              "file": "CVS_Microbiology_Interactive.html",
+              "title": "CVS Microbiology",
+              "desc": "Cardiovascular infections: endocarditis, sepsis, bloodborne viruses and more",
+              "icon": "dna",
+              "dept": "Microbiology",
+              "type": "html",
+              "color": "#2e6f66"
+            }
+          ]
+        }
+      ],
+      "sub": "Physiology, Biochemistry and Microbiology"
+    },
     {
-     "id": "physiology",
-     "title": "Physiology",
-     "icon": "drop",
-     "accent": "#3d7a63",
-     "items": [
-      {
-       "file": "Renal_Physiology_MCQs_Interactive.html",
-       "title": "Renal Physiology MCQs",
-       "desc": "Interactive question bank on renal physiology, with answers",
-       "icon": "drop",
-       "dept": "Physiology",
-       "type": "html",
-       "color": "#2e6f66"
-      }
-     ]
+      "id": "renal",
+      "title": "Renal",
+      "icon": "drop",
+      "accent": "#4a4b7c",
+      "subjects": [
+        {
+          "id": "physiology",
+          "title": "Physiology",
+          "icon": "drop",
+          "accent": "#3d7a63",
+          "items": [
+            {
+              "file": "Renal_Physiology_MCQs_Interactive.html",
+              "title": "Renal Physiology MCQs",
+              "desc": "Interactive question bank on renal physiology, with answers",
+              "icon": "drop",
+              "dept": "Physiology",
+              "type": "html",
+              "color": "#2e6f66"
+            }
+          ]
+        }
+      ],
+      "sub": "Physiology question bank"
     }
-   ],
-   "sub": "Physiology question bank"
-  }
- ]
+  ]
 }
