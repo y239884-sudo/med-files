@@ -67,7 +67,7 @@
   }
   function textOf(el) {
     var c = el.cloneNode(true);
-    var junk = c.querySelectorAll('.askai,.toolbar,.chips,.badge,nav,script,style,svg,.mbar,.cpmsg,.fnav,.me');
+    var junk = c.querySelectorAll('.askai,.toolbar,.chips,.badge,nav,script,style,svg,.mbar,.cpmsg,.fnav,.me,.yn-dock,.yn-chip,.yn-toast,.yn-open,canvas');
     for (var i = 0; i < junk.length; i++) if (junk[i].parentNode) junk[i].parentNode.removeChild(junk[i]);
     return clean(c.innerText || c.textContent || '');
   }
@@ -151,10 +151,8 @@
     return null;
   }
   function passage() {
-    var sel = '';
-    try { sel = String(window.getSelection ? window.getSelection().toString() : ''); } catch (e) {}
-    sel = clean(sel);
-    if (sel.length > 3) return { text: trim(sel, 900), fromSelection: true, el: null };
+    /* only text that is already on the page: never the reader's own selection,
+       highlights, drawings, notes or anything else kept on the device */
     var el = blockUnderMiddle() || nearestBlock() || looseUnderMiddle();
     if (el) {
       var t = textOf(el);
