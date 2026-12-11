@@ -2,16 +2,16 @@
   "name": "Medicosis",
   "short_name": "Medicosis",
   "description": "Your medical study library",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./?v=20261211q",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f5f8",
-  "theme_color": "#0b1220",
+  "background_color": "#fffdf6",
+  "theme_color": "#0f3b36",
   "icons": [
     {
-      "src": "icon.svg",
+      "src": "icon.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
