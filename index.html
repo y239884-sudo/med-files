@@ -483,18 +483,6 @@ footer{margin-bottom:0!important}
 .xf-sub{font-size:12px;color:#7b8189;margin-top:2px}
 .xf-when{font-size:12px;color:#9aa0a6;font-weight:700;white-space:nowrap}
 .xf-go{color:#0f3b36;opacity:.35;font-size:20px;font-weight:800;line-height:1}
-.ht-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ht{display:flex;gap:11px;align-items:flex-start;background:#fff;border:1px solid rgba(15,59,54,.10);
- border-radius:14px;padding:12px 13px;box-shadow:0 2px 8px rgba(15,59,54,.05)}
-.ht-ico{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:rgba(15,59,54,.07);color:#0f3b36;
- display:flex;align-items:center;justify-content:center}
-.ht-ico svg{width:15px;height:15px}
-.ht.gold .ht-ico{background:rgba(248,192,32,.18);color:#8a6a00}
-.ht-oai{width:17px!important;height:17px!important;color:#0f3b36}
-.ht-t{display:flex;flex-direction:column;gap:3px;min-width:0}
-.ht-t b{font-size:13.5px;color:#0f3b36;font-weight:800}
-.ht-t span{font-size:11.8px;line-height:1.42;color:#7b8189}
-@media (max-width:700px){.ht-row{grid-template-columns:1fr}}
 </style>
 
 <style id="home3">
@@ -762,18 +750,6 @@ footer{margin-bottom:0!important}
       '<span class="xf-count">' + readCount(opened) + ' of ' + totals().total + ' read</span></div>' +
       '<div class="xf-list">' + rows + '</div></section>';
   }
-  function howBlock() {
-    return '<section class="xfill"><div class="xf-head"><h3>How to use this</h3>' +
-      '<span class="xf-count">three tools, saved on your device</span></div><div class="ht-row">' +
-      '<div class="ht"><span class="ht-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5 19.5 8.5 8 20H4v-4z"/></svg></span>' +
-      '<span class="ht-t"><b>Highlight</b><span>Select any sentence and tap the gold chip to keep it.</span></span></div>' +
-      '<div class="ht"><span class="ht-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h9l5 5v11H5z"/><path d="M8 12h7"/><path d="M8 16h5"/></svg></span>' +
-      '<span class="ht-t"><b>Note</b><span>The pencil on a section opens a note box; it saves as you type.</span></span></div>' +
-      '<div class="ht gold"><span class="ht-ico"><svg class="ht-oai" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></span>' +
-      '<span class="ht-t"><b>Ask ChatGPT</b><span>The pill at the bottom sends the card you are reading.</span></span></div>' +
-      '</div></section>';
-  }
-
   function renderHome() {
     var opened = loadOpened();
     var mods = DATA.modules || [];
@@ -787,7 +763,7 @@ footer{margin-bottom:0!important}
       var kick = 'Module ' + (i + 1 < 10 ? '0' : '') + (i + 1);
       html += modHero('#' + encodeURIComponent(mod.id), mod.accent, mod.title, sub, kick, seen, n, i, MODART[mod.id]);
     });
-    html += '</div></section>' + contBlock(opened) + howBlock() +
+    html += '</div></section>' + contBlock(opened) +
             '<section class="stats">' +
             '<div>' + icon('doc') + '<b>' + totals().total + '</b><span>files</span></div>' +
             '<div>' + icon('layers') + '<b>' + mods.length + '</b><span>modules</span></div>' +
