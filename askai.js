@@ -46,7 +46,7 @@
   var go = document.getElementById('askaiGo'), cp = document.getElementById('askaiCopy');
   var CP_ICON = COPY;
   var TICK = '<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.8 9.4 17.6 19.5 6.8"/></svg>';
-  var QUESTION = 'Explain this simply, step by step, with one clinical example.';
+  var QUESTION = 'Explain this question in Arabic, in the simplest possible way, for a student who understands nothing about it yet. Go step by step, keep every sentence short, give one clinical example, and finish with a short funny memory hook that helps me remember it.';
 
   function clean(t) { return String(t || '').replace(/\s+/g, ' ').replace(/([.?!])(?=[A-Z])/g, '$1 ').trim(); }
   function trim(t, max) {
