@@ -325,7 +325,8 @@
     + '#nav{order:1;flex:1 0 100%!important;gap:8px!important;padding-bottom:2px!important}'
     + '#nav a{font-size:14px!important;padding:8px 14px!important}'
     + '#search{order:2;flex:1 1 auto!important;width:auto!important;min-width:0!important;font-size:15px!important;padding:9px 12px!important}'
-    + '#theme,#print{order:2;padding:9px 12px!important}}'
+    + '#theme,#print{order:2;padding:9px 12px!important}'
+    + 'section,.sec,#main>*{scroll-margin-top:118px!important}}'
     + '@media print{.yn-chip,.yn-toast{display:none!important}'
     + 'mark.yn-hl{background:none;color:inherit}}';
 
