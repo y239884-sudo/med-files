@@ -295,6 +295,14 @@
     + '.nb{position:static!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}'
     + 'html.has-nav main,html.has-nav #m,html.has-nav #main{padding-left:64px!important;padding-right:64px!important}'
     + '@media (max-width:559px){html.has-nav main,html.has-nav #m,html.has-nav #main{padding-left:52px!important;padding-right:52px!important}}'
+    /* phones: smaller edge handles, set low enough to clear the sticky chip/search bar */
+    + '@media (max-width:700px){html.has-nav #pv,html.has-nav #nx,html.has-nav #prev,html.has-nav #next,html.has-nav button.nav{'
+    + 'top:63%!important;left:auto!important;right:auto!important;'
+    + 'height:34px!important;min-height:34px!important;max-height:34px!important;min-width:34px!important;max-width:34px!important;width:34px!important;'
+    + 'padding:0!important;font-size:12px!important;border-radius:99px!important;opacity:.94!important}'
+    + 'html.has-nav #pv,html.has-nav #prev{left:4px!important;right:auto!important}'
+    + 'html.has-nav #nx,html.has-nav #next{right:4px!important;left:auto!important}'
+    + 'html.has-nav main,html.has-nav #m,html.has-nav #main{padding-left:44px!important;padding-right:44px!important}}'
     + '@media print{.yn-chip,.yn-toast{display:none!important}'
     + 'mark.yn-hl{background:none;color:inherit}}';
 
