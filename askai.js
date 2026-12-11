@@ -850,7 +850,9 @@
   var SVG3='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1877f2"/><path fill="#fff" d="M31 24.5h-4.6V40h-6.2V24.5h-3.3v-5.2h3.3v-3c0-4.4 2.6-6.8 6.6-6.8 1.9 0 3.5.2 4 .2v4.8h-2.7c-2.1 0-2.5 1-2.5 2.5v2.3h5.1l-.7 5.2z"/></svg>';
   var CSS=[
     'html body main{padding-bottom:26px!important}',
-    '.yn-cbar{margin:22px 0 0!important;padding:26px 16px 30px!important;background:#0b2b23;color:#cfe3dc;text-align:center;font-size:13px;line-height:1.8;border-top:1px solid rgba(255,255,255,.08);clear:both}',
+    'html body{padding-bottom:0!important;margin-bottom:0!important}',
+    'html{overflow-x:hidden}',
+    '.yn-cbar{margin:22px 0 0!important;padding-bottom:26px!important;padding:26px 16px 30px!important;background:#0b2b23;color:#cfe3dc;text-align:center;font-size:13px;line-height:1.8;border-top:1px solid rgba(255,255,255,.08);clear:both}',
     '.yn-cbar .yn-cfmark{margin:0;font-size:13px;color:#cfe3dc}',
     '.yn-cbar .yn-cfmark b{color:#f8c020;font-size:14px;letter-spacing:.4px}',
     '.yn-cbar .yn-cfmark span{color:#fff}',
@@ -877,7 +879,7 @@
       + '<a href="https://t.me/JustYahya" target="_blank" rel="noopener">'+SVG2+'@JustYahya</a>'
       + '<a href="https://www.facebook.com/share/19DwVrCG4W/" target="_blank" rel="noopener">'+SVG3+'Yahya Ali</a>'
       + '</div>'
-      + '<p class="yn-cnote" dir="rtl">يمكنك إضافة الصفحة للشاشة الرئيسية لسرعة الوصول</p>';
+      + '<p class="yn-cnote" dir="rtl">أضف الصفحة للشاشة الرئيسية للوصول السريع</p>';
     document.body.appendChild(f);
     var cr=document.getElementById('credit'); if(cr) cr.style.display='none';
     document.body.style.paddingBottom='0px'; document.documentElement.style.paddingBottom='0px';
