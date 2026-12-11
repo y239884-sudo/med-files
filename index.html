@@ -92,8 +92,8 @@
     background:
       radial-gradient(120% 130% at 88% 0%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 62%),
       linear-gradient(160deg,color-mix(in srgb,var(--accent) 9%,#fff),#fff 58%)}
-  .mod-glyph{position:absolute;right:-14px;bottom:-26px;z-index:-1;width:150px;height:150px;
-    color:var(--accent);opacity:.13;transform:rotate(-8deg)}
+  .mod-glyph{position:absolute;right:-22px;bottom:-30px;z-index:-1;width:140px;height:140px;
+    transform:none}
   .mod-glyph svg{width:100%;height:100%}
   .mod:active{transform:scale(.988)}
   @media (hover:hover){
@@ -140,12 +140,14 @@
       linear-gradient(160deg,var(--paper),var(--paper-2) 62%)}
   .mod-t{color:#0a2a26}
   .mod-sub{color:#6f6a5c}
-  .mod-glyph{color:#0f3b36;opacity:.09}
-  .mod-ico{color:#fff;background:linear-gradient(145deg,#12453d,#0f3b36);
-    box-shadow:0 8px 18px rgba(15,59,54,.24)}
-  .pill{color:#0f3b36;background:rgba(15,59,54,.06);border:1px solid rgba(15,59,54,.12)}
-  .mod-open{color:#0f3b36;opacity:.7}
-  .mod:hover{border-color:rgba(15,59,54,.35)}
+  .mod{--art-1:color-mix(in srgb,var(--accent) 16%,#fff);--art-2:color-mix(in srgb,var(--accent) 55%,#fff)}
+  .mod-glyph{color:inherit;opacity:1}
+  .mod-ico{color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 88%,#fff),
+      color-mix(in srgb,var(--accent) 76%,#0a2a26));
+    box-shadow:0 8px 18px color-mix(in srgb,var(--accent) 26%,transparent)}
+  .pill{color:color-mix(in srgb,var(--accent) 62%,#0a2a26);background:color-mix(in srgb,var(--accent) 8%,#fff);border:1px solid color-mix(in srgb,var(--accent) 18%,#fff)}
+  .mod-open{color:color-mix(in srgb,var(--accent) 62%,#0a2a26);opacity:.75}
+  .mod:hover{border-color:color-mix(in srgb,var(--accent) 40%,#fff)}
   .mods.sub .mod{min-height:0;padding:15px 16px;border-radius:var(--r-md)}
   .mods.sub .mod-ico{color:color-mix(in srgb,var(--accent) 60%,#0a2a26);
     background:color-mix(in srgb,var(--accent) 12%,#fff);
@@ -277,7 +279,7 @@
     .mods{grid-template-columns:1fr 1fr;gap:16px}
     .mod{min-height:168px;padding:22px 20px}
     .mod-t{font-size:1.34rem}
-    .mod-glyph{width:190px;height:190px;right:-18px;bottom:-34px}
+    .mod-glyph{width:172px;height:172px;right:-26px;bottom:-36px}
     .grid{grid-template-columns:repeat(auto-fill,minmax(288px,1fr))}
     .head h2{font-size:1.6rem}
   }
@@ -557,10 +559,12 @@
     return n;
   }
 
-  function modCard(href, accent, icoName, title, subline, pills, i) {
+  var MODART = {"psychology": "<svg viewBox=\"0 0 120 120\" fill=\"none\"><path d=\"M58,20 C74,10 96,14 102,28 C116,30 120,46 110,54 C118,66 110,82 96,84 C92,100 74,106 62,98 C48,108 30,100 28,86 C14,84 8,66 18,56 C10,44 20,26 36,28 C42,20 50,18 58,20 Z\" fill=\"var(--art-1)\"/><path d=\"M60,26 C56,46 56,74 60,96\" stroke=\"var(--art-2)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M34,42 C44,40 50,48 46,56\" stroke=\"var(--art-2)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M86,40 C76,38 70,48 76,56\" stroke=\"var(--art-2)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M40,68 C48,66 54,74 50,82\" stroke=\"var(--art-2)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M82,66 C74,64 68,74 72,82\" stroke=\"var(--art-2)\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>", "cvs": "<svg viewBox=\"0 0 120 120\" fill=\"none\"><path d=\"M62,106 C40,88 24,72 24,56 C24,41 34,32 46,32 C54,32 60,37 62,44 C64,37 70,32 78,32 C90,32 100,41 100,56 C100,72 84,88 62,106 Z\" fill=\"var(--art-1)\"/><path d=\"M54,36 C48,24 54,14 64,14 C72,14 76,20 76,26\" stroke=\"var(--art-2)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M62,48 C62,62 60,76 58,90\" stroke=\"var(--art-2)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M36,52 C46,48 54,54 56,62\" stroke=\"var(--art-2)\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>", "renal": "<svg viewBox=\"0 0 120 120\" fill=\"none\"><path d=\"M70,18 C90,20 102,38 100,58 C98,80 84,98 66,98 C54,98 46,88 46,76 C46,68 40,64 34,60 C24,54 22,40 30,31 C39,21 55,16 70,18 Z\" fill=\"var(--art-1)\"/><path d=\"M46,72 C42,82 42,92 46,100\" stroke=\"var(--art-2)\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M34,60 C40,56 46,56 52,60\" stroke=\"var(--art-2)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M62,38 C74,34 88,40 92,52\" stroke=\"var(--art-2)\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M60,62 C72,58 84,64 88,76\" stroke=\"var(--art-2)\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"};
+
+  function modCard(href, accent, icoName, title, subline, pills, i, art) {
     var pl = pills.map(function (p) { return '<span class="pill">' + esc(p) + '</span>'; }).join('');
     return '<a class="mod" href="' + href + '" style="--accent:' + esc(accent) + ';--i:' + i + '">' +
-             '<span class="mod-glyph" aria-hidden="true">' + icon(icoName, true) + '</span>' +
+             '<span class="mod-glyph" aria-hidden="true">' + (art || icon(icoName, true)) + '</span>' +
              '<span class="mod-top">' +
                '<span class="mod-ico">' + icon(icoName) + '</span>' +
                '<span><span class="mod-t">' + esc(title) + '</span>' +
@@ -582,7 +586,7 @@
       var pills = [files(n)];
       if (sn > 1) pills.push(subs(sn));
       if (seen) pills.push(seen + ' opened');
-      html += modCard('#' + encodeURIComponent(mod.id), mod.accent, mod.icon || 'folder', mod.title, sub, pills, i);
+      html += modCard('#' + encodeURIComponent(mod.id), mod.accent, mod.icon || 'folder', mod.title, sub, pills, i, MODART[mod.id]);
     });
     html += '</div></section>' +
             '<section class="stats">' +
