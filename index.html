@@ -166,10 +166,14 @@
   .card .body{min-width:0}
   .card .t{display:block;font-weight:650;font-size:.99rem;line-height:1.35}
   .card .d{display:block;color:var(--mut);font-size:.84rem;margin-top:2px}
+  .card .tags{display:block;margin-top:7px}
+  .card .tags .dept{margin-top:0;margin-right:5px}
   .card .dept{display:inline-block;margin-top:7px;padding:2px 8px;border-radius:99px;
     font-size:.67rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase;
     color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,#fff);
     border:1px solid color-mix(in srgb,var(--accent) 22%,#fff)}
+  .card .dept.type{background:#f1f5f9;border-color:#e2e8f0;color:#475569}
+  .card.is-ext .t::after{content:"\2197";font-size:.8em;margin-left:5px;opacity:.45}
   .card .opened{display:none;margin-top:6px;font-size:.72rem;color:var(--accent);opacity:.9}
   .card.is-opened .opened{display:block}
   .card.is-opened{border-color:color-mix(in srgb,var(--accent) 26%,#fff)}
@@ -335,7 +339,13 @@
     pulse: '<path d="M3 12h3.6l2.4-6 4 12L15.6 12H21"/>',
     flask: '<path d="M9.5 3.5h5"/><path d="M10.5 3.5v5.2L6.2 17a2.4 2.4 0 0 0 2.1 3.5h7.4a2.4 2.4 0 0 0 2.1-3.5L13.5 8.7V3.5"/><path d="M7.6 14.5h8.8"/>',
     hex: '<path d="M12 3.2l7.5 4.3v8.9L12 20.8 4.5 16.4V7.5L12 3.2z"/><circle cx="12" cy="12" r="2.4"/>',
-    folder: '<path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h7.5A1.5 1.5 0 0 1 20 10v7.5A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5v-10z"/>'
+    folder: '<path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h7.5A1.5 1.5 0 0 1 20 10v7.5A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5v-10z"/>',
+    doc: '<path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M9.5 12h5M9.5 15h5"/>',
+    pdf: '<path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M9.3 16.6c1.4-2.4 2.1-4.6 2.1-6.1 0-.8-.4-1.3-1-1.3-.7 0-1 .6-1 1.4 0 1.9 1.5 4 3.2 4.9.9.5 1.8.6 2.4.3"/>',
+    image: '<rect x="3.8" y="5" width="16.4" height="14" rx="2.4"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 4.6-4.3 3.1 2.7 2.6-2.3 4.7 4.2"/>',
+    video: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m10.4 9.4 5.2 2.9-5.2 2.9z"/>',
+    audio: '<path d="M9.5 16.6V7.4l7-1.6v8.8"/><circle cx="7.6" cy="17.1" r="2.1"/><circle cx="14.6" cy="15.2" r="2.1"/>',
+    sheet: '<rect x="4" y="4.5" width="16" height="15" rx="2.2"/><path d="M4 9.6h16M4 14.4h16M9.8 9.6v9.9M14.4 9.6v9.9"/>'
   };
 
   function icon(name) {
@@ -360,6 +370,31 @@
     return 'opened a while ago';
   }
   function files(n) { return n + (n === 1 ? ' file' : ' files'); }
+
+  var TYPE = {
+    html:  { icon: 'doc',   label: '' },
+    pdf:   { icon: 'pdf',   label: 'PDF' },
+    image: { icon: 'image', label: 'Image' },
+    video: { icon: 'video', label: 'Video' },
+    audio: { icon: 'audio', label: 'Audio' },
+    sheet: { icon: 'sheet', label: 'Sheet' },
+    doc:   { icon: 'doc',   label: 'Document' }
+  };
+  var EXT = {
+    htm:'html', pdf:'pdf', jpg:'image', jpeg:'image', png:'image', gif:'image', webp:'image',
+    svg:'image', avif:'image', heic:'image', mp4:'video', mov:'video', webm:'video', m4v:'video',
+    mp3:'audio', m4a:'audio', wav:'audio', ogg:'audio', xls:'sheet', xlsx:'sheet', csv:'sheet',
+    doc:'doc', docx:'doc', ppt:'doc', pptx:'doc', txt:'doc', md:'doc'
+  };
+  function typeOf(it) {
+    var t = String(it.type || '').toLowerCase();
+    if (!t) {
+      var m = /\.([a-z0-9]+)(?:[?#].*)?$/i.exec(it.file || '');
+      t = m ? m[1].toLowerCase() : 'html';
+    }
+    t = EXT[t] || t;
+    return TYPE[t] ? t : 'doc';
+  }
 
   var DATA = null;
 
@@ -436,13 +471,20 @@
                '</div><div class="grid" style="--accent:' + esc(accent) + '">';
     items.forEach(function (it, i) {
       var ts = opened[it.file];
-      html += '<a class="card' + (ts ? ' is-opened' : '') + '" href="' + encodeURI(it.file) +
-              '" data-file="' + esc(it.file) + '" style="--i:' + i + '">' +
-                '<span class="ico">' + icon(it.icon) + '</span>' +
+      var ty = typeOf(it);
+      var info = TYPE[ty];
+      var ext = ty !== 'html';
+      html += '<a class="card' + (ts ? ' is-opened' : '') + (ext ? ' is-ext' : '') + '" href="' + encodeURI(it.file) +
+              '" data-file="' + esc(it.file) + '" style="--i:' + i + '"' +
+              (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+                '<span class="ico">' + icon(it.icon && ty === 'html' ? it.icon : info.icon) + '</span>' +
                 '<span class="body">' +
                   '<span class="t">' + esc(it.title) + '</span>' +
                   '<span class="d">' + esc(it.desc || '') + '</span>' +
-                  (it.dept ? '<span class="dept">' + esc(it.dept) + '</span>' : '') +
+                  '<span class="tags">' +
+                    (it.dept ? '<span class="dept">' + esc(it.dept) + '</span>' : '') +
+                    (info.label ? '<span class="dept type">' + esc(info.label) + '</span>' : '') +
+                  '</span>' +
                   '<span class="opened">' + (ts ? esc(ago(ts)) : '') + '</span>' +
                 '</span>' +
               '</a>';
