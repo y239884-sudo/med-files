@@ -808,6 +808,7 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    if (tb.querySelectorAll('.bar-row .btn').length >= 3) tb.classList.add('yn-3icons');
     autoHide(document.getElementById('score'), 'down');
     autoHide(document.querySelector('.scorebar'), 'up');
     watchFade(strip);
