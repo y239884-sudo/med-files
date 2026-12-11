@@ -842,3 +842,42 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* ---------- contact bar: dark social footer, in flow, on every page ---------- */
+(function () {
+  var SVG1='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75V40h7a3 3 0 0 0 3-3V16.2z"/><path fill="#1e88e5" d="M3 16.2l3.6 1.7L13 23.7V40H6a3 3 0 0 1-3-3V16.2z"/><path fill="#e53935" d="M35 11.2 24 19.4 13 11.2l-3.3 2.5L13 23.7l11 8.2 11-8.2 3.3-10-3.3-2.5z"/><path fill="#c62828" d="M3 12.3V16.2l10 7.5V11.2l-3.1-2.3A3 3 0 0 0 3 12.3z"/><path fill="#fbc02d" d="M45 12.3v3.9l-10 7.5V11.2l3.1-2.3A3 3 0 0 1 45 12.3z"/></svg>';
+  var SVG2='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#29a9eb"/><path fill="#fff" d="M34.9 13.4 10.9 22.7c-1.6.6-1.6 1.6-.3 2l6.2 1.9 2.4 7.2c.3.8.5 1.1 1.2 1.1.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.2-1l4-18.9c.4-1.7-.7-2.5-1.8-2.1zM19.3 25.9l11.5-7.3c.5-.3 1 .1.6.5l-9.6 8.7-.4 4-2.1-5.9z"/></svg>';
+  var SVG3='<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1877f2"/><path fill="#fff" d="M31 24.5h-4.6V40h-6.2V24.5h-3.3v-5.2h3.3v-3c0-4.4 2.6-6.8 6.6-6.8 1.9 0 3.5.2 4 .2v4.8h-2.7c-2.1 0-2.5 1-2.5 2.5v2.3h5.1l-.7 5.2z"/></svg>';
+  var CSS=[
+    '.yn-cbar{margin:34px 0 0!important;padding:26px 16px 30px!important;background:#0b2b23;color:#cfe3dc;text-align:center;font-size:13px;line-height:1.8;border-top:1px solid rgba(255,255,255,.08);clear:both}',
+    '.yn-cbar .yn-cfmark{margin:0;font-size:13px;color:#cfe3dc}',
+    '.yn-cbar .yn-cfmark b{color:#f8c020;font-size:14px;letter-spacing:.4px}',
+    '.yn-cbar .yn-cfmark span{color:#fff}',
+    '.yn-cbar .yn-cfsp{width:13px;height:13px;vertical-align:-2px;margin-right:5px;color:#f8c020;opacity:.8}',
+    '.yn-fcontact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:14px auto 0;max-width:100%}',
+    '.yn-fcontact a{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:6px 11px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap;text-decoration:none;color:#f2fbf9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}',
+    '.yn-fcontact a:nth-child(1){color:#ffe9b0;background:rgba(248,192,32,.12);border-color:rgba(248,192,32,.34)}',
+    '.yn-fcontact a:nth-child(2){color:#c9e9ff;background:rgba(64,160,235,.14);border-color:rgba(64,160,235,.38)}',
+    '.yn-fcontact a:nth-child(3){color:#d3dcff;background:rgba(90,120,235,.16);border-color:rgba(90,120,235,.4)}',
+    '.yn-fcontact svg{width:15px;height:15px;flex:0 0 auto;border-radius:4px}',
+    '.yn-cnote{margin:14px auto 0;max-width:460px;font-size:11px;line-height:1.6;color:#9fc3b8;direction:rtl}',
+    '@media (max-width:420px){.yn-fcontact{gap:6px}.yn-fcontact a{font-size:11px;padding:6px 9px}.yn-fcontact svg{width:13px;height:13px}.yn-cnote{font-size:10.5px}}',
+    '@media (min-width:760px){.yn-cbar{padding:30px 24px 34px!important;font-size:14px}.yn-fcontact a{min-height:36px;padding:7px 14px;font-size:13px}.yn-fcontact svg{width:16px;height:16px}}'
+  ].join('');
+  function go(){
+    if(document.querySelector('.yn-cbar')||document.querySelector('.fcontact')) return;
+    if(!document.getElementById('yn-cbar-style')){
+      var st=document.createElement('style'); st.id='yn-cbar-style'; st.appendChild(document.createTextNode(CSS)); document.head.appendChild(st);
+    }
+    var f=document.createElement('footer'); f.className='yn-cbar';
+    f.innerHTML='<p class="yn-cfmark"><svg class="yn-cfsp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.7 9.6 20 11.3 13.7 13 12 19.4 10.3 13 4 11.3 10.3 9.6z"/></svg><b>Medicosis</b> · a study library by <span>Yahya Ali</span></p>'
+      + '<div class="yn-fcontact">'
+      + '<a href="mailto:y239884@gmail.com">'+SVG1+'y239884@gmail.com</a>'
+      + '<a href="https://t.me/JustYahya" target="_blank" rel="noopener">'+SVG2+'@JustYahya</a>'
+      + '<a href="https://www.facebook.com/share/19DwVrCG4W/" target="_blank" rel="noopener">'+SVG3+'Yahya Ali</a>'
+      + '</div>'
+      + '<p class="yn-cnote" dir="rtl">يمكنك إضافة الصفحة للشاشة الرئيسية لسرعة الوصول</p>';
+    document.body.appendChild(f);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
