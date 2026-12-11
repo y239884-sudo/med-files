@@ -879,7 +879,7 @@
       + '<a href="https://t.me/JustYahya" target="_blank" rel="noopener">'+SVG2+'@JustYahya</a>'
       + '<a href="https://www.facebook.com/share/19DwVrCG4W/" target="_blank" rel="noopener">'+SVG3+'Yahya Ali</a>'
       + '</div>'
-      + '<p class="yn-cnote" dir="rtl">أضف الصفحة للشاشة الرئيسية للوصول السريع</p>';
+      + '<p class="yn-cnote" dir="rtl">ضيف الصفحة على شاشتك الرئيسية للوصول السريع</p>';
     document.body.appendChild(f);
     var pill=document.querySelector('.askai');
     function clearBar(){
