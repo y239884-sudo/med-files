@@ -382,6 +382,23 @@
     .mod,.card,.bar span,.ico{transition:none !important}
     .mod,.mod-hero,.card{opacity:1;transform:none}
   }
+
+  /* ---- tablet / landscape: use the width, keep the phone design ---- */
+  @media (min-width:700px){
+    .wrap{max-width:1040px;padding:22px 28px 56px}
+    .topbar-in{max-width:1040px;padding:10px 24px}
+    .mods{grid-template-columns:repeat(2,1fr)}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .hero{padding:22px 26px 18px}
+    .headline{font-size:2.05rem;max-width:24ch}
+    .subline{max-width:54ch}
+    .stats{max-width:560px}
+    .hh-in{max-width:64%}
+    footer{margin-bottom:-56px}
+  }
+  @media (min-width:1080px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+  }
 </style>
 </head>
 <body>
