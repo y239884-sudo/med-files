@@ -111,6 +111,13 @@
     font-size:.74rem;font-weight:700;color:var(--accent);
     opacity:.55;transition:opacity .18s var(--ease), transform .18s var(--ease);transform:translateX(-2px)}
 
+
+  .deco{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.95}
+  .hero-in,.hero .progress{position:relative;z-index:1}
+  .nav a svg{width:13px;height:13px;margin-right:5px;vertical-align:-2px;opacity:.85}
+  .stats div svg{width:18px;height:18px;color:#0f3b36;opacity:.42;margin-bottom:4px}
+  footer .fsp{width:13px;height:13px;vertical-align:-2px;margin-right:5px;color:#f8c020;opacity:.8}
+  .sec-title{display:inline-flex;align-items:center;gap:7px}
   /* home module cards: white surfaces, teal marks, yellow action */
   .mods:not(.sub) .mod{background:#fff;border-color:#e7e3d6;box-shadow:0 2px 4px rgba(15,59,54,.05),0 14px 30px rgba(15,59,54,.07)}
   .mods:not(.sub) .mod::before{background:
@@ -354,9 +361,9 @@
   <div class="topbar-in">
     <a class="brand" href="#"><img src="icon.svg" alt=""><span class="brand-wm"><svg class="" viewBox="0 0 556 100" preserveAspectRatio="xMinYMid meet" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="butt" stroke-linejoin="miter"><g transform="translate(0.00,0)"><path d="M10,100 L10,6 L37,64 L64,6 L64,100"/></g><g transform="translate(80.00,0)"><path d="M10,0 L10,100"/><path d="M10,8 L56,8"/><path d="M10,50 L48,50"/><path d="M10,92 L56,92"/></g><g transform="translate(152.00,0)"><path d="M10,0 L10,100"/><path d="M10,8 C50,8 60,28 60,50 C60,72 50,92 10,92"/></g><g transform="translate(228.00,0)"><path d="M10,0 L10,100"/></g><g transform="translate(254.00,0)"><path d="M56,22 C48,6 26,4 15,24 C7,39 7,61 15,76 C26,96 48,94 56,78"/></g><g transform="translate(326.00,0)"><path d="M32,8 C13,8 5,27 5,50 C5,73 13,92 32,92 C51,92 59,73 59,50 C59,27 51,8 32,8 Z"/></g><g transform="translate(396.00,0)"><path d="M55,22 C47,6 25,5 15,20 C6,34 13,47 30,51 C47,55 54,64 47,78 C37,96 15,92 8,76"/></g><g transform="translate(466.00,0)"><path d="M10,0 L10,100"/></g><g transform="translate(492.00,0)"><path d="M55,22 C47,6 25,5 15,20 C6,34 13,47 30,51 C47,55 54,64 47,78 C37,96 15,92 8,76"/></g></svg></span></a>
     <div class="nav">
-      <a data-nav href="#psychology">Psychology</a>
-      <a data-nav href="#cvs">CVS</a>
-      <a data-nav href="#renal">Renal</a>
+      <a data-nav href="#psychology"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 17.5h5"/><path d="M10.5 20.5h3"/><path d="M12 3.5a6 6 0 0 0-3.4 10.9v3.1h6.8v-3.1A6 6 0 0 0 12 3.5z"/></svg>Psychology</a>
+      <a data-nav href="#cvs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.6l2.4-6 4 12L15.6 12H21"/></svg>CVS</a>
+      <a data-nav href="#renal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s5.8 6.1 5.8 9.8a5.8 5.8 0 0 1-11.6 0C6.2 9.6 12 3.5 12 3.5z"/></svg>Renal</a>
       <a class="go" href="#psychology">Start</a>
     </div>
   </div>
@@ -365,6 +372,16 @@
 <div class="wrap">
   <header class="hero">
     <div class="mesh" aria-hidden="true"></div>
+    <svg class="deco" viewBox="0 0 400 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <circle cx="322" cy="86" r="104" fill="none" stroke="rgba(248,192,32,.26)" stroke-width="1.3"/>
+      <circle cx="322" cy="86" r="66" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="1.3"/>
+      <circle cx="352" cy="212" r="40" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="1.3"/>
+      <circle cx="238" cy="228" r="22" fill="none" stroke="rgba(248,192,32,.18)" stroke-width="1.3"/>
+      <path d="M330 30 L334 44 L348 48 L334 52 L330 66 L326 52 L312 48 L326 44 Z" fill="#f8c020" opacity=".9"/>
+      <path d="M262 132 L264.4 139.6 L272 142 L264.4 144.4 L262 152 L259.6 144.4 L252 142 L259.6 139.6 Z" fill="#fffdf6" opacity=".4"/>
+      <circle cx="296" cy="176" r="2.6" fill="rgba(248,192,32,.75)"/>
+      <circle cx="256" cy="60" r="2" fill="rgba(255,253,246,.45)"/>
+    </svg>
     <div class="hero-in">
       <div class="hero-top">
         <div class="mark"><img src="icon.svg" alt="Medicosis"></div>
@@ -391,7 +408,7 @@
   </main>
 
   <p class="note">Add this page to your home screen from the share menu and it opens like an app. Every file opens on its own, nothing to install.</p>
-  <footer><b>Medicosis</b> · a study library by Yahya Ali</footer>
+  <footer><svg class="fsp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.7 9.6 20 11.3 13.7 13 12 19.4 10.3 13 4 11.3 10.3 9.6z"/></svg><b>Medicosis</b> · a study library by Yahya Ali</footer>
 </div>
 
 <script>
@@ -422,6 +439,8 @@
     image: '<rect x="3.8" y="5" width="16.4" height="14" rx="2.4"/><circle cx="9" cy="10" r="1.6"/><path d="m4.5 17.5 4.6-4.3 3.1 2.7 2.6-2.3 4.7 4.2"/>',
     video: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m10.4 9.4 5.2 2.9-5.2 2.9z"/>',
     audio: '<path d="M9.5 16.6V7.4l7-1.6v8.8"/><circle cx="7.6" cy="17.1" r="2.1"/><circle cx="14.6" cy="15.2" r="2.1"/>',
+    cap: '<path d="M12 4 2.8 8.2 12 12.4l9.2-4.2L12 4z"/><path d="M6 10.6v4.2c0 1.8 2.7 3.2 6 3.2s6-1.4 6-3.2v-4.2"/>',
+    spark: '<path d="M12 3.2 13.7 9.6 20 11.3 13.7 13 12 19.4 10.3 13 4 11.3 10.3 9.6z"/>',
     sheet: '<rect x="4" y="4.5" width="16" height="15" rx="2.2"/><path d="M4 9.6h16M4 14.4h16M9.8 9.6v9.9M14.4 9.6v9.9"/>'
   };
   function icon(name, big) {
@@ -528,9 +547,10 @@
       html += modCard('#' + encodeURIComponent(mod.id), mod.accent, mod.icon || 'folder', mod.title, sub, pills, i);
     });
     html += '</div></section>' +
-            '<section class="stats"><div><b>' + totals().total + '</b><span>files</span></div>' +
-            '<div><b>' + mods.length + '</b><span>modules</span></div>' +
-            '<div><b>0</b><span>installs</span></div></section>';
+            '<section class="stats">' +
+            '<div>' + icon('doc') + '<b>' + totals().total + '</b><span>files</span></div>' +
+            '<div>' + icon('layers') + '<b>' + mods.length + '</b><span>modules</span></div>' +
+            '<div>' + icon('cap') + '<b>0</b><span>installs</span></div></section>';
     app.innerHTML = html;
     document.title = (DATA.site && DATA.site.name) || 'Medicosis';
     updateMeter(); window.scrollTo(0, 0);
