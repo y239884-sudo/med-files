@@ -745,7 +745,7 @@
       + '<button class="btn" id="yn-print" title="Print">🖨️</button></div>';
     document.body.insertBefore(tb, document.body.firstChild);
     tb.querySelector('#yn-navrow').appendChild(strip);
-    if (hdr) hdr.style.display = 'none';
+    /* restored: keep the page's own header/title as before */
     var btnCount = tb.querySelectorAll('.bar-row .btn').length;
     if (btnCount >= 3) tb.classList.add('yn-3icons');
 
@@ -832,7 +832,7 @@
       var t = ev.target && ev.target.closest && ev.target.closest('#nav a,#nav button,#tabs button,.tab,.tabs a,.tabs button');
       if (t) animateSwitch();
     }, true);
-    Array.prototype.forEach.call(document.querySelectorAll('#credit,.corner,#mark'), function (e) { e.remove(); });
+    Array.prototype.forEach.call(document.querySelectorAll('.corner,#mark'), function (e) { e.remove(); });
     document.documentElement.classList.add('has-askai');
     var existing = document.querySelector('#topbar #nav');
     if (existing) { if (document.querySelectorAll('#topbar .bar-row .btn').length >= 3) document.getElementById('topbar').classList.add('yn-3icons'); autoHide(document.getElementById('score'), 'down'); autoHide(document.querySelector('.scorebar'), 'up'); watchFade(existing); return; }
@@ -841,27 +841,4 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
-})();
-
-/* ---------- footer normalization: clean stacked, no overlapping big bold inline ---------- */
-(function(){
-  var css=[
-    'footer{text-align:center!important;color:var(--muted,#64748b);font-size:13px!important;line-height:1.65!important;padding:22px 18px calc(26px + env(safe-area-inset-bottom))!important;overflow-wrap:break-word;word-break:normal;max-width:100%}',
-    'footer b{font-size:inherit!important;line-height:inherit!important;color:var(--teal,#0f766e);font-weight:700}',
-    'footer.yn-ftop>b:first-of-type{display:block;font-size:15px!important;margin:0 0 7px}',
-    'footer.yn-ftop br{display:none}'
-  ].join('');
-  function fix(){
-    var fs=document.querySelectorAll('footer'),i,f,h;
-    for(i=0;i<fs.length;i++){
-      f=fs[i]; h=f.innerHTML;
-      if(/^<b>[^<]*prepared by[^<]*<\/b>\s*<br\s*\/?>/i.test(h)) f.className=(f.className?f.className+' ':'')+'yn-ftop';
-    }
-  }
-  function go(){
-    if(document.getElementById('yn-foot-style')) return;
-    var st=document.createElement('style'); st.id='yn-foot-style'; st.appendChild(document.createTextNode(css));
-    document.head.appendChild(st); fix();
-  }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
