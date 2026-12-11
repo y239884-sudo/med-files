@@ -35,7 +35,7 @@
   /* ---------- hero ---------- */
   .hero{
     position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;color:#fff;
-    background:linear-gradient(115deg,#0b1220 0%,#1b2a45 28%,#334155 52%,#1b2a45 76%,#0b1220 100%);
+    background:linear-gradient(115deg,#0b1220 0%,#312e81 26%,#0f766e 50%,#4c1d95 74%,#0b1220 100%);
     background-size:260% 260%;
     animation:heroDrift 24s ease-in-out infinite;
     box-shadow:0 12px 32px rgba(11,18,32,.28);
@@ -47,9 +47,9 @@
   }
   .hero .aura{position:absolute;inset:-45%;pointer-events:none;filter:blur(14px);
     background:
-      radial-gradient(36% 36% at 22% 32%,rgba(99,102,241,.60),transparent 70%),
-      radial-gradient(32% 32% at 78% 26%,rgba(236,72,153,.46),transparent 70%),
-      radial-gradient(38% 38% at 62% 84%,rgba(34,211,238,.44),transparent 70%);
+      radial-gradient(36% 36% at 22% 32%,rgba(129,140,248,.75),transparent 70%),
+      radial-gradient(32% 32% at 78% 26%,rgba(244,114,182,.60),transparent 70%),
+      radial-gradient(38% 38% at 62% 84%,rgba(34,211,238,.60),transparent 70%);
     animation:auraMove 20s ease-in-out infinite alternate}
   @keyframes auraMove{
     from{transform:translate3d(-4%,-3%,0) scale(1)}
@@ -89,7 +89,8 @@
   .folders{display:grid;grid-template-columns:1fr;gap:12px}
   .folder{
     display:flex;align-items:center;gap:14px;text-decoration:none;
-    background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;
+    background:linear-gradient(140deg,color-mix(in srgb,var(--accent) 12%,#ffffff),#ffffff 58%);
+    border:1px solid color-mix(in srgb,var(--accent) 16%,var(--line));border-radius:20px;padding:16px;
     box-shadow:var(--shadow);position:relative;overflow:hidden;
     animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms);
     transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease);
