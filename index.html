@@ -807,5 +807,21 @@
   } catch (e) {}
 })();
 </script>
+<style id="tabfill">
+/* tabfill: on a tablet the page fills the height instead of ending in a white band */
+html{height:100%}
+body{min-height:100dvh;display:flex;flex-direction:column}
+body>.wrap{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0}
+main#app{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0}
+@media screen and (min-width:560px){
+  body>.wrap>main#app{max-width:1240px;margin-left:auto;margin-right:auto;padding-left:22px;padding-right:22px}
+  footer{margin-top:auto;margin-bottom:0!important}
+}
+@media screen and (min-width:560px) and (min-height:880px){
+  .hero{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;min-height:250px}
+  .mods{grid-auto-rows:minmax(148px,1fr);flex:1 1 auto;align-content:start}
+  .mods .mod{min-height:148px}
+}
+</style>
 </body>
 </html>
