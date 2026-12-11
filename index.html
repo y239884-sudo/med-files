@@ -448,7 +448,7 @@
                '<span class="sec-count">' + files(totals().total) + '</span></div><div class="mods">';
     mods.forEach(function (mod, i) {
       var n = moduleCount(mod), seen = moduleSeen(mod, opened), sn = (mod.subjects || []).length;
-      var sub = sn > 1 ? subs(sn) : ((mod.subjects || [])[0] || {}).title || '';
+      var sub = subs(sn) + (sn === 1 ? ' · ' + (((mod.subjects || [])[0] || {}).title || '') : '');
       var pills = [files(n)];
       if (sn > 1) pills.push(subs(sn));
       if (seen) pills.push(seen + ' opened');
