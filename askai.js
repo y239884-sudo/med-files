@@ -605,3 +605,11 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startNotes);
   else startNotes();
 })();
+
+/* shared site chrome: the M lockup in the header and the notifications bell */
+(function () {
+  if (document.getElementById('cl-loader')) return;
+  var s = document.createElement('script');
+  s.id = 'cl-loader'; s.src = 'chrome.js?v=1'; s.defer = true;
+  document.head.appendChild(s);
+})();
