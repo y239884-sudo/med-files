@@ -169,26 +169,9 @@
               "color": "#2e6f66"
             }
           ]
-        },
-        {
-          "id": "micro",
-          "title": "Micro",
-          "icon": "dna",
-          "accent": "#4b6c8c",
-          "items": [
-            {
-              "file": "CVS_Microbiology_Interactive.html",
-              "title": "CVS Microbiology",
-              "desc": "Cardiovascular infections: endocarditis, sepsis, bloodborne viruses and more",
-              "icon": "dna",
-              "dept": "Microbiology",
-              "type": "html",
-              "color": "#2e6f66"
-            }
-          ]
         }
       ],
-      "sub": "Physiology, Biochemistry and Microbiology"
+      "sub": "Physiology and Biochemistry"
     },
     {
       "id": "renal",
