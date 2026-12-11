@@ -528,19 +528,26 @@
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'yn-zoom'; b.textContent = 'Expand';
         w.insertBefore(b, sv);
+        if (!sv.parentNode.getAttribute('data-ynhome')) {
+          var hid = 'ynhome-' + i;
+          sv.parentNode.setAttribute('data-ynhome', hid);
+          w.setAttribute('data-home', '[data-ynhome="' + hid + '"]');
+        }
         b.addEventListener('click', function () {
-          var home = w.parentNode, next = w.nextSibling;
+          var g = w.querySelector('svg');
+          var home = w.getAttribute('data-home') ? document.querySelector(w.getAttribute('data-home')) : null;
           if (w.classList.contains('yn-fs')) {
             w.classList.remove('yn-fs');
-            sv.style.width = '';
-            if (home) home.insertBefore(w, next);
+            if (g) { g.style.width = ''; g.style.minWidth = (window.innerWidth < 700 ? Math.min(nat, 900) : 0) + 'px'; }
+            if (home) home.insertBefore(w, home.firstChild);
             b.textContent = 'Expand';
             window.scrollTo(0, 0);
           } else {
+            var vb2 = (g && g.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+            var wide = vb2.length === 4 ? Math.min(vb2[2], 1200) : 760;
             document.body.appendChild(w);
             w.classList.add('yn-fs');
-            sv.style.width = nat + 'px';
-            sv.style.minWidth = nat + 'px';
+            if (g) { g.style.width = wide + 'px'; g.style.minWidth = wide + 'px'; }
             b.textContent = 'Close';
           }
         });
