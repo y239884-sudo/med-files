@@ -672,7 +672,7 @@
       '.yn-in{animation:ynIn .3s cubic-bezier(.22,.61,.36,1) both}',
       'html{scroll-behavior:smooth}',
       '#credit{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(90deg,#fde047,#fbbf24);color:#1e1b4b;font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none}',
-      '@media (max-width:700px){#topbar .bar-row{flex-wrap:wrap;gap:8px;padding:8px 10px}#yn-navrow{order:1;flex:1 0 100%}#topbar #search{order:2;flex:1 0 100%!important;width:100%!important;min-width:0!important;margin:0!important}#topbar .btn{order:3;flex:0 0 auto}#topbar #theme,#topbar #yn-theme{margin-left:auto!important}}'
+      '@media (max-width:700px){#topbar .bar-row{flex-wrap:wrap;gap:8px;padding:8px 10px}#yn-navrow{order:1;flex:1 0 100%}#topbar #search{order:2;flex:1 1 200px!important;width:auto!important;min-width:150px!important;margin-left:auto!important}#topbar .btn{order:2;flex:0 0 auto}#topbar.yn-3icons #search{flex:1 0 100%!important;width:100%!important;min-width:0!important;margin:0!important}#topbar.yn-3icons .btn{order:3;flex:1 1 0;min-width:0}}'
     ].join('');
     var st = document.createElement('style');
     st.id = 'yn-shell-style';
@@ -746,6 +746,9 @@
     document.body.insertBefore(tb, document.body.firstChild);
     tb.querySelector('#yn-navrow').appendChild(strip);
     if (hdr) hdr.style.display = 'none';
+    var btnCount = tb.querySelectorAll('.bar-row .btn').length;
+    if (btnCount >= 3) tb.classList.add('yn-3icons');
+
     document.documentElement.classList.add('yn-shell');
     var score = document.getElementById('score');
     if (score) {
@@ -831,7 +834,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('#credit,.corner,#mark'), function (e) { e.remove(); });
     document.documentElement.classList.add('has-askai');
     var existing = document.querySelector('#topbar #nav');
-    if (existing) { autoHide(document.getElementById('score'), 'down'); autoHide(document.querySelector('.scorebar'), 'up'); watchFade(existing); return; }
+    if (existing) { if (document.querySelectorAll('#topbar .bar-row .btn').length >= 3) document.getElementById('topbar').classList.add('yn-3icons'); autoHide(document.getElementById('score'), 'down'); autoHide(document.querySelector('.scorebar'), 'up'); watchFade(existing); return; }
     convert();
   }
 
