@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="medicosis-version" content="20261212v2">
+<meta name="medicosis-version" content="20261212v3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -917,7 +917,7 @@ footer{margin-bottom:0!important}
               (ext ? ' target="_blank" rel="noopener"' : '') + '>' +
                 '<span class="ico">' + icon(it.icon && ty === 'html' ? it.icon : info.icon) + '</span>' +
                 '<span class="body">' +
-                  '<span class="t">' + esc(it.title) + (newFor(it.file) ? '<span class="newchip">جديد</span>' : '') + '</span>' +
+                  '<span class="t">' + esc(it.title) + + '</span>' +
                   '<span class="tags">' +
                     (it.dept && it.dept !== sub.title ? '<span class="tag">' + esc(it.dept) + '</span>' : '') +
                     (info.label ? '<span class="tag type">' + esc(info.label) + '</span>' : '') +
@@ -1115,7 +1115,7 @@ main#app{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0
     font-size:11px;font-weight:800;vertical-align:1px;letter-spacing:.2px}
   @media (max-width:420px){.newbar{font-size:13px;padding:9px 11px}.newchip{font-size:10.5px;padding:2px 7px}}
 </style>
-<script src="chrome.js?v=3"></script>
+<script src="chrome.js?v=4"></script>
 <script src="askai.js?v=20261212z52"></script>
 </body>
 </html>
