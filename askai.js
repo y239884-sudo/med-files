@@ -303,6 +303,24 @@
     + 'html.has-nav #pv,html.has-nav #prev{left:4px!important;right:auto!important}'
     + 'html.has-nav #nx,html.has-nav #next{right:4px!important;left:auto!important}'
     + 'html.has-nav main,html.has-nav #m,html.has-nav #main{padding-left:44px!important;padding-right:44px!important}}'
+    /* phones and small tablets: readable wide diagrams and a less cramped layout */
+    + '@media (max-width:900px){.yn-wide{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;'
+    + 'padding:0 0 12px!important;margin:0!important;max-width:100%!important}'
+    + '.yn-wide svg{display:block;height:auto!important;max-width:none!important}'
+    + '.yn-zoom{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;font:600 13px system-ui,-apple-system,Segoe UI,Roboto;'
+    + 'padding:9px 15px;border-radius:99px;border:0;background:#0f3b36;color:#fff;box-shadow:0 4px 14px rgba(10,42,38,.22);cursor:pointer}'
+    + '.yn-wide.yn-fs{position:fixed!important;inset:0!important;z-index:2147483000!important;background:#fffdf6!important;'
+    + 'padding:14px!important;overflow:auto!important;margin:0!important}'
+    + '.yn-wide.yn-fs svg{min-width:0!important;width:auto!important;max-width:none!important}'
+    + '.yn-wide.yn-fs .yn-zoom{position:fixed;right:14px;bottom:14px;z-index:2147483001}}'
+    + '@media (max-width:700px){'
+    + '.card,.bx,.box{padding:16px 15px!important;border-radius:14px!important}'
+    + 'p,li{line-height:1.68!important}'
+    + '.chips{gap:9px!important}.chip{padding:8px 13px!important;font-size:14px!important}'
+    + '#tabs,.tabs,.nav-tabs{overflow-x:auto!important;gap:9px!important;padding:9px 10px!important;-webkit-overflow-scrolling:touch!important}'
+    + '#tabs>*,.tabs>*{flex:0 0 auto!important;white-space:nowrap!important;padding:9px 14px!important;font-size:14px!important}'
+    + '.op,.o,.opt{padding:12px 12px!important;font-size:15.5px!important;line-height:1.45!important}'
+    + '.sec h2,.card h3,.q h3{font-size:1.08rem!important;line-height:1.35!important}}'
     + '@media print{.yn-chip,.yn-toast{display:none!important}'
     + 'mark.yn-hl{background:none;color:inherit}}';
 
@@ -483,6 +501,37 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startNotes);
   else startNotes();
+
+  /* wide diagrams: give them their real size with horizontal swipe, plus an expand toggle */
+  (function () {
+    function widen() {
+      if (window.innerWidth > 900) return;
+      var svgs = document.querySelectorAll('svg[viewBox]');
+      for (var i = 0; i < svgs.length; i++) {
+        var sv = svgs[i];
+        var vb = (sv.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+        if (vb.length < 4 || !vb[2] || vb[2] < 560) continue;
+        if (sv.closest && sv.closest('.yn-wide')) continue;
+        if (sv.closest && sv.closest('.yn-chip')) continue;
+        var w = document.createElement('div');
+        w.className = 'yn-wide';
+        sv.parentNode.insertBefore(w, sv);
+        w.appendChild(sv);
+        sv.style.minWidth = (window.innerWidth < 700 ? Math.min(vb[2], 900) : 0) + 'px';
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'yn-zoom'; b.textContent = 'Expand';
+        b.addEventListener('click', function (wrap, btn) {
+          return function () {
+            wrap.classList.toggle('yn-fs');
+            btn.textContent = wrap.classList.contains('yn-fs') ? 'Close' : 'Expand';
+          };
+        }(w, b));
+        w.appendChild(b);
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', widen);
+    else widen();
+  })();
 
   /* mark pages that carry prev/next arrows so the text keeps clear of them */
   (function () {
