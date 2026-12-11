@@ -74,7 +74,7 @@
     letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
   .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
 
-  /* ---------- folder cards (home) ---------- */
+  /* ---------- folder cards ---------- */
   .folders{display:grid;grid-template-columns:1fr;gap:12px}
   .folder{
     display:flex;align-items:center;gap:14px;text-decoration:none;
@@ -101,8 +101,12 @@
   .folder-body .d{display:block;color:var(--mut);font-size:.83rem;margin-top:1px}
   .folder-arrow{color:var(--accent);font-size:1.5rem;line-height:1;opacity:.65;transition:transform .18s var(--ease)}
   @media (hover:hover){.folder:hover .folder-arrow{transform:translateX(3px)}}
+  .folders.sub .folder{padding:14px;border-radius:18px}
+  .folders.sub .folder-ico{width:42px;height:42px;border-radius:13px}
+  .folders.sub .folder-ico svg{width:20px;height:20px}
+  .folders.sub .folder-body .t{font-size:1.03rem}
 
-  /* ---------- file cards (subject view) ---------- */
+  /* ---------- crumbs / back ---------- */
   .back{
     display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--mut);
     font-size:.84rem;font-weight:600;padding:8px 2px;margin-bottom:4px;
@@ -114,7 +118,14 @@
   .subject-head .folder-ico svg{width:21px;height:21px}
   .subject-head h2{margin:0;font-size:1.28rem;font-weight:750}
   .subject-head .d{margin:1px 0 0;color:var(--mut);font-size:.83rem}
+  .chip{
+    display:inline-block;margin-left:7px;padding:1px 8px;border-radius:99px;vertical-align:2px;
+    font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,#fff);
+    border:1px solid color-mix(in srgb,var(--accent) 24%,#fff);
+  }
 
+  /* ---------- file cards ---------- */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:11px}
   .card{
     display:flex;gap:12px;align-items:flex-start;text-decoration:none;
@@ -197,7 +208,7 @@
   </main>
 
   <p class="note">Tip: add this page to your home screen from the share menu, and it opens like an app. Every file opens on its own, nothing to install.</p>
-  <footer>Medicosis · a study library by <b>Yahya Ali</b><br>Subjects and files load from files.json</footer>
+  <footer>Medicosis · a study library by <b>Yahya Ali</b><br>Modules, subjects and files load from files.json</footer>
 </div>
 
 <script>
@@ -246,17 +257,20 @@
     if (d < 30) return 'opened ' + d + ' days ago';
     return 'opened a while ago';
   }
+  function files(n) { return n + (n === 1 ? ' file' : ' files'); }
 
   var DATA = null;
 
+  function eachFile(fn) {
+    (DATA.modules || []).forEach(function (m) {
+      (m.subjects || []).forEach(function (s) { (s.items || []).forEach(function (it) { fn(it, s, m); }); });
+    });
+  }
   function totals() {
     var total = 0, seen = 0, opened = loadOpened();
-    (DATA.sections || []).forEach(function (s) {
-      (s.items || []).forEach(function (it) { total++; if (opened[it.file]) seen++; });
-    });
+    eachFile(function (it) { total++; if (opened[it.file]) seen++; });
     return { total: total, seen: seen };
   }
-
   function updateMeter() {
     var t = totals();
     var label = document.getElementById('meterLabel');
@@ -267,40 +281,58 @@
     count.textContent = t.seen + ' of ' + t.total + ' opened';
     bar.style.width = Math.round((t.seen / t.total) * 100) + '%';
   }
+  function moduleCount(mod) {
+    var n = 0;
+    (mod.subjects || []).forEach(function (s) { n += (s.items || []).length; });
+    return n;
+  }
+  function moduleSeen(mod, opened) {
+    var n = 0;
+    (mod.subjects || []).forEach(function (s) {
+      (s.items || []).forEach(function (it) { if (opened[it.file]) n++; });
+    });
+    return n;
+  }
+
+  function folderCard(href, accent, icoName, title, sub, i, cls) {
+    return '<a class="folder" href="' + href + '" style="--accent:' + esc(accent) + ';--i:' + i + '">' +
+             '<span class="folder-ico">' + icon(icoName) + '</span>' +
+             '<span class="folder-body"><span class="t">' + esc(title) + '</span>' +
+             '<span class="d">' + esc(sub) + '</span></span>' +
+             '<span class="folder-arrow" aria-hidden="true">›</span>' +
+           '</a>';
+  }
 
   function renderHome() {
     var opened = loadOpened();
-    var html = '<section class="sec"><h3 class="sec-title">Subjects</h3><div class="folders">';
-    (DATA.sections || []).forEach(function (sec, i) {
-      var items = sec.items || [];
-      var seen = items.filter(function (it) { return opened[it.file]; }).length;
-      var depts = [];
-      items.forEach(function (it) { if (it.dept && depts.indexOf(it.dept) < 0) depts.push(it.dept); });
-      var sub = items.length + (items.length === 1 ? ' file' : ' files') +
-                (depts.length ? ' · ' + depts.join(' + ') : '') +
-                (seen ? ' · ' + seen + ' opened' : '');
-      html += '<a class="folder" href="#' + esc(sec.id) + '" style="--accent:' + esc(sec.accent) + ';--i:' + i + '">' +
-                '<span class="folder-ico">' + icon(sec.icon || 'folder') + '</span>' +
-                '<span class="folder-body"><span class="t">' + esc(sec.title) + '</span>' +
-                '<span class="d">' + esc(sub) + '</span></span>' +
-                '<span class="folder-arrow" aria-hidden="true">›</span>' +
-              '</a>';
+    var html = '<section class="sec"><h3 class="sec-title">Modules</h3><div class="folders">';
+    (DATA.modules || []).forEach(function (mod, i) {
+      var n = moduleCount(mod);
+      var seen = moduleSeen(mod, opened);
+      var subs = (mod.subjects || []).length;
+      var sub = files(n) + (subs > 1 ? ' · ' + subs + ' subjects' : '') + (seen ? ' · ' + seen + ' opened' : '');
+      html += folderCard('#' + encodeURIComponent(mod.id), mod.accent, mod.icon || 'folder', mod.title, sub, i);
     });
     html += '</div></section>';
     app.innerHTML = html;
     document.title = (DATA.site && DATA.site.name) || 'Medicosis';
     updateMeter();
+    window.scrollTo(0, 0);
   }
 
-  function renderSubject(sec) {
+  function renderSubjectView(mod, sub, showBackTo) {
     var opened = loadOpened();
-    var html = '<a class="back" href="#"><span class="chev" aria-hidden="true">‹</span> All subjects</a>' +
-               '<div class="subject-head" style="--accent:' + esc(sec.accent) + '">' +
-                 '<span class="folder-ico">' + icon(sec.icon || 'folder') + '</span>' +
-                 '<div><h2>' + esc(sec.title) + '</h2>' +
-                 '<p class="d">' + (sec.items || []).length + ' files</p></div>' +
-               '</div><div class="grid" style="--accent:' + esc(sec.accent) + '">';
-    (sec.items || []).forEach(function (it, i) {
+    var accent = sub.accent || mod.accent;
+    var items = sub.items || [];
+    var html = '<a class="back" href="' + showBackTo + '"><span class="chev" aria-hidden="true">‹</span> ' +
+                 esc(showBackTo === '#' ? 'All modules' : mod.title) + '</a>' +
+               '<div class="subject-head" style="--accent:' + esc(accent) + '">' +
+                 '<span class="folder-ico">' + icon(sub.icon || mod.icon || 'folder') + '</span>' +
+                 '<div><h2>' + esc(showBackTo === '#' ? mod.title : sub.title) +
+                   (showBackTo === '#' && (mod.subjects || []).length === 1 ? '<span class="chip">' + esc(sub.title) + '</span>' : '') +
+                 '</h2><p class="d">' + files(items.length) + '</p></div>' +
+               '</div><div class="grid" style="--accent:' + esc(accent) + '">';
+    items.forEach(function (it, i) {
       var ts = opened[it.file];
       html += '<a class="card' + (ts ? ' is-opened' : '') + '" href="' + encodeURI(it.file) +
               '" data-file="' + esc(it.file) + '" style="--i:' + i + '">' +
@@ -315,16 +347,48 @@
     });
     html += '</div>';
     app.innerHTML = html;
-    document.title = sec.title + ' · ' + ((DATA.site && DATA.site.name) || 'Medicosis');
+    document.title = (showBackTo === '#' ? mod.title : mod.title + ' · ' + sub.title) + ' · ' +
+                     ((DATA.site && DATA.site.name) || 'Medicosis');
+    updateMeter();
+    window.scrollTo(0, 0);
+  }
+
+  function renderModule(mod) {
+    var subs = mod.subjects || [];
+    if (subs.length === 1) return renderSubjectView(mod, subs[0], '#');
+    var opened = loadOpened();
+    var html = '<a class="back" href="#"><span class="chev" aria-hidden="true">‹</span> All modules</a>' +
+               '<div class="subject-head" style="--accent:' + esc(mod.accent) + '">' +
+                 '<span class="folder-ico">' + icon(mod.icon || 'folder') + '</span>' +
+                 '<div><h2>' + esc(mod.title) + '</h2>' +
+                 '<p class="d">' + subs.length + ' subjects · ' + files(moduleCount(mod)) + '</p></div>' +
+               '</div><div class="folders sub">';
+    subs.forEach(function (s, i) {
+      var items = s.items || [];
+      var seen = items.filter(function (it) { return opened[it.file]; }).length;
+      html += folderCard('#' + encodeURIComponent(mod.id) + '/' + encodeURIComponent(s.id),
+                         s.accent || mod.accent, s.icon || mod.icon || 'folder', s.title,
+                         files(items.length) + (seen ? ' · ' + seen + ' opened' : ''), i);
+    });
+    html += '</div>';
+    app.innerHTML = html;
+    document.title = mod.title + ' · ' + ((DATA.site && DATA.site.name) || 'Medicosis');
     updateMeter();
     window.scrollTo(0, 0);
   }
 
   function route() {
     if (!DATA) return;
-    var id = (location.hash || '').replace(/^#/, '');
-    var sec = (DATA.sections || []).filter(function (s) { return s.id === id; })[0];
-    if (sec) renderSubject(sec); else renderHome();
+    var parts = (location.hash || '').replace(/^#/, '').split('/').filter(Boolean)
+                  .map(function (p) { try { return decodeURIComponent(p); } catch (e) { return p; } });
+    var mod = null, sub = null;
+    (DATA.modules || []).forEach(function (m) { if (m.id === parts[0]) mod = m; });
+    if (mod && parts[1]) {
+      (mod.subjects || []).forEach(function (s) { if (s.id === parts[1]) sub = s; });
+    }
+    if (mod && sub) renderSubjectView(mod, sub, '#' + encodeURIComponent(mod.id));
+    else if (mod) renderModule(mod);
+    else renderHome();
   }
 
   app.addEventListener('click', function (e) {
