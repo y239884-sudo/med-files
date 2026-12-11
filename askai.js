@@ -688,6 +688,38 @@
     if (window.MutationObserver) new MutationObserver(u).observe(el, { childList: true, subtree: true });
   }
 
+  function autoHide(el, dir) {
+    if (!el) return;
+    el.style.transition = 'transform .22s ease, opacity .22s ease';
+    var hidden = false, timer = null;
+    function set(h) {
+      hidden = h;
+      el.style.transform = h ? (dir === 'up' ? 'translateY(-140%)' : 'translateY(140%)') : '';
+      el.style.opacity = h ? '0' : '';
+      el.style.pointerEvents = h ? 'none' : '';
+    }
+    function clearOfTappables() {
+      var prev = el.style.pointerEvents;
+      el.style.pointerEvents = 'none';
+      var r = el.getBoundingClientRect(), ok = true;
+      [[r.left + 12, r.top + r.height / 2], [r.left + r.width / 2, r.top + r.height / 2],
+       [r.right - 12, r.top + r.height / 2], [r.left + r.width / 2, r.top + 5]].forEach(function (p) {
+        var e = document.elementFromPoint(p[0], p[1]);
+        if (!e || e.closest('.askai')) return;
+        if (e.closest('button,a[href],input,select,textarea,label,.opt,.option,.o')) ok = false;
+      });
+      el.style.pointerEvents = prev;
+      return ok;
+    }
+    function rest() { if (clearOfTappables()) set(false); }
+    window.addEventListener('scroll', function () {
+      set(true);
+      clearTimeout(timer);
+      timer = setTimeout(rest, 550);
+    }, { passive: true });
+    [600, 1600].forEach(function (t) { setTimeout(function () { if (!clearOfTappables()) set(true); }, t); });
+  }
+
   function pad() {
     var els = [document.getElementById('credit'), document.getElementById('score'), document.querySelector('.askai')].filter(Boolean);
     var tops = els.map(function (e) { return e.getBoundingClientRect().top; }).filter(function (v) { return v > 0; });
@@ -768,6 +800,8 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
+    autoHide(document.getElementById('score'), 'down');
+    autoHide(document.querySelector('.scorebar'), 'up');
     watchFade(strip);
     [80, 400, 1200, 2500].forEach(function (t) { setTimeout(pad, t); });
     window.addEventListener('resize', pad);
@@ -778,7 +812,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('#credit,.corner,#mark'), function (e) { e.remove(); });
     document.documentElement.classList.add('has-askai');
     var existing = document.querySelector('#topbar #nav');
-    if (existing) { watchFade(existing); return; }
+    if (existing) { autoHide(document.getElementById('score'), 'down'); autoHide(document.querySelector('.scorebar'), 'up'); watchFade(existing); return; }
     convert();
   }
 
