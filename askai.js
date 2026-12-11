@@ -905,3 +905,27 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
+
+/* ---------- silent visitor counter (Abacus; no cookies, no PII, nothing rendered) ---------- */
+(function () {
+  try {
+    var h = location.hostname;
+    if (!h || location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0') return;
+    var NS = 'yahya-medicosis';
+    var file = (location.pathname.split('/').pop() || 'index.html');
+    var slug = file.replace(/\.html?$/i, '').toLowerCase()
+      .replace(/-interactive$/, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'index';
+    function hit(key) {
+      try {
+        var u = 'https://abacus.jasoncameron.dev/hit/' + NS + '/' + encodeURIComponent(key);
+        var req = fetch(u, { mode: 'cors', credentials: 'omit', keepalive: true, cache: 'no-store' });
+        if (req && req.catch) req.catch(function () {});
+      } catch (e) {}
+    }
+    function go() { hit('all'); hit(slug); }
+    if (document.readyState === 'complete') setTimeout(go, 1200);
+    else window.addEventListener('load', function () { setTimeout(go, 1200); });
+  } catch (e) {}
+})();
