@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ملفات الطب</title>
-<meta name="description" content="Interactive study files">
+<title>Studiosis</title>
+<meta name="description" content="Your medical study library">
 <meta name="theme-color" content="#0f5f5a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg" type="image/svg+xml">
@@ -12,13 +12,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="ملفات الطب">
+<meta name="apple-mobile-web-app-title" content="Studiosis">
 <style>
   :root{
     --bg:#f6f5f1; --card:#ffffff; --ink:#151f2a; --mut:#5d6a78;
     --line:#e6e2d9; --teal:#0f5f5a;
     --shadow:0 1px 2px rgba(16,32,43,.06), 0 8px 22px rgba(16,32,43,.06);
-    --shadow-hover:0 2px 4px rgba(16,32,43,.08), 0 14px 32px rgba(16,32,43,.10);
+    --shadow-hover:0 2px 4px rgba(16,32,43,.08), 0 16px 34px rgba(16,32,43,.12);
+    --ease:cubic-bezier(.22,.61,.36,1);
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -30,57 +31,95 @@
   }
   .wrap{max-width:920px;margin:0 auto;padding:16px 14px 40px}
 
+  /* ---------- hero ---------- */
   .hero{
-    position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;
-    background:linear-gradient(135deg,#0f5f5a 0%,#12867b 55%,#2fae94 100%);
-    color:#fff;box-shadow:0 10px 30px rgba(15,95,90,.28);
+    position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;color:#fff;
+    background:linear-gradient(120deg,#0d544f 0%,#12867b 32%,#2fae94 55%,#12867b 78%,#0d544f 100%);
+    background-size:260% 260%;
+    animation:heroDrift 22s ease-in-out infinite;
+    box-shadow:0 10px 30px rgba(15,95,90,.26);
+  }
+  @keyframes heroDrift{
+    0%{background-position:0% 40%}
+    50%{background-position:100% 60%}
+    100%{background-position:0% 40%}
   }
   .hero::after{
-    content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;
-    border-radius:50%;background:rgba(255,255,255,.10);
+    content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;
+    background:rgba(255,255,255,.10);animation:float 16s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(-14px,12px,0) scale(1.08)}
   }
   .hero-top{display:flex;align-items:center;gap:13px;position:relative}
   .hero img{width:52px;height:52px;border-radius:14px;flex:0 0 auto;background:#0b4a47;box-shadow:0 4px 12px rgba(0,0,0,.18)}
-  .hero h1{margin:0;font-size:1.42rem;font-weight:700;letter-spacing:.1px}
-  .hero p{margin:1px 0 0;font-size:.9rem;opacity:.86}
+  .hero h1{margin:0;font-size:1.42rem;font-weight:700;letter-spacing:.2px}
+  .hero p{margin:1px 0 0;font-size:.9rem;opacity:.87}
   .meter{position:relative;margin-top:16px}
-  .meter-row{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;opacity:.92}
+  .meter-row{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;opacity:.93}
   .bar{margin-top:6px;height:7px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
-  .bar span{display:block;height:100%;width:0;border-radius:99px;background:#fff;transition:width .5s ease}
+  .bar span{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,#ffffff,#d9fff4);
+    transition:width .9s var(--ease);
+  }
 
+  /* ---------- sections ---------- */
   .sec{margin:26px 0 0}
   .sec-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
   .sec-badge{
-    width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
+    position:relative;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
     background:var(--accent);color:#fff;box-shadow:0 3px 10px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+  .sec-badge::after{
+    content:"";position:absolute;inset:-4px;border-radius:15px;border:1px solid var(--accent);
+    opacity:0;animation:breathe 5s ease-in-out infinite;
+  }
+  .sec:nth-of-type(2) .sec-badge::after{animation-delay:1.4s}
+  @keyframes breathe{
+    0%,100%{opacity:0;transform:scale(.94)}
+    45%{opacity:.32;transform:scale(1)}
   }
   .sec-badge svg{width:19px;height:19px}
   .sec-head h2{margin:0;font-size:1.04rem;font-weight:700;color:var(--accent)}
   .sec-head .count{margin-left:auto;font-size:.76rem;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 9px}
 
+  /* ---------- cards ---------- */
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:11px}
   .card{
     display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;
     background:var(--card);border:1px solid var(--line);border-radius:18px;
     padding:13px 14px;box-shadow:var(--shadow);position:relative;
-    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    animation:rise .5s var(--ease) both;
+    animation-delay:calc(var(--i,0) * 42ms);
+    transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease);
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translate3d(0,10px,0)}
+    to{opacity:1;transform:translate3d(0,0,0)}
   }
   .card:active{transform:scale(.985)}
   @media (hover:hover){
-    .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#d9d5ca;border-color:color-mix(in srgb, var(--accent) 30%, #fff)}
+    .card:hover{
+      transform:translateY(-3px);box-shadow:var(--shadow-hover);
+      border-color:#d9d5ca;border-color:color-mix(in srgb, var(--accent) 30%, #fff);
+    }
   }
   .card .ico{
-    width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:block;text-align:center;
-    font-size:17px;line-height:32px;overflow:hidden;
-    background:#f3f2ee; background:color-mix(in srgb, var(--accent) 10%, #fff);
-    border:1px solid color-mix(in srgb, var(--accent) 18%, #fff);
+    width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+    background:#f3f2ee;background:color-mix(in srgb, var(--accent) 11%, #fff);
+    border:1px solid #e6e2d9;border-color:color-mix(in srgb, var(--accent) 20%, #fff);
+    color:var(--accent);transition:transform .18s var(--ease);
   }
+  @media (hover:hover){.card:hover .ico{transform:scale(1.06)}}
+  .card .ico svg{width:18px;height:18px}
   .card .body{min-width:0}
   .card .t{display:block;font-weight:650;font-size:.99rem;line-height:1.35}
   .card .d{display:block;color:var(--mut);font-size:.84rem;margin-top:2px}
   .card .opened{display:none;margin-top:6px;font-size:.72rem;color:var(--accent);opacity:.85}
   .card.is-opened .opened{display:block}
-  .card.is-opened{border-color:#d9d5ca; border-color:color-mix(in srgb, var(--accent) 24%, #fff)}
+  .card.is-opened{border-color:#d9d5ca;border-color:color-mix(in srgb, var(--accent) 24%, #fff)}
 
   .note{
     margin:26px 0 0;padding:12px 14px;border-radius:16px;background:#eaf3f1;color:#1d4b47;
@@ -90,13 +129,18 @@
   .err{padding:16px;border-radius:14px;background:#fff3f1;color:#7d2a1c;border:1px solid #f3d3cc}
   .skeleton{height:74px;border-radius:18px;background:linear-gradient(90deg,#eeece6,#f7f5f0,#eeece6);background-size:200% 100%;animation:sh 1.2s linear infinite}
   @keyframes sh{to{background-position:-200% 0}}
-  @media (prefers-reduced-motion:reduce){.skeleton{animation:none}.card{transition:none}}
 
   @media (min-width:700px){
     .wrap{padding:26px 22px 56px}
     .hero{padding:26px 24px;border-radius:28px}
     .hero h1{font-size:1.7rem}
     .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:13px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .hero,.hero::after,.sec-badge::after,.card,.skeleton{animation:none !important}
+    .card,.bar span,.card .ico{transition:none !important}
+    .card{opacity:1;transform:none}
   }
 </style>
 </head>
@@ -106,8 +150,8 @@
     <div class="hero-top">
       <img src="icon.svg" alt="">
       <div>
-        <h1 id="siteName">ملفات الطب</h1>
-        <p id="siteTag">Interactive study files</p>
+        <h1 id="siteName">Studiosis</h1>
+        <p id="siteTag">Your medical study library</p>
       </div>
     </div>
     <div class="meter">
@@ -123,7 +167,7 @@
   </main>
 
   <p class="note">Tip: add this page to your home screen from the share menu, and it opens like an app. Every file opens on its own, nothing to install.</p>
-  <footer>Med files · the list is loaded from files.json</footer>
+  <footer>Studiosis · the list is loaded from files.json</footer>
 </div>
 
 <script>
@@ -166,7 +210,6 @@
   function saveOpened(o) {
     try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
   }
-
   function ago(ts) {
     var d = Math.floor((Date.now() - ts) / 86400000);
     if (d <= 0) return 'opened today';
@@ -177,13 +220,15 @@
 
   function render(data) {
     if (data.site) {
-      if (data.site.name) document.getElementById('siteName').textContent = data.site.name;
+      if (data.site.name) {
+        document.getElementById('siteName').textContent = data.site.name;
+        document.title = data.site.name;
+      }
       if (data.site.tagline) document.getElementById('siteTag').textContent = data.site.tagline;
-      if (data.site.name) document.title = data.site.name;
     }
 
     var opened = loadOpened();
-    var html = '', total = 0, seen = 0;
+    var html = '', total = 0, seen = 0, n = 0;
 
     (data.sections || []).forEach(function (sec) {
       if (!sec.items || !sec.items.length) return;
@@ -198,7 +243,8 @@
         total++;
         var ts = opened[it.file];
         if (ts) seen++;
-        html += '<a class="card' + (ts ? ' is-opened' : '') + '" href="' + encodeURI(it.file) + '" data-file="' + esc(it.file) + '">' +
+        html += '<a class="card' + (ts ? ' is-opened' : '') + '" href="' + encodeURI(it.file) +
+                '" data-file="' + esc(it.file) + '" style="--i:' + n + '">' +
                   '<span class="ico">' + icon(it.icon) + '</span>' +
                   '<span class="body">' +
                     '<span class="t">' + esc(it.title) + '</span>' +
@@ -206,6 +252,7 @@
                     '<span class="opened">' + (ts ? esc(ago(ts)) : '') + '</span>' +
                   '</span>' +
                 '</a>';
+        n++;
       });
       html += '</div></section>';
     });
