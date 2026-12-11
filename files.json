@@ -8,7 +8,7 @@
    "id": "psychology",
    "title": "Psychology",
    "icon": "bulb",
-   "accent": "#2e6f66",
+   "accent": "#2b5c74",
    "subjects": [
     {
      "id": "psychology",
@@ -134,7 +134,7 @@
    "id": "cvs",
    "title": "CVS",
    "icon": "pulse",
-   "accent": "#a35b52",
+   "accent": "#2f6b63",
    "subjects": [
     {
      "id": "physiology",
@@ -177,7 +177,7 @@
    "id": "renal",
    "title": "Renal",
    "icon": "drop",
-   "accent": "#b08a26",
+   "accent": "#4a4b7c",
    "subjects": [
     {
      "id": "physiology",
