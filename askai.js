@@ -842,3 +842,26 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* ---------- footer normalization: clean stacked, no overlapping big bold inline ---------- */
+(function(){
+  var css=[
+    'footer{text-align:center!important;color:var(--muted,#64748b);font-size:13px!important;line-height:1.65!important;padding:22px 18px calc(26px + env(safe-area-inset-bottom))!important;overflow-wrap:break-word;word-break:normal;max-width:100%}',
+    'footer b{font-size:inherit!important;line-height:inherit!important;color:var(--teal,#0f766e);font-weight:700}',
+    'footer.yn-ftop>b:first-of-type{display:block;font-size:15px!important;margin:0 0 7px}',
+    'footer.yn-ftop br{display:none}'
+  ].join('');
+  function fix(){
+    var fs=document.querySelectorAll('footer'),i,f,h;
+    for(i=0;i<fs.length;i++){
+      f=fs[i]; h=f.innerHTML;
+      if(/^<b>[^<]*prepared by[^<]*<\/b>\s*<br\s*\/?>/i.test(h)) f.className=(f.className?f.className+' ':'')+'yn-ftop';
+    }
+  }
+  function go(){
+    if(document.getElementById('yn-foot-style')) return;
+    var st=document.createElement('style'); st.id='yn-foot-style'; st.appendChild(document.createTextNode(css));
+    document.head.appendChild(st); fix();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+})();
