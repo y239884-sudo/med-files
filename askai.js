@@ -857,8 +857,8 @@
     '.yn-cbar .yn-cfmark b{color:#f8c020;font-size:14px;letter-spacing:.4px}',
     '.yn-cbar .yn-cfmark span{color:#fff}',
     '.yn-cbar .yn-cfsp{width:13px;height:13px;vertical-align:-2px;margin-right:5px;color:#f8c020;opacity:.8}',
-    '.yn-fcontact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:16px auto 0;max-width:540px}',
-    '.yn-fcontact a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:750;white-space:nowrap;text-decoration:none;color:#f2fbf9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}',
+    '.yn-fcontact{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:8px;margin:16px auto 0;max-width:540px}',
+    '.yn-fcontact a{display:inline-flex;flex:1 1 0;min-width:0;justify-content:center;align-items:center;gap:7px;min-height:44px;padding:10px 8px;border-radius:12px;font-size:12.5px;font-weight:750;white-space:nowrap;text-decoration:none;color:#f2fbf9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}',
     '.yn-fcontact a:nth-child(1){color:#ffe9b0;background:rgba(248,192,32,.12);border-color:rgba(248,192,32,.34)}',
     '.yn-fcontact a:nth-child(2){color:#c9e9ff;background:rgba(64,160,235,.14);border-color:rgba(64,160,235,.38)}',
     '.yn-fcontact a:nth-child(3){color:#d3dcff;background:rgba(90,120,235,.16);border-color:rgba(90,120,235,.4)}',
@@ -875,7 +875,7 @@
     var f=document.createElement('footer'); f.className='yn-cbar';
     f.innerHTML='<p class="yn-cfmark"><svg class="yn-cfsp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.7 9.6 20 11.3 13.7 13 12 19.4 10.3 13 4 11.3 10.3 9.6z"/></svg><b>Medicosis</b> · a study library by <span>Yahya Ali</span></p>'
       + '<div class="yn-fcontact">'
-      + '<a href="mailto:y239884@gmail.com">'+SVG1+'y239884@gmail.com</a>'
+      + '<a href="mailto:y239884@gmail.com" title="y239884@gmail.com" aria-label="y239884@gmail.com">'+SVG1+'Email</a>'
       + '<a href="https://t.me/JustYahya" target="_blank" rel="noopener">'+SVG2+'@JustYahya</a>'
       + '<a href="https://www.facebook.com/share/19DwVrCG4W/" target="_blank" rel="noopener">'+SVG3+'Yahya Ali</a>'
       + '</div>'
