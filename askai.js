@@ -914,9 +914,9 @@
     var NS = 'yahya-medicosis';
     var file = (location.pathname.split('/').pop() || 'index.html');
     var slug = file.replace(/\.html?$/i, '').toLowerCase()
-      .replace(/-interactive$/, '')
       .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '') || 'index';
+      .replace(/^-+|-+$/g, '')
+      .replace(/-interactive$/, '') || 'index';
     function hit(key) {
       try {
         var u = 'https://abacus.jasoncameron.dev/hit/' + NS + '/' + encodeURIComponent(key);
