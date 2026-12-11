@@ -80,6 +80,14 @@ footer{text-align:center;color:var(--mu);padding:16px;font-size:14px}
   .me{bottom:72px!important}
   .fnav button{pointer-events:auto!important}
 }
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
 </style>
 </head><body>
 <div id="pg"></div>
@@ -231,5 +239,5 @@ try{if(localStorage.getItem('yaTheme')==='dk')document.documentElement.classList
 document.getElementById('sq').oninput=function(){var q=this.value.toLowerCase(),first=-1;for(var i=0;i<secs.length;i++){var m=!q||secs[i].textContent.toLowerCase().indexOf(q)>-1;tabs[i].style.display=m?'':'none';if(m&&first<0)first=i}if(q&&first>-1&&tabs[cur].style.display==='none')go(first)};
 cnt();go(0);
 })();
-</script><script src="askai.js?v=20261211q" defer></script>
+</script><script src="askai.js?v=20261211r" defer></script>
 </body></html>
