@@ -36,7 +36,7 @@
   a{color:inherit;text-decoration:none}
   h1,h2,h3{margin:0;letter-spacing:-.022em;line-height:1.15}
 
-  .hero{position:relative;overflow:hidden;border-radius:30px;padding:26px 22px 22px;
+  .hero{position:relative;overflow:hidden;border-radius:26px;padding:18px 18px 15px;
     color:#fffdf6;background:#0f0f0b;
     box-shadow:0 24px 60px rgba(8,11,20,.42);isolation:isolate}
   .mesh{position:absolute;inset:-30% -20%;z-index:-1;filter:blur(46px);opacity:.95;
@@ -50,17 +50,17 @@
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
     background:linear-gradient(180deg,rgba(8,11,20,.18),rgba(8,11,20,.62) 78%)}
   .hero-in{display:flex;align-items:center;gap:15px;position:relative}
-  .mark{width:74px;height:74px;border-radius:23px;flex:0 0 auto;display:grid;place-items:center;
+  .mark{width:52px;height:52px;border-radius:16px;flex:0 0 auto;display:grid;place-items:center;
     background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
     box-shadow:0 10px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.18)}
-  .mark img{width:56px;height:56px;display:block;border-radius:17px}
+  .mark img{width:40px;height:40px;display:block;border-radius:12px}
   .wordmark{font-size:2.15rem;font-weight:790;letter-spacing:-.035em;line-height:1.05}
   .wordmark span{display:inline-block;opacity:0;transform:translateY(10px);
     animation:wm .42s var(--ease) forwards;animation-delay:calc(.05s + var(--n) * .028s)}
   @keyframes wm{to{opacity:1;transform:none}}
   .by{margin:5px 0 0;font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
     color:rgba(247,249,255,.55)}
-  .progress{position:relative;margin-top:22px}
+  .progress{position:relative;margin-top:14px}
   .progress .row{display:flex;justify-content:space-between;align-items:baseline;
     font-size:.74rem;color:rgba(247,249,255,.66)}
   .progress .row b{color:#fff;font-weight:650}
@@ -68,7 +68,7 @@
   .bar span{display:block;height:100%;width:0;border-radius:99px;
     background:linear-gradient(90deg,#f8c020,#ffd75e);transition:width .85s var(--ease)}
 
-  .sec{margin:34px 0 0}
+  .sec{margin:20px 0 0}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 14px}
   .sec-title{font-size:.72rem;font-weight:750;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
   .sec-count{font-size:.74rem;color:var(--mut);opacity:.8}
@@ -216,8 +216,8 @@
     .wrap{padding:30px 26px 64px}
     .hero{padding:34px 30px 26px;border-radius:34px}
     .wordmark{font-size:2.7rem}
-    .mark{width:88px;height:88px;border-radius:26px}
-    .mark img{width:66px;height:66px;border-radius:19px}
+    .mark{width:62px;height:62px;border-radius:19px}
+    .mark img{width:48px;height:48px;border-radius:14px}
     .mods{grid-template-columns:1fr 1fr;gap:16px}
     .mod{min-height:168px;padding:22px 20px}
     .mod-t{font-size:1.34rem}
@@ -247,31 +247,31 @@
   }
   .eyebrow{margin:0 0 10px;font-size:.68rem;font-weight:700;letter-spacing:.22em;
     text-transform:uppercase;color:rgba(247,249,255,.6)}
-  .headline{margin:0;font-size:2.5rem;line-height:1.02;font-weight:800;letter-spacing:-.045em;
+  .headline{margin:0;font-size:1.72rem;line-height:1.06;font-weight:800;letter-spacing:-.04em;
     color:#fff}
   .headline em{font-style:normal;background:linear-gradient(100deg,#ffe9a3,#ffd75e 60%,#f8c020);
     -webkit-background-clip:text;background-clip:text;color:transparent}
-  .subline{margin:14px 0 0;font-size:.95rem;line-height:1.55;color:rgba(247,249,255,.72);max-width:34ch}
-  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .btn{display:inline-flex;align-items:center;gap:7px;padding:12px 20px;border-radius:99px;
-    font-size:.9rem;font-weight:700;letter-spacing:-.01em;transition:transform .16s var(--ease), box-shadow .16s var(--ease)}
+  .subline{margin:8px 0 0;font-size:.83rem;line-height:1.45;color:rgba(247,249,255,.7);max-width:36ch}
+  .cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:99px;
+    font-size:.82rem;font-weight:700;letter-spacing:-.01em;transition:transform .16s var(--ease), box-shadow .16s var(--ease)}
   .btn:active{transform:scale(.97)}
   .btn.primary{color:#14140f;background:var(--yellow);box-shadow:0 12px 28px rgba(248,192,32,.34)}
   .btn.ghost{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.26)}
   .btn.ghost:hover{background:rgba(255,255,255,.16)}
   .hero{display:block}
   .hero-in{display:block}
-  .hero-top{display:flex;align-items:center;gap:13px;margin-bottom:20px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:34px 0 0;
-    padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s)}
+  .hero-top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 0;
+    padding:16px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s)}
   .stats div{text-align:center}
   .stats b{display:block;font-size:1.5rem;font-weight:790;letter-spacing:-.04em}
   .stats span{display:block;font-size:.7rem;font-weight:650;letter-spacing:.14em;
     text-transform:uppercase;color:var(--mut);margin-top:2px}
   @media (min-width:700px){
-    .headline{font-size:3.6rem}
+    .headline{font-size:2.35rem}
     .subline{font-size:1.02rem}
-    .stats{margin-top:40px;padding:22px}
+    .stats{margin-top:22px;padding:18px}
     .stats b{font-size:1.9rem}
   }
 
@@ -358,7 +358,7 @@
         </div>
       </div>
       <h1 class="headline">Every lecture,<br><em>ready to revise.</em></h1>
-      <p class="subline">Your medical study files in one place: read, practise, and pick up exactly where you left off.</p>
+      <p class="subline">Every file in one place. Read, practise, and pick up where you left off.</p>
       <div class="cta">
         <a class="btn primary" href="#psychology">Start with Psychology</a>
         <a class="btn ghost" href="#cvs">Open CVS</a>
