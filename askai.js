@@ -666,6 +666,12 @@
       'html.has-scorebar #credit{bottom:calc(var(--yn-scoreh,50px) + 20px)!important}',
       'html.has-scorebar .askai{bottom:calc(var(--yn-scoreh,50px) + 16px)!important}',
       '@media (max-width:700px){html.has-askai main,html.has-askai #main,html.has-askai #m{padding-right:52px!important}}',
+      '.note,.joke{display:block;width:fit-content;max-width:100%;padding:10px 15px;border-radius:14px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.06)}',
+      '.note{border-left:4px solid var(--amber,#d97706);background:var(--amber-bg,#fef3c7);font-size:15px;line-height:1.65}',
+      '.joke{direction:rtl;text-align:right;border-right:4px solid var(--amber,#d97706);background:linear-gradient(100deg,var(--amber-bg,#fef3c7),var(--purple-bg,#ede9fe));border-radius:14px 4px 14px 14px;font-size:15px;line-height:1.9}',
+      '@keyframes ynIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}',
+      '.yn-in{animation:ynIn .3s cubic-bezier(.22,.61,.36,1) both}',
+      'html{scroll-behavior:smooth}',
       '#credit{position:fixed;left:10px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;background:linear-gradient(90deg,#fde047,#fbbf24);color:#1e1b4b;font-weight:800;font-size:13px;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none}',
       '@media (max-width:700px){#topbar .bar-row{flex-wrap:wrap;gap:6px;padding:8px 10px}#yn-navrow{order:1;flex:1 0 100%}#topbar #search{order:2;flex:1 1 0!important;width:auto!important;min-width:60px!important;margin-left:auto}#topbar .btn{order:2;flex:0 0 auto;padding:8px 9px;font-size:14px}}'
     ].join('');
@@ -807,8 +813,22 @@
     window.addEventListener('resize', pad);
   }
 
+  function animateSwitch() {
+    setTimeout(function () {
+      var els = document.querySelectorAll('.sec.on, .sec.active, section.on, main > section');
+      Array.prototype.forEach.call(els, function (e) {
+        if (!e.offsetParent || e.getBoundingClientRect().height < 40) return;
+        e.classList.remove('yn-in'); void e.offsetWidth; e.classList.add('yn-in');
+      });
+    }, 60);
+  }
+
   function boot() {
     addStyle();
+    document.addEventListener('click', function (ev) {
+      var t = ev.target && ev.target.closest && ev.target.closest('#nav a,#nav button,#tabs button,.tab,.tabs a,.tabs button');
+      if (t) animateSwitch();
+    }, true);
     Array.prototype.forEach.call(document.querySelectorAll('#credit,.corner,#mark'), function (e) { e.remove(); });
     document.documentElement.classList.add('has-askai');
     var existing = document.querySelector('#topbar #nav');
