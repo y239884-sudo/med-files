@@ -316,6 +316,24 @@
     + '.yn-zoombar button{font:600 16px system-ui,-apple-system,Segoe UI,Roboto;min-width:42px;height:42px;border-radius:99px;border:0;'
     + 'background:#fffdf6;color:#0f3b36;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}'
     + '.yn-zoombar button.yn-x{min-width:auto;padding:0 16px;font-size:14px}}'
+    + '@media (max-width:700px){'
+    + '.bar-row{flex-wrap:wrap!important;gap:8px!important;padding:8px 10px!important;align-items:center!important}'
+    + '#nav{order:1;flex:1 0 100%!important;gap:8px!important;padding:0 8px 2px 0!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none}'
+    + '#nav::-webkit-scrollbar{display:none}'
+    + '#nav a{flex:0 0 auto!important;white-space:nowrap!important;font-size:14px!important;padding:8px 14px!important}'
+    + '#search{order:2;flex:1 1 auto!important;width:auto!important;min-width:0!important;margin-left:auto!important;font-size:15px!important;padding:9px 12px!important}'
+    + '#theme,#print{order:2;flex:0 0 auto!important;padding:9px 12px!important}'
+    + '.card,.bx,.box{padding:16px 15px!important;border-radius:14px!important}'
+    + 'p,li{line-height:1.68!important}'
+    + '.chips{gap:9px!important}.chip{padding:8px 13px!important;font-size:14px!important}'
+    + '#tabs,.tabs,.nav-tabs{overflow-x:auto!important;gap:9px!important;padding:9px 10px!important;-webkit-overflow-scrolling:touch!important}'
+    + '#tabs>*,.tabs>*{flex:0 0 auto!important;white-space:nowrap!important;padding:9px 14px!important;font-size:14px!important}'
+    + '.op,.o,.opt{padding:12px 12px!important;font-size:15.5px!important;line-height:1.45!important}'
+    + '.sec h2,.card h3,.q h3{font-size:1.08rem!important;line-height:1.35!important}'
+    + 'section,.sec,#main>*{scroll-margin-top:118px!important}'
+    + '.card.yn-bleed{position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:100vw!important;'
+    + 'max-width:100vw!important;margin:0!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}'
+    + '.yn-bleed .yn-zoom{margin-left:12px!important}}'
     + '@media print{.yn-chip,.yn-toast{display:none!important}'
     + 'mark.yn-hl{background:none;color:inherit}}';
 
@@ -509,6 +527,8 @@
         if (sv.closest && sv.closest('.yn-chip')) continue;
         var w = document.createElement('div');
         w.className = 'yn-wide';
+        var hostCard = sv.closest ? sv.closest('.card') : null;
+        if (hostCard) hostCard.classList.add('yn-bleed');
         sv.parentNode.insertBefore(w, sv);
         w.appendChild(sv);
         var b = document.createElement('button');
