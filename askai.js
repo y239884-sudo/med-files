@@ -283,18 +283,6 @@
     + 'color:' + CREAM + ';border:1px solid ' + GOLD + ';border-radius:99px;padding:8px 14px;'
     + 'font:700 12px/1 system-ui,sans-serif;opacity:0;transition:opacity .2s;pointer-events:none}'
     + '.yn-toast.on{opacity:1}'
-    /* page arrows: always at the screen edges, vertically centred, never over the text */
-    + '#pv,#nx,#prev,#next,button.nav{position:fixed!important;top:50%!important;bottom:auto!important;'
-    + 'transform:translateY(-50%)!important;margin:0!important;z-index:45!important;'
-    + 'height:42px!important;min-width:42px!important;padding:0 13px!important;'
-    + 'display:inline-flex!important;align-items:center!important;justify-content:center!important;'
-    + 'border-radius:99px!important;box-shadow:0 6px 18px rgba(10,42,38,.22)!important;'
-    + 'font-size:13px!important;line-height:1!important;white-space:nowrap!important}'
-    + '#pv,#prev{left:8px!important;right:auto!important}'
-    + '#nx,#next{right:8px!important;left:auto!important}'
-    + '.nb{position:static!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}'
-    + 'html.has-nav main,html.has-nav #m{padding-left:64px!important;padding-right:64px!important}'
-    + '@media (max-width:559px){html.has-nav main,html.has-nav #m{padding-left:52px!important;padding-right:52px!important}}'
     + '@media print{.yn-chip,.yn-toast{display:none!important}'
     + 'mark.yn-hl{background:none;color:inherit}}';
 
@@ -475,18 +463,6 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startNotes);
   else startNotes();
-
-  /* mark pages that carry their own prev/next arrows, so the text can keep clear of them */
-  (function () {
-    function mark() {
-      var has = false;
-      ['pv','nx','prev','next'].forEach(function (id) { if (document.getElementById(id)) has = true; });
-      if (!has && document.querySelector('button.nav')) has = true;
-      if (has) document.documentElement.classList.add('has-nav');
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark);
-    else mark();
-  })();
 })();
 
 /* shared site chrome: the M lockup in the header and the notifications bell */
