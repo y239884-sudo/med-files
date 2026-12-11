@@ -75,13 +75,6 @@
   @keyframes wm{to{opacity:1;transform:none}}
   .by{margin:5px 0 0;font-size:.7rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
     color:color-mix(in srgb,var(--tint) 34%,#fff)}
-  .progress{position:relative;margin-top:14px}
-  .progress .row{display:flex;justify-content:space-between;align-items:baseline;
-    font-size:.74rem;color:color-mix(in srgb,var(--tint) 34%,#fff)}
-  .progress .row b{color:#fff;font-weight:650}
-  .bar{margin-top:8px;height:5px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
-  .bar span{display:block;height:100%;width:0;border-radius:99px;
-    background:linear-gradient(90deg,#f8c020,#ffd75e);transition:width .85s var(--ease)}
 
   .sec{margin:20px 0 0}
   .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 14px}
@@ -132,7 +125,7 @@
 
 
   .deco{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.95}
-  .hero-in,.hero .progress{position:relative;z-index:1}
+  .hero-in{position:relative;z-index:1}
   .nav a svg{width:13px;height:13px;margin-right:5px;vertical-align:-2px;opacity:.85}
   .stats div svg{width:18px;height:18px;color:#0f3b36;opacity:.42;margin-bottom:4px}
   footer .fsp{width:13px;height:13px;vertical-align:-2px;margin-right:5px;color:#f8c020;opacity:.8}
@@ -403,7 +396,7 @@
   @media (prefers-reduced-motion:reduce){
     .mesh,.intro,.intro-glow,.intro-sweep,.mod,.mod-hero,.card,.skeleton{animation:none !important}
     .wordmark span,.intro-name span,.intro-sub,.intro-skip,.intro-line,.wm-a path,.sig-intro,.intro-bar{animation:none !important;opacity:1;transform:none;translate:none;stroke-dashoffset:0;clip-path:none}
-    .mod,.card,.bar span,.ico{transition:none !important}
+    .mod,.card,.ico{transition:none !important}
     .mod,.mod-hero,.card{opacity:1;transform:none}
   }
 
@@ -418,25 +411,13 @@
     footer{margin-bottom:-56px}
   }
   @media (min-width:760px){
-    .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.6fr);column-gap:44px;
-      align-items:center;padding:26px 30px 24px}
-    .hero-in{grid-column:1}
+    .hero{padding:26px 30px 22px}
     .hero-top{margin-bottom:16px}
     .mark{width:56px;height:56px;border-radius:18px}
     .mark img{width:44px;height:44px}
-    .progress::before{color:#f3d98a;opacity:.95}
-    .progress{border-top:1px solid rgba(248,192,32,.28);padding-top:14px}
     .subline{color:color-mix(in srgb,var(--tint) 22%,#fff)}
-    .hero-side{grid-column:2;align-self:center;display:flex;flex-direction:column;gap:12px}
-  .acad{margin:0}
-  .progress{grid-column:2;margin:0;align-self:center;padding:18px 20px 20px;
-      background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);
-      border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
-    .progress::before{content:"YOUR LIBRARY";display:block;margin-bottom:9px;
-      font-size:9.5px;font-weight:700;letter-spacing:.2em;
-      color:color-mix(in srgb,var(--tint) 34%,#fff);opacity:.8}
-    .progress .row{font-size:.84rem;letter-spacing:.005em}
-    .bar{height:6px;margin-top:14px}
+    .acad{margin:24px 0 0;padding:15px 2px 0;max-width:none;
+      border-top:1px solid rgba(248,192,32,.24)}
     .stats{width:auto;max-width:max-content;padding:8px 16px;gap:6px 22px}
     .stats b{font-size:1.02rem}
     .stats span{letter-spacing:.16em}
@@ -523,12 +504,7 @@
       <h1 class="headline">Every lecture,<br><em>ready to revise.</em></h1>
       <p class="subline">Every lecture in one place. Read, practise and revise.</p>
     </div>
-    <div class="hero-side">
-      <div class="progress">
-        <div class="row"><span id="meterLabel">Pick a module and start</span></div>
-      </div>
-      <p class="acad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5 12 4l9.5 4.5L12 13z"/><path d="M6 10.6V16c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6v-5.4"/></svg><span><b>Second year</b> · Al-Azhar Faculty of Medicine, New Damietta</span></p>
-    </div>
+    <p class="acad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5 12 4l9.5 4.5L12 13z"/><path d="M6 10.6V16c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6v-5.4"/></svg><span><b>Second year</b> · Al-Azhar Faculty of Medicine, New Damietta</span></p>
   </header>
 
   <main id="app">
@@ -537,7 +513,7 @@
 
   <p class="note" dir="rtl">يمكنك إضافة الصفحة للشاشة الرئيسية لسرعة الوصول</p>
   <footer>
-    <p class="fmark"><svg class="fsp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.7 9.6 20 11.3 13.7 13 12 19.4 10.3 13 4 11.3 10.3 9.6z"/></svg><b>Medicosis</b> · a study library by <span class="sig-f">Yahya Ali</span><span class="fver">v20261211l</span></p>
+    <p class="fmark"><svg class="fsp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.7 9.6 20 11.3 13.7 13 12 19.4 10.3 13 4 11.3 10.3 9.6z"/></svg><b>Medicosis</b> · a study library by <span class="sig-f">Yahya Ali</span><span class="fver">v20261211m</span></p>
     <div class="fcontact">
       <a href="mailto:y239884@gmail.com"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#4caf50" d="M45 16.2l-5 2.75-5 4.75V40h7a3 3 0 0 0 3-3V16.2z"/><path fill="#1e88e5" d="M3 16.2l3.6 1.7L13 23.7V40H6a3 3 0 0 1-3-3V16.2z"/><path fill="#e53935" d="M35 11.2 24 19.4 13 11.2l-3.3 2.5L13 23.7l11 8.2 11-8.2 3.3-10-3.3-2.5z"/><path fill="#c62828" d="M3 12.3V16.2l10 7.5V11.2l-3.1-2.3A3 3 0 0 0 3 12.3z"/><path fill="#fbc02d" d="M45 12.3v3.9l-10 7.5V11.2l3.1-2.3A3 3 0 0 1 45 12.3z"/></svg>y239884@gmail.com</a>
       <a href="https://t.me/JustYahya" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#29a9eb"/><path fill="#fff" d="M34.9 13.4 10.9 22.7c-1.6.6-1.6 1.6-.3 2l6.2 1.9 2.4 7.2c.3.8.5 1.1 1.2 1.1.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.2-1l4-18.9c.4-1.7-.7-2.5-1.8-2.1zM19.3 25.9l11.5-7.3c.5-.3 1 .1.6.5l-9.6 8.7-.4 4-2.1-5.9z"/></svg>@JustYahya</a>
@@ -801,7 +777,7 @@
     })
     .catch(function () {
       app.innerHTML = '<p class="err">Could not load the file list. Refresh the page, or open the files from their direct links.</p>';
-      document.getElementById('meterLabel').textContent = 'List unavailable';
+      var _ml = document.getElementById('meterLabel'); if (_ml) _ml.textContent = 'List unavailable';
     });
 })();
 </script>
