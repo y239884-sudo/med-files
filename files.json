@@ -22,8 +22,7 @@
               "desc": "Nervous system and glands, and their effect on behaviour",
               "icon": "dna",
               "dept": "Psychology",
-              "type": "html",
-              "lec": 1
+              "type": "html"
             },
             {
               "file": "Developmental_Psychology_Interactive.html",
@@ -31,8 +30,7 @@
               "desc": "Development from conception to adolescence",
               "icon": "sprout",
               "dept": "Psychology",
-              "type": "html",
-              "lec": 2
+              "type": "html"
             },
             {
               "file": "Emotion_Module_Interactive.html",
@@ -40,8 +38,7 @@
               "desc": "Components and theories of emotion, with practice questions",
               "icon": "heart",
               "dept": "Psychology",
-              "type": "html",
-              "lec": 3
+              "type": "html"
             },
             {
               "file": "Psychology_of_Motivation_Interactive.html",
@@ -49,8 +46,7 @@
               "desc": "Theories of motivation, incentives and behaviour",
               "icon": "target",
               "dept": "Psychology",
-              "type": "html",
-              "lec": 4
+              "type": "html"
             },
             {
               "file": "Personality_Psychology_Interactive.html",
@@ -58,8 +54,7 @@
               "desc": "Theories of personality and their dimensions",
               "icon": "user",
               "dept": "Psychology",
-              "type": "html",
-              "lec": 5
+              "type": "html"
             },
             {
               "file": "Psychology_of_Stress_Interactive.html",
@@ -67,8 +62,7 @@
               "desc": "Sources of stress and how body and mind respond",
               "icon": "bolt",
               "dept": "Psychology",
-              "type": "html",
-              "lec": 6
+              "type": "html"
             },
             {
               "file": "Psychology_of_Attention_Interactive.html",
@@ -76,8 +70,7 @@
               "desc": "Types and properties of attention, with interactive tests",
               "icon": "search",
               "dept": "Psychology",
-              "type": "html",
-              "lec": 7
+              "type": "html"
             },
             {
               "file": "Constructing_Reality_Interactive.html",
@@ -85,8 +78,7 @@
               "desc": "How the brain builds our perception of the world",
               "icon": "layers",
               "dept": "Psychology",
-              "type": "html",
-              "lec": 8
+              "type": "html"
             },
             {
               "file": "Sensory_Deprivation_Interactive.html",
@@ -94,8 +86,7 @@
               "desc": "What losing the senses does to perception and behaviour",
               "icon": "eyeoff",
               "dept": "Psychology",
-              "type": "html",
-              "lec": 9
+              "type": "html"
             },
             {
               "file": "Doctor_Patient_Relationship_Interactive.html",
@@ -103,8 +94,7 @@
               "desc": "Communication skills and building trust with patients",
               "icon": "chat",
               "dept": "Psychology",
-              "type": "html",
-              "lec": 10
+              "type": "html"
             },
             {
               "file": "Frustration_Defense_Mechanisms_Interactive.html",
@@ -112,8 +102,7 @@
               "desc": "Patients' psychological reactions and how to handle them",
               "icon": "shield",
               "dept": "Psychology",
-              "type": "html",
-              "lec": 12
+              "type": "html"
             },
             {
               "file": "Thinking_Interactive.html",
