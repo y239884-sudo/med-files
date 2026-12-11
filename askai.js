@@ -867,8 +867,26 @@
     '@media (max-width:420px){.yn-fcontact{gap:8px}.yn-fcontact a{font-size:12px;padding:9px 12px;min-height:42px}.yn-fcontact svg{width:16px;height:16px}.yn-cnote{font-size:11px}}',
     '@media (min-width:760px){.yn-cbar{padding:30px 24px 34px!important;font-size:14px}.yn-fcontact a{min-height:36px;padding:7px 14px;font-size:13px}.yn-fcontact svg{width:16px;height:16px}}'
   ].join('');
+  function tunePill(bar){
+    var pill=document.querySelector('.askai');
+    if(!pill||!bar) return;
+    function upd(){
+      var t=bar.getBoundingClientRect().top;
+      var overlap=Math.round(window.innerHeight-t);
+      if(overlap>0) pill.style.setProperty('bottom',(overlap+14)+'px','important');
+      else pill.style.removeProperty('bottom');
+    }
+    window.addEventListener('scroll',upd,{passive:true});
+    window.addEventListener('resize',upd);
+    [150,600,1500].forEach(function(d){setTimeout(upd,d);});
+  }
+
   function go(){
-    if(document.querySelector('.yn-cbar')||document.querySelector('.fcontact')) return;
+    var existing=document.querySelector('.yn-cbar')||document.querySelector('footer');
+    if(document.querySelector('.yn-cbar')||document.querySelector('.fcontact')){
+      if(existing) tunePill(existing);
+      return;
+    }
     if(!document.getElementById('yn-cbar-style')){
       var st=document.createElement('style'); st.id='yn-cbar-style'; st.appendChild(document.createTextNode(CSS)); document.head.appendChild(st);
     }
@@ -881,17 +899,7 @@
       + '</div>'
       + '<p class="yn-cnote" dir="rtl">ضيف الصفحة على شاشتك الرئيسية للوصول السريع</p>';
     document.body.appendChild(f);
-    var pill=document.querySelector('.askai');
-    function clearBar(){
-      if(!pill) return;
-      var t=f.getBoundingClientRect().top;
-      var overlap=Math.max(0, Math.round(window.innerHeight - t));
-      if(overlap>0) pill.style.setProperty('bottom',(overlap+14)+'px','important');
-      else pill.style.removeProperty('bottom');
-    }
-    window.addEventListener('scroll',clearBar,{passive:true});
-    window.addEventListener('resize',clearBar);
-    [200,800,1600].forEach(function(t){setTimeout(clearBar,t);});
+    tunePill(f);
     var cr=document.getElementById('credit'); if(cr) cr.style.display='none';
     document.body.style.paddingBottom='0px'; document.documentElement.style.paddingBottom='0px';
   }
