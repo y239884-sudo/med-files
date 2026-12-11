@@ -857,14 +857,14 @@
     '.yn-cbar .yn-cfmark b{color:#f8c020;font-size:14px;letter-spacing:.4px}',
     '.yn-cbar .yn-cfmark span{color:#fff}',
     '.yn-cbar .yn-cfsp{width:13px;height:13px;vertical-align:-2px;margin-right:5px;color:#f8c020;opacity:.8}',
-    '.yn-fcontact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:14px auto 0;max-width:100%}',
-    '.yn-fcontact a{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:6px 11px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap;text-decoration:none;color:#f2fbf9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}',
+    '.yn-fcontact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin:16px auto 0;max-width:540px}',
+    '.yn-fcontact a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:750;white-space:nowrap;text-decoration:none;color:#f2fbf9;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}',
     '.yn-fcontact a:nth-child(1){color:#ffe9b0;background:rgba(248,192,32,.12);border-color:rgba(248,192,32,.34)}',
     '.yn-fcontact a:nth-child(2){color:#c9e9ff;background:rgba(64,160,235,.14);border-color:rgba(64,160,235,.38)}',
     '.yn-fcontact a:nth-child(3){color:#d3dcff;background:rgba(90,120,235,.16);border-color:rgba(90,120,235,.4)}',
-    '.yn-fcontact svg{width:15px;height:15px;flex:0 0 auto;border-radius:4px}',
-    '.yn-cnote{margin:14px auto 0;max-width:460px;font-size:11px;line-height:1.6;color:#9fc3b8;direction:rtl}',
-    '@media (max-width:420px){.yn-fcontact{gap:6px}.yn-fcontact a{font-size:11px;padding:6px 9px}.yn-fcontact svg{width:13px;height:13px}.yn-cnote{font-size:10.5px}}',
+    '.yn-fcontact svg{width:18px;height:18px;flex:0 0 auto;border-radius:4px}',
+    '.yn-cnote{margin:16px auto 0;max-width:460px;font-size:12px;line-height:1.6;color:#a9c9bf;direction:rtl}',
+    '@media (max-width:420px){.yn-fcontact{gap:8px}.yn-fcontact a{font-size:12px;padding:9px 12px;min-height:42px}.yn-fcontact svg{width:16px;height:16px}.yn-cnote{font-size:11px}}',
     '@media (min-width:760px){.yn-cbar{padding:30px 24px 34px!important;font-size:14px}.yn-fcontact a{min-height:36px;padding:7px 14px;font-size:13px}.yn-fcontact svg{width:16px;height:16px}}'
   ].join('');
   function go(){
