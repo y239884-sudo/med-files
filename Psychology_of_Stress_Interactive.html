@@ -127,6 +127,14 @@ footer b{display:block;font-size:22px;color:var(--tx)}
   .me{bottom:72px!important}
   .fnav button{pointer-events:auto!important}
 }
+
+/* tabfill: on a tablet the page fills the screen instead of ending in a white band */
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+@media screen and (min-width:560px){
+  main{max-width:1180px;margin-left:auto;margin-right:auto}
+  .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+}
 </style>
 </head>
 <body>
@@ -624,6 +632,6 @@ qi.addEventListener('input',function(){
 show(0,true);
 })();
 </script>
-<script src="askai.js?v=20261211q" defer></script>
+<script src="askai.js?v=20261211r" defer></script>
 </body>
 </html>
