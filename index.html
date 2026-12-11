@@ -355,17 +355,17 @@
   body:not(.is-home) .wrap{padding-top:14px}
   .hero-in{display:block}
   .hero-top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0;
-    padding:16px;border-radius:22px;background:#fff;border:1px solid #e7e3d6;box-shadow:0 2px 4px rgba(15,59,54,.05),0 12px 26px rgba(15,59,54,.06)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 0;
+    padding:11px 12px;border-radius:16px;background:#fff;border:1px solid #e7e3d6;box-shadow:0 1px 2px rgba(15,59,54,.05),0 8px 18px rgba(15,59,54,.05)}
   .stats div{text-align:center}
-  .stats b{display:block;font-size:1.5rem;font-weight:790;letter-spacing:-.04em;color:#0f3b36}
-  .stats span{display:block;font-size:.7rem;font-weight:650;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--mut);margin-top:2px}
+  .stats b{display:block;font-size:1.16rem;font-weight:790;letter-spacing:-.03em;color:#0f3b36}
+  .stats span{display:block;font-size:.6rem;font-weight:650;letter-spacing:.11em;
+    text-transform:uppercase;color:var(--mut);margin-top:1px}
 
 
   .brand-wm svg{display:block;height:17px;width:auto;color:#fffdf6}
-  .hero-wm svg{display:block;height:15px;width:auto;color:#fff}
-  .hero-nm{display:block;margin-top:3px;font-family:"NameSerif",Georgia,serif;font-size:15.5px;line-height:1;
+  .hero-wm svg{display:block;height:17px;width:auto;color:#fff;opacity:.97}
+  .hero-nm{display:block;margin-top:4px;font-family:"NameSerif",Georgia,serif;font-size:17px;line-height:1;
     letter-spacing:.005em;color:color-mix(in srgb,var(--tint) 30%,#fff)}
   .intro-wm svg{display:block;height:33px;width:auto}
   .intro-nm{margin-top:14px}
@@ -392,7 +392,7 @@
   @media (min-width:560px){
     .wrap{padding:22px 24px 56px}
     .topbar-in{padding:10px 20px}
-    .headline{font-size:1.92rem;max-width:26ch}
+    .headline{font-size:2.12rem;max-width:24ch;line-height:1.03}
     .subline{max-width:52ch}
     .hh-in{max-width:66%}
     footer{margin-bottom:-56px}
@@ -401,7 +401,12 @@
     .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.6fr);column-gap:44px;
       align-items:center;padding:26px 30px 24px}
     .hero-in{grid-column:1}
-    .hero-top{margin-bottom:14px}
+    .hero-top{margin-bottom:16px}
+    .mark{width:56px;height:56px;border-radius:18px}
+    .mark img{width:44px;height:44px}
+    .progress::before{color:#f3d98a;opacity:.95}
+    .progress{border-top:1px solid rgba(248,192,32,.28);padding-top:14px}
+    .subline{color:color-mix(in srgb,var(--tint) 22%,#fff)}
     .progress{grid-column:2;margin:0;align-self:center;padding:18px 20px 20px;
       background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);
       border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
@@ -410,8 +415,8 @@
       color:color-mix(in srgb,var(--tint) 34%,#fff);opacity:.8}
     .progress .row{font-size:.84rem;letter-spacing:.005em}
     .bar{height:6px;margin-top:14px}
-    .stats{max-width:none;padding:22px 26px}
-    .stats b{font-size:1.72rem}
+    .stats{max-width:none;padding:14px 18px}
+    .stats b{font-size:1.3rem}
     .stats span{letter-spacing:.16em}
     footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
       gap:12px 30px;text-align:left;padding:24px 0 30px}
