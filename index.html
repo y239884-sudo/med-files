@@ -109,6 +109,19 @@
   .mod-open{position:absolute;right:16px;top:20px;display:inline-flex;align-items:center;gap:5px;
     font-size:.74rem;font-weight:700;color:var(--accent);
     opacity:.55;transition:opacity .18s var(--ease), transform .18s var(--ease);transform:translateX(-2px)}
+
+  /* home module cards: dark, yellow-led */
+  .mods:not(.sub) .mod{background:#141410;border-color:rgba(20,20,16,.9);box-shadow:0 16px 34px rgba(20,20,16,.22)}
+  .mods:not(.sub) .mod::before{background:
+      radial-gradient(120% 130% at 88% 0%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 64%),
+      linear-gradient(160deg,#1c1b14,#141410 62%)}
+  .mods:not(.sub) .mod-t{color:#fffdf6}
+  .mods:not(.sub) .mod-sub{color:rgba(255,253,246,.62)}
+  .mods:not(.sub) .mod-glyph{color:var(--accent);opacity:.16}
+  .mods:not(.sub) .pill{color:var(--accent);background:rgba(248,192,32,.12);
+    border:1px solid rgba(248,192,32,.28)}
+  .mods:not(.sub) .mod-open{color:var(--accent);opacity:.85}
+  .mods:not(.sub) .mod:hover{border-color:rgba(248,192,32,.5)}
   .mods.sub .mod{min-height:0;padding:15px 16px;border-radius:var(--r-md)}
   .mods.sub .mod-ico{width:40px;height:40px;border-radius:13px}
   .mods.sub .mod-ico svg{width:19px;height:19px}
