@@ -396,7 +396,7 @@
     .hh-in{max-width:66%}
     footer{margin-bottom:-56px}
   }
-  @media (min-width:760px){
+  @media (min-width:680px){
     .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.6fr);column-gap:44px;
       align-items:center;padding:26px 30px 24px}
     .hero-in{grid-column:1}
@@ -417,8 +417,30 @@
     footer .fmark{margin:0}
     .fcontact{justify-content:flex-end;margin-top:0;gap:6px 22px}
   }
-  @media (min-width:1000px){
-    .mods{grid-template-columns:repeat(3,1fr)}
+  /* tablet: two stretched columns, taller cards, larger type, more artwork */
+  @media (min-width:560px){
+    .mods{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .mods.sub{grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px}
+    .mod-hero{display:flex;flex-direction:column;min-height:226px;padding:20px 22px 18px;border-radius:28px}
+    .hh-art{width:82%;right:-52px;top:-58px;bottom:-58px}
+    .hh-art img{opacity:.52;object-position:58% 44%}
+    .mod-hero::after{background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 60%,#04161c) 0%,color-mix(in srgb,var(--accent) 52%,#04161c) 42%,transparent 80%)}
+    .hh-in{max-width:76%;flex:1 1 auto}
+    .hh-kick{font-size:10.5px;letter-spacing:.2em}
+    .hh-name{font-size:2.06rem;margin-top:10px}
+    .hh-act{margin-top:auto;padding-top:14px;font-size:.82rem}
+    .sec-head{margin-bottom:16px}
+    .sec-title{font-size:.8rem}
+    .sec-count{font-size:.82rem}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .card{padding:16px}
+    .card .t{font-size:1.06rem}
+    .card .d{font-size:.88rem}
+  }
+  @media (min-width:940px){
+    .mods{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .mod-hero{min-height:238px}
+    .hh-name{font-size:1.92rem}
   }
   </style>
 </head>
