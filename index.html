@@ -467,7 +467,7 @@
                '<div class="subject-head" style="--accent:' + esc(accent) + '">' +
                  '<span class="folder-ico">' + icon(sub.icon || mod.icon || 'folder') + '</span>' +
                  '<div><h2>' + esc(showBackTo === '#' ? mod.title : sub.title) +
-                   (showBackTo === '#' && (mod.subjects || []).length === 1 ? '<span class="chip">' + esc(sub.title) + '</span>' : '') +
+                   (showBackTo === '#' && (mod.subjects || []).length === 1 && sub.title !== mod.title ? '<span class="chip">' + esc(sub.title) + '</span>' : '') +
                  '</h2><p class="d">' + files(items.length) + '</p></div>' +
                '</div><div class="grid" style="--accent:' + esc(accent) + '">';
     items.forEach(function (it, i) {
@@ -483,7 +483,7 @@
                   '<span class="t">' + esc(it.title) + '</span>' +
                   '<span class="d">' + esc(it.desc || '') + '</span>' +
                   '<span class="tags">' +
-                    (it.dept ? '<span class="dept">' + esc(it.dept) + '</span>' : '') +
+                    (it.dept && it.dept !== sub.title ? '<span class="dept">' + esc(it.dept) + '</span>' : '') +
                     (info.label ? '<span class="dept type">' + esc(info.label) + '</span>' : '') +
                   '</span>' +
                   '<span class="opened">' + (ts ? esc(ago(ts)) : '') + '</span>' +
