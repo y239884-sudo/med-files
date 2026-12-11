@@ -292,6 +292,8 @@
   .btn.ghost{color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.26)}
   .btn.ghost:hover{background:rgba(255,255,255,.16)}
   .hero{display:block}
+  body:not(.is-home) .hero{display:none}
+  body:not(.is-home) .wrap{padding-top:14px}
   .hero-in{display:block}
   .hero-top{display:flex;align-items:center;gap:11px;margin-bottom:12px}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0;
@@ -524,6 +526,11 @@
     count.innerHTML = '<b>' + t.seen + '</b> of ' + t.total + ' opened';
     bar.style.width = Math.round((t.seen / t.total) * 100) + '%';
   }
+  function subjectTotal(mods) {
+    var n = 0;
+    (mods || []).forEach(function (m) { n += (m.subjects || []).length; });
+    return n;
+  }
   function moduleCount(mod) {
     var n = 0; (mod.subjects || []).forEach(function (s) { n += (s.items || []).length; }); return n;
   }
@@ -566,7 +573,7 @@
             '<section class="stats">' +
             '<div>' + icon('doc') + '<b>' + totals().total + '</b><span>files</span></div>' +
             '<div>' + icon('layers') + '<b>' + mods.length + '</b><span>modules</span></div>' +
-            '<div>' + icon('cap') + '<b>0</b><span>installs</span></div></section>';
+            '<div>' + icon('cap') + '<b>' + subjectTotal(mods) + '</b><span>subjects</span></div></section>';
     app.innerHTML = html;
     document.title = (DATA.site && DATA.site.name) || 'Medicosis';
     updateMeter(); window.scrollTo(0, 0);
@@ -640,6 +647,7 @@
     var mod = null, sub = null;
     (DATA.modules || []).forEach(function (m) { if (m.id === parts[0]) mod = m; });
     if (mod && parts[1]) (mod.subjects || []).forEach(function (s) { if (s.id === parts[1]) sub = s; });
+    document.body.classList.toggle('is-home', !mod);
     if (mod && sub) renderSubjectView(mod, sub, '#' + encodeURIComponent(mod.id));
     else if (mod) renderModule(mod);
     else renderHome();
