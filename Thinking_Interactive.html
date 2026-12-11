@@ -29,16 +29,16 @@ body{background:linear-gradient(160deg,#ede9fe,#e0f2fe,#fef3c7) fixed}html.dark 
 .card li,section>ul li{background:var(--c);border-inline-start:5px solid var(--k,#6d28d9);border-radius:8px;padding:6px 10px;margin:6px 0;list-style:none}.card ul,section>ul{padding:0}
 .q>button{border:2px solid var(--k,#6d28d9);background:var(--c)}.q .ex{background:#0d948830;border-radius:8px;padding:8px;margin-top:6px}
 .map{background:var(--c);border-radius:8px}input[type=checkbox]{width:18px;height:18px;accent-color:#16a34a}
+
+/* tablet-scale */
+@media (min-width:760px){
+  main{max-width:1120px}
+  body{font-size:17px;line-height:1.6}
+  .q,.card{padding:16px 18px;border-radius:14px;margin:14px 0}
+  .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
+}
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,button,.fl{display:none!important}.js section{display:block}.recall li{filter:none}.q button{display:block!important}}
-</style><style id="tabcap">@media (min-width:700px){
-  html{background:#eceae2}
-  body{max-width:560px;margin-left:auto;margin-right:auto;
-    box-shadow:0 0 0 1px rgba(15,40,50,.05),0 0 60px rgba(15,40,50,.07)}
-  #prog{max-width:560px}
-  .mark{left:calc(50vw - 280px + 8px)!important}
-  .fl{right:calc(50vw - 280px + 10px)!important}
-}</style>
-</head><body>
+</style></head><body>
 <header><div class="bar"><input id="find" placeholder="Search"><button id="rc">🙈 Recall mode</button><button id="th">🌓</button><button id="pr">🖨️</button></div><nav id="nav"></nav><div id="pg"></div></header>
 <main id="main"></main><div class="mark">Yahya Ali</div><div class="fl"><button id="pv">‹ Prev</button><button id="nx">Next ›</button></div>
 <script>
