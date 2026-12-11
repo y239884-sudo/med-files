@@ -1,7 +1,7 @@
 {
-  "name": "ملفات الطب",
-  "short_name": "ملفات الطب",
-  "description": "ملفات تفاعلية للمراجعة والتحصيل",
+  "name": "Studiosis",
+  "short_name": "Studiosis",
+  "description": "Your medical study library",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
