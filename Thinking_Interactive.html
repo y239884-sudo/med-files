@@ -38,7 +38,15 @@ body{background:linear-gradient(160deg,#ede9fe,#e0f2fe,#fef3c7) fixed}html.dark 
   .ex{font-size:1rem;line-height:1.65;padding:12px 14px}
 }
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}header,button,.fl{display:none!important}.js section{display:block}.recall li{filter:none}.q button{display:block!important}}
-</style></head><body>
+</style><style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .fnav button{pointer-events:auto!important}
+}
+</style>
+</head><body>
 <header><div class="bar"><input id="find" placeholder="Search"><button id="rc">🙈 Recall mode</button><button id="th">🌓</button><button id="pr">🖨️</button></div><nav id="nav"></nav><div id="pg"></div></header>
 <main id="main"></main><div class="mark">Yahya Ali</div><div class="fl"><button id="pv">‹ Prev</button><button id="nx">Next ›</button></div>
 <script>
