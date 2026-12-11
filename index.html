@@ -450,6 +450,24 @@
 .ipill{font-size:11.5px;font-weight:650;color:var(--ink-2);background:#f4f1e8;border:1px solid var(--line);border-radius:999px;padding:3px 9px;letter-spacing:.01em;line-height:1.35}
 .card .inside{margin-top:10px}
 @media (max-width:520px){.ipill{font-size:11px;padding:3px 8px}.inside{gap:5px}}
+
+  /* footer cleanup: no voids, bigger social buttons, plain readable note */
+  .wrap main{flex:0 0 auto!important}
+  footer{margin:0!important;padding:20px 16px calc(24px + env(safe-area-inset-bottom))!important;
+    display:block!important;text-align:center}
+  footer .fmark{font-size:.82rem;line-height:1.5;margin:0 0 14px}
+  .fcontact{display:flex!important;flex-wrap:wrap;justify-content:center!important;align-items:center;
+    gap:10px!important;margin:0 auto!important;max-width:540px}
+  .fcontact a{min-height:44px!important;padding:10px 16px!important;font-size:.82rem!important;
+    gap:8px!important;border-radius:12px!important;font-weight:750!important}
+  .fcontact svg{width:18px!important;height:18px!important}
+  footer .note{display:block!important;margin:16px auto 0!important;max-width:46ch!important;
+    font-size:.78rem!important;line-height:1.6!important;color:#a9c9bf!important;
+    background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+  @media (min-width:760px){
+    .fcontact a{min-height:46px!important;padding:11px 20px!important;font-size:.86rem!important}
+    footer .note{font-size:.8rem!important}
+  }
 </style>
 
 <style id="herotype">
@@ -615,7 +633,7 @@ footer{margin-bottom:0!important}
       <a href="https://t.me/JustYahya" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#29a9eb"/><path fill="#fff" d="M34.9 13.4 10.9 22.7c-1.6.6-1.6 1.6-.3 2l6.2 1.9 2.4 7.2c.3.8.5 1.1 1.2 1.1.6 0 .9-.3 1.2-.6l2.9-2.8 6 4.4c1.1.6 1.9.3 2.2-1l4-18.9c.4-1.7-.7-2.5-1.8-2.1zM19.3 25.9l11.5-7.3c.5-.3 1 .1.6.5l-9.6 8.7-.4 4-2.1-5.9z"/></svg>@JustYahya</a>
       <a href="https://www.facebook.com/share/19DwVrCG4W/" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1877f2"/><path fill="#fff" d="M31 24.5h-4.6V40h-6.2V24.5h-3.3v-5.2h3.3v-3c0-4.4 2.6-6.8 6.6-6.8 1.9 0 3.5.2 4 .2v4.8h-2.7c-2.1 0-2.5 1-2.5 2.5v2.3h5.1l-.7 5.2z"/></svg>Yahya Ali</a>
     </div>
-    <p class="note" dir="rtl">أضف الصفحة للشاشة الرئيسية للوصول السريع</p>
+    <p class="note" dir="rtl">ضيف الصفحة على شاشتك الرئيسية للوصول السريع</p>
   </footer>
 </div>
 
@@ -1042,6 +1060,6 @@ main#app{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0
 }
 </style>
 <script src="chrome.js?v=3"></script>
-<script src="askai.js?v=20261211z40"></script>
+<script src="askai.js?v=20261211z42"></script>
 </body>
 </html>
