@@ -119,6 +119,14 @@ footer b{display:block;font-size:22px;color:var(--tx)}
   .tab,#tabs>*{flex:0 0 auto!important}
 }
 </style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .fnav button{pointer-events:auto!important}
+}
+</style>
 </head>
 <body>
 <div id="pbar"></div>
@@ -617,4 +625,4 @@ show(0,true);
 </script>
 <script src="askai.js?v=20261211q" defer></script>
 </body>
-  </html>
+</html>
