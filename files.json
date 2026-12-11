@@ -22,7 +22,8 @@
               "desc": "Nervous system and glands, and their effect on behaviour",
               "icon": "dna",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#4f46e5"
             },
             {
               "file": "Developmental_Psychology_Interactive.html",
@@ -30,7 +31,8 @@
               "desc": "Development from conception to adolescence",
               "icon": "sprout",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#0d9488"
             },
             {
               "file": "Emotion_Module_Interactive.html",
@@ -38,7 +40,8 @@
               "desc": "Components and theories of emotion, with practice questions",
               "icon": "heart",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#e11d48"
             },
             {
               "file": "Psychology_of_Motivation_Interactive.html",
@@ -46,7 +49,8 @@
               "desc": "Theories of motivation, incentives and behaviour",
               "icon": "target",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#d97706"
             },
             {
               "file": "Personality_Psychology_Interactive.html",
@@ -54,7 +58,8 @@
               "desc": "Theories of personality and their dimensions",
               "icon": "user",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#7c3aed"
             },
             {
               "file": "Psychology_of_Stress_Interactive.html",
@@ -62,7 +67,8 @@
               "desc": "Sources of stress and how body and mind respond",
               "icon": "bolt",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#0284c7"
             },
             {
               "file": "Psychology_of_Attention_Interactive.html",
@@ -70,7 +76,8 @@
               "desc": "Types and properties of attention, with interactive tests",
               "icon": "search",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#059669"
             },
             {
               "file": "Constructing_Reality_Interactive.html",
@@ -78,7 +85,8 @@
               "desc": "How the brain builds our perception of the world",
               "icon": "layers",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#c026d3"
             },
             {
               "file": "Sensory_Deprivation_Interactive.html",
@@ -86,7 +94,8 @@
               "desc": "What losing the senses does to perception and behaviour",
               "icon": "eyeoff",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#ea580c"
             },
             {
               "file": "Doctor_Patient_Relationship_Interactive.html",
@@ -94,7 +103,8 @@
               "desc": "Communication skills and building trust with patients",
               "icon": "chat",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#0891b2"
             },
             {
               "file": "Frustration_Defense_Mechanisms_Interactive.html",
@@ -102,7 +112,8 @@
               "desc": "Patients' psychological reactions and how to handle them",
               "icon": "shield",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#65a30d"
             },
             {
               "file": "Thinking_Interactive.html",
@@ -110,7 +121,8 @@
               "desc": "Types of thinking, problem solving and creativity",
               "icon": "bulb",
               "dept": "Psychology",
-              "type": "html"
+              "type": "html",
+              "color": "#475569"
             }
           ]
         }
@@ -134,7 +146,8 @@
               "desc": "Interactive question bank on cardiovascular physiology, with answers",
               "icon": "pulse",
               "dept": "Physiology",
-              "type": "html"
+              "type": "html",
+              "color": "#e11d48"
             }
           ]
         },
@@ -150,7 +163,8 @@
               "desc": "Lipids, lipoproteins and atherosclerosis for the CVS module",
               "icon": "hex",
               "dept": "Biochemistry",
-              "type": "html"
+              "type": "html",
+              "color": "#d97706"
             }
           ]
         }
@@ -174,7 +188,8 @@
               "desc": "Interactive question bank on renal physiology, with answers",
               "icon": "drop",
               "dept": "Physiology",
-              "type": "html"
+              "type": "html",
+              "color": "#0891b2"
             }
           ]
         }
