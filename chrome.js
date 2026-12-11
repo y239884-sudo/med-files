@@ -95,9 +95,9 @@
       return '<a class="cl-row" href="' + n.file + '">'
         + '<span class="cl-ico">' + BELL + '</span>'
         + '<span class="cl-txt"><span class="cl-t">' + n.title + '</span>'
-        + '<span class="cl-e">' + n.module + ' \\u00b7 ' + when(n.at) + '</span></span></a>';
+        + '<span class="cl-e">' + n.module + ' · ' + when(n.at) + '</span></span></a>';
     }).join('');
-    panel.innerHTML = '<h4>Recent additions</h4><span class="sub">Newest first \\u00b7 ' + news.length + ' in the library</span>' + rows;
+    panel.innerHTML = '<h4>Recent additions</h4><span class="sub">Newest first · ' + news.length + ' in the library</span>' + rows;
   }
 
   function syncCount() {
