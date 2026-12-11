@@ -878,6 +878,7 @@
       + '</div>'
       + '<p class="yn-cnote" dir="rtl">يمكنك إضافة الصفحة للشاشة الرئيسية لسرعة الوصول</p>';
     document.body.appendChild(f);
+    var cr=document.getElementById('credit'); if(cr) cr.style.display='none';
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
