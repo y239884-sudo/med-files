@@ -89,6 +89,14 @@ html.js .sec,.sec{display:block!important}.ex,.ans{display:block!important}.fc{w
   .tab,#tabs>*{flex:0 0 auto!important}
 }
 </style>
+<style id="navfix">
+/* navfix: page arrows go to the two screen edges so they never sit over the text */
+@media (min-width:560px){
+  .fnav{left:0!important;right:0!important;width:100%!important;justify-content:space-between!important;
+    padding:0 14px!important;pointer-events:none!important}
+  .fnav button{pointer-events:auto!important}
+}
+</style>
 </head>
 <body>
 <nav><div class="tools"><input id="se" type="search" placeholder="Search / بحث"><button id="rc" type="button" title="Recall mode">🙈</button><button id="th" type="button">🌓</button><button id="pr" type="button">🖨️</button></div><div class="tabs" id="tabs"></div><div id="pg"><div id="pgb"></div></div></nav>
