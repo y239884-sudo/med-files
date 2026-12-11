@@ -118,6 +118,13 @@
   .stats div svg{width:18px;height:18px;color:#0f3b36;opacity:.42;margin-bottom:4px}
   footer .fsp{width:13px;height:13px;vertical-align:-2px;margin-right:5px;color:#f8c020;opacity:.8}
   .sec-title{display:inline-flex;align-items:center;gap:7px}
+
+  footer .fmark{margin:0}
+  .fcontact{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;margin-top:10px}
+  .fcontact a,.fcontact span{display:inline-flex;align-items:center;gap:6px;
+    color:rgba(255,253,246,.66);font-size:.72rem;font-weight:600;transition:color .16s var(--ease)}
+  .fcontact svg{width:14px;height:14px}
+  .fcontact a:hover{color:var(--yellow)}
   /* home module cards: white surfaces, teal marks, yellow action */
   .mods:not(.sub) .mod{background:#fff;border-color:#e7e3d6;box-shadow:0 2px 4px rgba(15,59,54,.05),0 14px 30px rgba(15,59,54,.07)}
   .mods:not(.sub) .mod::before{background:
@@ -408,7 +415,14 @@
   </main>
 
   <p class="note">Add this page to your home screen from the share menu and it opens like an app. Every file opens on its own, nothing to install.</p>
-  <footer><svg class="fsp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.7 9.6 20 11.3 13.7 13 12 19.4 10.3 13 4 11.3 10.3 9.6z"/></svg><b>Medicosis</b> · a study library by Yahya Ali</footer>
+  <footer>
+    <p class="fmark"><svg class="fsp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.7 9.6 20 11.3 13.7 13 12 19.4 10.3 13 4 11.3 10.3 9.6z"/></svg><b>Medicosis</b> · a study library by Yahya Ali</p>
+    <div class="fcontact">
+      <a href="mailto:y239884@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.4"/><path d="m3.9 7.2 8.1 5.9 8.1-5.9"/></svg>y239884@gmail.com</a>
+      <a href="https://t.me/JustYahya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6 3.2 11.2l4.6 1.6 1.8 5.5 2.6-3.1 4.2 3L20.8 4.6z"/><path d="m7.8 12.8 9.2-6.1-6.5 7.3"/></svg>@JustYahya</a>
+      <a href="https://www.facebook.com/share/19DwVrCG4W/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13.5 21v-7h2.4l.4-2.9h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.5v7z"/></svg>Yahya Ali</a>
+    </div>
+  </footer>
 </div>
 
 <script>
