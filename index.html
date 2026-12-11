@@ -495,13 +495,13 @@ footer{margin-bottom:0!important}
 }
 @media (min-width:560px) and (max-width:645px){.mods{gap:10px!important}}
 @media (min-width:700px) and (max-width:1100px){
-  footer{padding:26px 10px 30px;column-gap:26px;row-gap:10px}
-  footer .fmark{font-size:.84rem;line-height:1.55}
+  footer{display:block!important;text-align:center;padding:24px 12px 26px}
+  footer .fmark{font-size:.84rem;line-height:1.5;margin:0 0 12px}
   footer .sig-f{font-size:16.5px}
-  footer .fcontact{gap:10px}
+  footer .fcontact{justify-content:center;gap:10px;margin:0 0 12px}
   footer .fcontact a{min-height:40px;padding:9px 15px;font-size:.82rem;gap:8px;border-radius:12px}
   footer .fcontact svg{width:17px;height:17px}
-  footer .note{font-size:.8rem;line-height:1.6;margin-top:10px;max-width:52ch}
+  footer .note{font-size:.8rem;line-height:1.6;margin:0 auto;max-width:56ch;justify-self:auto}
 }
 </style>
 </head>
@@ -641,6 +641,15 @@ footer{margin-bottom:0!important}
     if (d < 30) return 'Read ' + d + ' days ago';
     return 'Read a while ago';
   }
+  function addedAgo(ts) {
+    var diff = Date.now() - ts;
+    if (diff < 36e5) return 'Added just now';
+    if (diff < 864e5) return 'Added ' + Math.round(diff / 36e5) + ' h ago';
+    var d = Math.round(diff / 864e5);
+    if (d === 1) return 'Added yesterday';
+    if (d < 30) return 'Added ' + d + ' days ago';
+    return 'Added a while ago';
+  }
   function files(n) { return n + (n === 1 ? ' file' : ' files'); }
   function subs(n) { return n + (n === 1 ? ' subject' : ' subjects'); }
 
@@ -666,6 +675,7 @@ footer{margin-bottom:0!important}
   }
 
   var DATA = null;
+  var NEWS = null;
 
   function eachFile(fn) {
     (DATA.modules || []).forEach(function (m) {
@@ -736,6 +746,23 @@ footer{margin-bottom:0!important}
     });
     return n;
   }
+  function findItem(file) {
+    var hit = null;
+    (DATA.modules || []).forEach(function (mo) {
+      (mo.subjects || []).forEach(function (s) {
+        (s.items || []).forEach(function (it) { if (it.file === file) hit = { it: it, mo: mo, s: s }; });
+      });
+    });
+    return hit;
+  }
+  function xfRow(it, mo, s, when) {
+    return '<a class="xf-row" href="' + esc(it.file) + '">' +
+      '<span class="xf-ico">' + icon('doc') + '</span>' +
+      '<span class="xf-main"><b>' + esc(it.title || it.file) + '</b>' +
+      '<span class="xf-sub">' + esc(mo.title) + (s.title && s.title !== mo.title ? ' \u00b7 ' + esc(s.title) : '') + '</span></span>' +
+      '<span class="xf-when">' + esc(when) + '</span>' +
+      '<span class="xf-go" aria-hidden="true">\u203a</span></a>';
+  }
   function contBlock(opened) {
     var list = [];
     (DATA.modules || []).forEach(function (mo) {
@@ -745,16 +772,18 @@ footer{margin-bottom:0!important}
         });
       });
     });
-    if (!list.length) return '';
+    if (!list.length) {
+      if (!NEWS || !NEWS.length) return '';
+      var fresh = NEWS.slice(0, 3).map(function (n) {
+        var f = findItem(n.file);
+        return f ? xfRow(f.it, f.mo, f.s, addedAgo(new Date(n.at).getTime())) : '';
+      }).join('');
+      if (!fresh) return '';
+      return '<section class="xfill"><div class="xf-head"><h3>Recently added</h3>' +
+        '<span class="xf-count">newest first</span></div><div class="xf-list">' + fresh + '</div></section>';
+    }
     list.sort(function (a, b) { return b.ts - a.ts; });
-    var rows = list.slice(0, 3).map(function (r) {
-      return '<a class="xf-row" href="' + esc(r.it.file) + '">' +
-        '<span class="xf-ico">' + icon('doc') + '</span>' +
-        '<span class="xf-main"><b>' + esc(r.it.title || r.it.file) + '</b>' +
-        '<span class="xf-sub">' + esc(r.mo.title) + (r.s.title && r.s.title !== r.mo.title ? ' \u00b7 ' + esc(r.s.title) : '') + '</span></span>' +
-        '<span class="xf-when">' + ago(r.ts) + '</span>' +
-        '<span class="xf-go" aria-hidden="true">\u203a</span></a>';
-    }).join('');
+    var rows = list.slice(0, 3).map(function (r) { return xfRow(r.it, r.mo, r.s, ago(r.ts)); }).join('');
     return '<section class="xfill"><div class="xf-head"><h3>Continue where you left off</h3>' +
       '<span class="xf-count">' + readCount(opened) + ' of ' + totals().total + ' read</span></div>' +
       '<div class="xf-list">' + rows + '</div></section>';
@@ -869,10 +898,17 @@ footer{margin-bottom:0!important}
 
   window.addEventListener('hashchange', route);
 
-  fetch('files.json?v=3', { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (data) {
+  Promise.all([
+    fetch('files.json?v=3', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status); return r.json();
+    }),
+    fetch('news.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ])
+    .then(function (res) {
+      var data = res[0];
       DATA = data;
+      NEWS = (res[1] && res[1].items) || [];
       if (data.site && data.site.name) document.title = data.site.name;
       route();
     })
@@ -916,11 +952,13 @@ main#app{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0
   footer{margin-top:auto;margin-bottom:0!important}
 }
 @media screen and (min-width:560px) and (min-height:880px){
-  .hero{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:250px}
-  main#app>section.sec{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;
-        gap:clamp(12px,2.4vh,26px)}
-  .mods{flex:1 1 auto;align-content:stretch;grid-auto-rows:1fr;gap:clamp(14px,2.2vh,24px)}
-  .mods .mod{min-height:0;height:100%}
+  .hero{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center;
+        min-height:clamp(230px,28vh,340px)}
+  main#app{justify-content:space-between;gap:clamp(14px,2.2vh,28px)}
+  main#app>section.sec{flex:0 0 auto;display:block;min-height:0}
+  .mods{flex:0 0 auto;align-content:start;grid-auto-rows:auto;gap:clamp(14px,2vh,22px)}
+  .mods .mod{min-height:196px;height:auto}
+  .xfill,.stats{flex:0 0 auto}
   .stats{margin-top:0}
 }
 </style>
