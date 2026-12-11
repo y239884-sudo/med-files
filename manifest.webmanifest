@@ -4,29 +4,17 @@
   "description": "Your medical study library",
   "lang": "en",
   "dir": "ltr",
-  "start_url": "./?v=20261211y",
+  "start_url": "./?v=20261211z",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fffdf6",
   "theme_color": "#0f3b36",
   "icons": [
     {
-      "src": "icon-v4-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-v4-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
       "src": "icon-v4.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ],
   "orientation": "any"
