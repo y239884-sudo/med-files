@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Studiosis</title>
+<title>Medicosis</title>
 <meta name="description" content="Your medical study library">
-<meta name="theme-color" content="#0f5f5a">
+<meta name="theme-color" content="#0b1220">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Studiosis">
+<meta name="apple-mobile-web-app-title" content="Medicosis">
 <style>
   :root{
-    --bg:#f6f5f1; --card:#ffffff; --ink:#151f2a; --mut:#5d6a78;
-    --line:#e6e2d9; --teal:#0f5f5a;
-    --shadow:0 1px 2px rgba(16,32,43,.06), 0 8px 22px rgba(16,32,43,.06);
-    --shadow-hover:0 2px 4px rgba(16,32,43,.08), 0 16px 34px rgba(16,32,43,.12);
+    --bg:#f4f5f8; --card:#ffffff; --ink:#0f172a; --mut:#64748b; --line:#e2e6ee;
+    --navy:#0b1220; --navy-2:#1e293b; --navy-3:#334155;
+    --shadow:0 1px 2px rgba(15,23,42,.05), 0 8px 22px rgba(15,23,42,.07);
+    --shadow-hover:0 2px 6px rgba(15,23,42,.08), 0 18px 36px rgba(15,23,42,.13);
     --ease:cubic-bezier(.22,.61,.36,1);
   }
   *{box-sizing:border-box}
@@ -30,69 +30,97 @@
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
   .wrap{max-width:920px;margin:0 auto;padding:16px 14px 40px}
+  a{color:inherit}
 
   /* ---------- hero ---------- */
   .hero{
     position:relative;overflow:hidden;border-radius:24px;padding:20px 18px;color:#fff;
-    background:linear-gradient(120deg,#0d544f 0%,#12867b 32%,#2fae94 55%,#12867b 78%,#0d544f 100%);
+    background:linear-gradient(115deg,#0b1220 0%,#1b2a45 28%,#334155 52%,#1b2a45 76%,#0b1220 100%);
     background-size:260% 260%;
-    animation:heroDrift 22s ease-in-out infinite;
-    box-shadow:0 10px 30px rgba(15,95,90,.26);
+    animation:heroDrift 24s ease-in-out infinite;
+    box-shadow:0 12px 32px rgba(11,18,32,.28);
   }
   @keyframes heroDrift{
-    0%{background-position:0% 40%}
-    50%{background-position:100% 60%}
-    100%{background-position:0% 40%}
+    0%{background-position:0% 45%}
+    50%{background-position:100% 55%}
+    100%{background-position:0% 45%}
   }
   .hero::after{
-    content:"";position:absolute;right:-40px;top:-60px;width:200px;height:200px;border-radius:50%;
-    background:rgba(255,255,255,.10);animation:float 16s ease-in-out infinite;
+    content:"";position:absolute;right:-50px;top:-70px;width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.14),rgba(255,255,255,0) 70%);
+    animation:float 18s ease-in-out infinite;
   }
   @keyframes float{
     0%,100%{transform:translate3d(0,0,0) scale(1)}
-    50%{transform:translate3d(-14px,12px,0) scale(1.08)}
+    50%{transform:translate3d(-16px,14px,0) scale(1.06)}
   }
   .hero-top{display:flex;align-items:center;gap:13px;position:relative}
-  .hero img{width:52px;height:52px;border-radius:14px;flex:0 0 auto;background:#0b4a47;box-shadow:0 4px 12px rgba(0,0,0,.18)}
-  .hero h1{margin:0;font-size:1.42rem;font-weight:700;letter-spacing:.2px}
-  .hero p{margin:1px 0 0;font-size:.9rem;opacity:.87}
+  .hero img{width:52px;height:52px;border-radius:14px;flex:0 0 auto;background:#0b1220;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  .hero h1{margin:0;font-size:1.42rem;font-weight:750;letter-spacing:.2px}
+  .hero .tag{margin:1px 0 0;font-size:.88rem;opacity:.78}
+  .hero .owner{margin:3px 0 0;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
   .meter{position:relative;margin-top:16px}
-  .meter-row{display:flex;justify-content:space-between;align-items:baseline;font-size:.78rem;opacity:.93}
-  .bar{margin-top:6px;height:7px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+  .meter-row{display:flex;justify-content:space-between;align-items:baseline;font-size:.77rem;opacity:.9}
+  .bar{margin-top:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
   .bar span{
     display:block;height:100%;width:0;border-radius:99px;
-    background:linear-gradient(90deg,#ffffff,#d9fff4);
+    background:linear-gradient(90deg,#93c5fd,#e0f2fe);
     transition:width .9s var(--ease);
   }
 
-  /* ---------- sections ---------- */
-  .sec{margin:26px 0 0}
-  .sec-head{display:flex;align-items:center;gap:10px;margin:0 0 12px}
-  .sec-badge{
-    position:relative;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;
-    background:var(--accent);color:#fff;box-shadow:0 3px 10px color-mix(in srgb, var(--accent) 30%, transparent);
-  }
-  .sec-badge::after{
-    content:"";position:absolute;inset:-4px;border-radius:15px;border:1px solid var(--accent);
-    opacity:0;animation:breathe 5s ease-in-out infinite;
-  }
-  .sec:nth-of-type(2) .sec-badge::after{animation-delay:1.4s}
-  @keyframes breathe{
-    0%,100%{opacity:0;transform:scale(.94)}
-    45%{opacity:.32;transform:scale(1)}
-  }
-  .sec-badge svg{width:19px;height:19px}
-  .sec-head h2{margin:0;font-size:1.04rem;font-weight:700;color:var(--accent)}
-  .sec-head .count{margin-left:auto;font-size:.76rem;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+  /* ---------- shared ---------- */
+  .sec{margin:24px 0 0}
+  .sec-title{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:.82rem;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+  .sec-title::after{content:"";flex:1;height:1px;background:var(--line)}
 
-  /* ---------- cards ---------- */
+  /* ---------- folder cards (home) ---------- */
+  .folders{display:grid;grid-template-columns:1fr;gap:12px}
+  .folder{
+    display:flex;align-items:center;gap:14px;text-decoration:none;
+    background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+    animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms);
+    transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease);
+  }
+  .folder::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 9%,transparent),transparent 62%);
+  }
+  .folder:active{transform:scale(.99)}
+  @media (hover:hover){
+    .folder:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:color-mix(in srgb,var(--accent) 34%,#fff)}
+  }
+  .folder-ico{
+    width:48px;height:48px;border-radius:15px;flex:0 0 auto;display:grid;place-items:center;
+    background:var(--accent);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 32%,transparent);
+  }
+  .folder-ico svg{width:23px;height:23px}
+  .folder-body{min-width:0;flex:1}
+  .folder-body .t{display:block;font-size:1.12rem;font-weight:700}
+  .folder-body .d{display:block;color:var(--mut);font-size:.83rem;margin-top:1px}
+  .folder-arrow{color:var(--accent);font-size:1.5rem;line-height:1;opacity:.65;transition:transform .18s var(--ease)}
+  @media (hover:hover){.folder:hover .folder-arrow{transform:translateX(3px)}}
+
+  /* ---------- file cards (subject view) ---------- */
+  .back{
+    display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--mut);
+    font-size:.84rem;font-weight:600;padding:8px 2px;margin-bottom:4px;
+  }
+  .back span.chev{font-size:1.05rem;line-height:1;transition:transform .18s var(--ease)}
+  .back:hover span.chev{transform:translateX(-3px)}
+  .subject-head{display:flex;align-items:center;gap:12px;margin:2px 0 16px}
+  .subject-head .folder-ico{width:44px;height:44px;border-radius:14px}
+  .subject-head .folder-ico svg{width:21px;height:21px}
+  .subject-head h2{margin:0;font-size:1.28rem;font-weight:750}
+  .subject-head .d{margin:1px 0 0;color:var(--mut);font-size:.83rem}
+
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:11px}
   .card{
-    display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:inherit;
+    display:flex;gap:12px;align-items:flex-start;text-decoration:none;
     background:var(--card);border:1px solid var(--line);border-radius:18px;
     padding:13px 14px;box-shadow:var(--shadow);position:relative;
-    animation:rise .5s var(--ease) both;
-    animation-delay:calc(var(--i,0) * 42ms);
+    animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0) * 42ms);
     transition:transform .18s var(--ease), box-shadow .18s var(--ease), border-color .18s var(--ease);
   }
   @keyframes rise{
@@ -101,46 +129,45 @@
   }
   .card:active{transform:scale(.985)}
   @media (hover:hover){
-    .card:hover{
-      transform:translateY(-3px);box-shadow:var(--shadow-hover);
-      border-color:#d9d5ca;border-color:color-mix(in srgb, var(--accent) 30%, #fff);
-    }
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);
+      border-color:color-mix(in srgb,var(--accent) 32%,#fff)}
   }
   .card .ico{
     width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
-    background:#f3f2ee;background:color-mix(in srgb, var(--accent) 11%, #fff);
-    border:1px solid #e6e2d9;border-color:color-mix(in srgb, var(--accent) 20%, #fff);
+    background:color-mix(in srgb,var(--accent) 10%,#fff);
+    border:1px solid color-mix(in srgb,var(--accent) 20%,#fff);
     color:var(--accent);transition:transform .18s var(--ease);
   }
-  @media (hover:hover){.card:hover .ico{transform:scale(1.06)}}
+  @media (hover:hover){.card:hover .ico{transform:scale(1.07)}}
   .card .ico svg{width:18px;height:18px}
   .card .body{min-width:0}
   .card .t{display:block;font-weight:650;font-size:.99rem;line-height:1.35}
   .card .d{display:block;color:var(--mut);font-size:.84rem;margin-top:2px}
-  .card .opened{display:none;margin-top:6px;font-size:.72rem;color:var(--accent);opacity:.85}
+  .card .opened{display:none;margin-top:6px;font-size:.72rem;color:var(--accent);opacity:.9}
   .card.is-opened .opened{display:block}
-  .card.is-opened{border-color:#d9d5ca;border-color:color-mix(in srgb, var(--accent) 24%, #fff)}
+  .card.is-opened{border-color:color-mix(in srgb,var(--accent) 26%,#fff)}
 
-  .note{
-    margin:26px 0 0;padding:12px 14px;border-radius:16px;background:#eaf3f1;color:#1d4b47;
-    font-size:.85rem;border:1px solid #d9e9e5
-  }
-  footer{margin-top:22px;color:var(--mut);font-size:.75rem;text-align:center}
-  .err{padding:16px;border-radius:14px;background:#fff3f1;color:#7d2a1c;border:1px solid #f3d3cc}
-  .skeleton{height:74px;border-radius:18px;background:linear-gradient(90deg,#eeece6,#f7f5f0,#eeece6);background-size:200% 100%;animation:sh 1.2s linear infinite}
+  .note{margin:26px 0 0;padding:12px 14px;border-radius:16px;background:#eef2f9;color:#27364d;
+    font-size:.84rem;border:1px solid #dfe6f2}
+  footer{margin-top:22px;color:var(--mut);font-size:.75rem;text-align:center;line-height:1.7}
+  footer b{color:#334155;font-weight:600}
+  .err{padding:16px;border-radius:14px;background:#fff1f2;color:#881337;border:1px solid #fecdd3}
+  .skeleton{height:78px;border-radius:20px;background:linear-gradient(90deg,#e9ecf2,#f5f6f9,#e9ecf2);background-size:200% 100%;animation:sh 1.2s linear infinite}
   @keyframes sh{to{background-position:-200% 0}}
 
   @media (min-width:700px){
     .wrap{padding:26px 22px 56px}
     .hero{padding:26px 24px;border-radius:28px}
     .hero h1{font-size:1.7rem}
+    .folders{grid-template-columns:1fr 1fr;gap:14px}
     .grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:13px}
+    .subject-head h2{font-size:1.5rem}
   }
 
   @media (prefers-reduced-motion:reduce){
-    .hero,.hero::after,.sec-badge::after,.card,.skeleton{animation:none !important}
-    .card,.bar span,.card .ico{transition:none !important}
-    .card{opacity:1;transform:none}
+    .hero,.hero::after,.folder,.card,.skeleton{animation:none !important}
+    .card,.folder,.bar span,.card .ico,.folder-arrow{transition:none !important}
+    .folder,.card{opacity:1;transform:none}
   }
 </style>
 </head>
@@ -150,8 +177,9 @@
     <div class="hero-top">
       <img src="icon.svg" alt="">
       <div>
-        <h1 id="siteName">Studiosis</h1>
-        <p id="siteTag">Your medical study library</p>
+        <h1 id="siteName">Medicosis</h1>
+        <p class="tag" id="siteTag">Your medical study library</p>
+        <p class="owner">Yahya Ali</p>
       </div>
     </div>
     <div class="meter">
@@ -161,19 +189,17 @@
   </header>
 
   <main id="app">
-    <section class="sec"><div class="grid">
-      <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
-    </div></section>
+    <div class="folders"><div class="skeleton"></div><div class="skeleton"></div></div>
   </main>
 
   <p class="note">Tip: add this page to your home screen from the share menu, and it opens like an app. Every file opens on its own, nothing to install.</p>
-  <footer>Studiosis · the list is loaded from files.json</footer>
+  <footer>Medicosis · a study library by <b>Yahya Ali</b><br>Subjects and files load from files.json</footer>
 </div>
 
 <script>
 (function () {
   var app = document.getElementById('app');
-  var KEY = 'medfiles.opened.v1';
+  var KEY = 'medicosis.opened.v1';
 
   var ICONS = {
     user: '<circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c0-3.3 2.9-5.6 6.5-5.6s6.5 2.3 6.5 5.6"/>',
@@ -189,27 +215,24 @@
     chat: '<path d="M4.5 5.5h15v9.5h-9l-6 4.5V5.5z"/><path d="M12 7.8v4.9M9.6 10.2h4.9"/>',
     shield: '<path d="M12 3.5l6.8 2.9v5.5c0 4.4-2.9 7.4-6.8 8.6-3.9-1.2-6.8-4.2-6.8-8.6V6.4L12 3.5z"/>',
     drop: '<path d="M12 3.5s5.8 6.1 5.8 9.8a5.8 5.8 0 0 1-11.6 0C6.2 9.6 12 3.5 12 3.5z"/>',
-    pulse: '<path d="M3 12h3.6l2.4-6 4 12L15.6 12H21"/>'
+    pulse: '<path d="M3 12h3.6l2.4-6 4 12L15.6 12H21"/>',
+    folder: '<path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h7.5A1.5 1.5 0 0 1 20 10v7.5A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5v-10z"/>'
   };
 
   function icon(name) {
-    var body = ICONS[name] || ICONS.user;
+    var body = ICONS[name] || ICONS.folder;
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
   }
-
   function esc(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
-
   function loadOpened() {
     try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; }
   }
-  function saveOpened(o) {
-    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
-  }
+  function saveOpened(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
   function ago(ts) {
     var d = Math.floor((Date.now() - ts) / 86400000);
     if (d <= 0) return 'opened today';
@@ -218,70 +241,102 @@
     return 'opened a while ago';
   }
 
-  function render(data) {
-    if (data.site) {
-      if (data.site.name) {
-        document.getElementById('siteName').textContent = data.site.name;
-        document.title = data.site.name;
-      }
-      if (data.site.tagline) document.getElementById('siteTag').textContent = data.site.tagline;
-    }
+  var DATA = null;
 
-    var opened = loadOpened();
-    var html = '', total = 0, seen = 0, n = 0;
-
-    (data.sections || []).forEach(function (sec) {
-      if (!sec.items || !sec.items.length) return;
-      var accent = sec.accent || '#0f5f5a';
-      html += '<section class="sec" style="--accent:' + esc(accent) + '">' +
-              '<div class="sec-head">' +
-                '<span class="sec-badge">' + icon(sec.icon) + '</span>' +
-                '<h2>' + esc(sec.title) + '</h2>' +
-                '<span class="count">' + sec.items.length + ' files</span>' +
-              '</div><div class="grid">';
-      sec.items.forEach(function (it) {
-        total++;
-        var ts = opened[it.file];
-        if (ts) seen++;
-        html += '<a class="card' + (ts ? ' is-opened' : '') + '" href="' + encodeURI(it.file) +
-                '" data-file="' + esc(it.file) + '" style="--i:' + n + '">' +
-                  '<span class="ico">' + icon(it.icon) + '</span>' +
-                  '<span class="body">' +
-                    '<span class="t">' + esc(it.title) + '</span>' +
-                    '<span class="d">' + esc(it.desc || '') + '</span>' +
-                    '<span class="opened">' + (ts ? esc(ago(ts)) : '') + '</span>' +
-                  '</span>' +
-                '</a>';
-        n++;
-      });
-      html += '</div></section>';
+  function totals() {
+    var total = 0, seen = 0, opened = loadOpened();
+    (DATA.sections || []).forEach(function (s) {
+      (s.items || []).forEach(function (it) { total++; if (opened[it.file]) seen++; });
     });
-
-    app.innerHTML = html || '<p class="note">No files yet.</p>';
-    updateMeter(seen, total);
-
-    app.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('.card') : null;
-      if (!a) return;
-      var o = loadOpened();
-      o[a.getAttribute('data-file')] = Date.now();
-      saveOpened(o);
-    });
+    return { total: total, seen: seen };
   }
 
-  function updateMeter(seen, total) {
+  function updateMeter() {
+    var t = totals();
     var label = document.getElementById('meterLabel');
     var count = document.getElementById('meterCount');
     var bar = document.getElementById('meterBar');
-    if (!total) { label.textContent = 'No files yet'; return; }
-    label.textContent = seen ? 'Keep going' : 'Pick one and start';
-    count.textContent = seen + ' of ' + total + ' opened';
-    bar.style.width = Math.round((seen / total) * 100) + '%';
+    if (!t.total) { label.textContent = 'No files yet'; return; }
+    label.textContent = t.seen ? 'Keep going' : 'Pick a subject and start';
+    count.textContent = t.seen + ' of ' + t.total + ' opened';
+    bar.style.width = Math.round((t.seen / t.total) * 100) + '%';
   }
+
+  function renderHome() {
+    var opened = loadOpened();
+    var html = '<section class="sec"><h3 class="sec-title">Subjects</h3><div class="folders">';
+    (DATA.sections || []).forEach(function (sec, i) {
+      var items = sec.items || [];
+      var seen = items.filter(function (it) { return opened[it.file]; }).length;
+      var sub = items.length + (items.length === 1 ? ' file' : ' files') +
+                (seen ? ' · ' + seen + ' opened' : '');
+      html += '<a class="folder" href="#' + esc(sec.id) + '" style="--accent:' + esc(sec.accent) + ';--i:' + i + '">' +
+                '<span class="folder-ico">' + icon(sec.icon || 'folder') + '</span>' +
+                '<span class="folder-body"><span class="t">' + esc(sec.title) + '</span>' +
+                '<span class="d">' + esc(sub) + '</span></span>' +
+                '<span class="folder-arrow" aria-hidden="true">›</span>' +
+              '</a>';
+    });
+    html += '</div></section>';
+    app.innerHTML = html;
+    document.title = (DATA.site && DATA.site.name) || 'Medicosis';
+    updateMeter();
+  }
+
+  function renderSubject(sec) {
+    var opened = loadOpened();
+    var html = '<a class="back" href="#"><span class="chev" aria-hidden="true">‹</span> All subjects</a>' +
+               '<div class="subject-head" style="--accent:' + esc(sec.accent) + '">' +
+                 '<span class="folder-ico">' + icon(sec.icon || 'folder') + '</span>' +
+                 '<div><h2>' + esc(sec.title) + '</h2>' +
+                 '<p class="d">' + (sec.items || []).length + ' files</p></div>' +
+               '</div><div class="grid" style="--accent:' + esc(sec.accent) + '">';
+    (sec.items || []).forEach(function (it, i) {
+      var ts = opened[it.file];
+      html += '<a class="card' + (ts ? ' is-opened' : '') + '" href="' + encodeURI(it.file) +
+              '" data-file="' + esc(it.file) + '" style="--i:' + i + '">' +
+                '<span class="ico">' + icon(it.icon) + '</span>' +
+                '<span class="body">' +
+                  '<span class="t">' + esc(it.title) + '</span>' +
+                  '<span class="d">' + esc(it.desc || '') + '</span>' +
+                  '<span class="opened">' + (ts ? esc(ago(ts)) : '') + '</span>' +
+                '</span>' +
+              '</a>';
+    });
+    html += '</div>';
+    app.innerHTML = html;
+    document.title = sec.title + ' · ' + ((DATA.site && DATA.site.name) || 'Medicosis');
+    updateMeter();
+    window.scrollTo(0, 0);
+  }
+
+  function route() {
+    if (!DATA) return;
+    var id = (location.hash || '').replace(/^#/, '');
+    var sec = (DATA.sections || []).filter(function (s) { return s.id === id; })[0];
+    if (sec) renderSubject(sec); else renderHome();
+  }
+
+  app.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.card') : null;
+    if (!a) return;
+    var o = loadOpened();
+    o[a.getAttribute('data-file')] = Date.now();
+    saveOpened(o);
+  });
+
+  window.addEventListener('hashchange', route);
 
   fetch('files.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(render)
+    .then(function (data) {
+      DATA = data;
+      if (data.site) {
+        if (data.site.name) { document.getElementById('siteName').textContent = data.site.name; }
+        if (data.site.tagline) { document.getElementById('siteTag').textContent = data.site.tagline; }
+      }
+      route();
+    })
     .catch(function () {
       app.innerHTML = '<p class="err">Could not load the file list. Refresh the page, or open the files from their direct links.</p>';
       document.getElementById('meterLabel').textContent = 'List unavailable';
