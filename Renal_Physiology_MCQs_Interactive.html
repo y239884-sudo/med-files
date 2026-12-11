@@ -83,6 +83,16 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 <link rel="icon" type="image/svg+xml" href="icon-v4.svg">
 <link rel="apple-touch-icon" href="icon-v4.svg">
 <link rel="manifest" href="manifest.webmanifest">
+<style id="navflow">
+/* the prev/next pair sits at the end of the page, in the flow: it never covers a question, an option or the score bar */
+.nb,#nav{position:static!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;
+  gap:12px!important;margin:28px auto 80px!important;padding:0!important;background:none!important;
+  border:0!important;box-shadow:none!important;z-index:auto!important;width:auto!important;max-width:none!important}
+.nb button,#nav button{width:auto!important;height:46px!important;min-width:104px!important;padding:0 20px!important;
+  border-radius:12px!important;font-size:15px!important;font-weight:700!important;background:var(--ac,#0e7490)!important;
+  color:#fff!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important}
+</style>
 </head><body>
 <div id="prog"></div><div id="mark">Yahya Ali</div>
 <header>
