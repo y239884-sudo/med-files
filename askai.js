@@ -881,6 +881,17 @@
       + '</div>'
       + '<p class="yn-cnote" dir="rtl">أضف الصفحة للشاشة الرئيسية للوصول السريع</p>';
     document.body.appendChild(f);
+    var pill=document.querySelector('.askai');
+    function clearBar(){
+      if(!pill) return;
+      var t=f.getBoundingClientRect().top;
+      var overlap=Math.max(0, Math.round(window.innerHeight - t));
+      if(overlap>0) pill.style.setProperty('bottom',(overlap+14)+'px','important');
+      else pill.style.removeProperty('bottom');
+    }
+    window.addEventListener('scroll',clearBar,{passive:true});
+    window.addEventListener('resize',clearBar);
+    [200,800,1600].forEach(function(t){setTimeout(clearBar,t);});
     var cr=document.getElementById('credit'); if(cr) cr.style.display='none';
     document.body.style.paddingBottom='0px'; document.documentElement.style.paddingBottom='0px';
   }
