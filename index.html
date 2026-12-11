@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="medicosis-version" content="20261211q">
+<meta name="medicosis-version" content="20261211r">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
@@ -919,26 +919,40 @@ footer{margin-bottom:0!important}
 })();
 </script>
 <script>
-/* keep cached copies (GitHub Pages serves html with max-age=600) from sticking around */
+/* keep cached copies (GitHub Pages serves html with max-age=600) from sticking around,
+   including a copy the browser restores from its back-forward cache */
 (function () {
-  try {
-    fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || !d.v) return;
-        var seen = null;
-        try { seen = localStorage.getItem('medicosis-version'); } catch (e) {}
-        if (seen === d.v) return;
-        try { localStorage.setItem('medicosis-version', d.v); } catch (e) {}
-        if (/[?&]v=/.test(location.search)) return;
-        try {
-          if (sessionStorage.getItem('medicosis-reload')) return;
-          sessionStorage.setItem('medicosis-reload', '1');
-        } catch (e) {}
-        location.replace(location.pathname + '?v=' + encodeURIComponent(d.v) + location.hash);
-      })
-      .catch(function () {});
-  } catch (e) {}
+  var TRY = 'medicosis-tried';           /* the version we already reloaded for, per session */
+  var busy = false;
+  function mine() {
+    var m = document.querySelector('meta[name="medicosis-version"]');
+    return m ? (m.getAttribute('content') || '') : '';
+  }
+  function check() {
+    if (busy) return;
+    busy = true;
+    try {
+      fetch('version.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          busy = false;
+          if (!d || !d.v) return;
+          if (d.v === mine()) return;            /* this page is already current */
+          var tried = null;
+          try { tried = sessionStorage.getItem(TRY); } catch (e) {}
+          if (tried === d.v) return;             /* already tried this version: never loop */
+          try { sessionStorage.setItem(TRY, d.v); } catch (e) {}
+          location.replace(location.pathname + '?v=' + encodeURIComponent(d.v) + location.hash);
+        })
+        .catch(function () { busy = false; });
+    } catch (e) { busy = false; }
+  }
+  check();
+  /* coming back to the page: a bfcache restore makes no network request, so re-check */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') check();
+  });
 })();
 </script>
 <style id="tabfill">
