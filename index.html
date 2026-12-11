@@ -85,7 +85,7 @@
   .sec-count{font-size:.74rem;color:var(--mut);opacity:.8}
 
   .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:14px}
-  .mod{--tint:var(--accent);position:relative;display:block;overflow:hidden;isolation:isolate;
+  .mod{--tint:var(--accent);display:flex;flex-direction:column;position:relative;display:block;overflow:hidden;isolation:isolate;
     border-radius:var(--r-lg);padding:20px 18px;min-height:132px;
     background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow-s);
     animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0) * 80ms);
@@ -170,7 +170,7 @@
   .mod.has-art .mod-sub{max-width:none}
   /* module hero cards: deep colour field, organ engraved across it, name on calm ground */
   .mod-hero{--tint:var(--accent);position:relative;display:block;overflow:hidden;isolation:isolate;
-    border-radius:26px;min-height:162px;padding:16px 18px 14px;color:#fff;
+    border-radius:26px;min-height:138px;padding:16px 18px 14px;color:#fff;
     background:linear-gradient(118deg,color-mix(in srgb,var(--accent) 74%,#06171d) 0%,var(--accent) 46%,color-mix(in srgb,var(--accent) 84%,#06171d) 100%);
     box-shadow:0 1px 2px rgba(8,30,40,.16),0 18px 34px -18px color-mix(in srgb,var(--accent) 90%,transparent);
     animation:rise .5s var(--ease) both;animation-delay:calc(var(--i,0) * 80ms);
@@ -182,12 +182,12 @@
     filter:brightness(0) invert(1);opacity:.5}
   .mod-hero::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
     background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 58%,#04161c) 0%,color-mix(in srgb,var(--accent) 52%,#04161c) 38%,transparent 68%)}
-  .hh-in{position:relative;z-index:2;display:block;max-width:68%}
+  .hh-in{position:relative;z-index:2;display:flex;flex-direction:column;flex:1 1 auto;max-width:68%}
   .hh-kick{display:block;font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
     color:color-mix(in srgb,var(--tint) 34%,#fff)}
   .hh-name{display:block;margin-top:7px;font-size:1.66rem;font-weight:780;letter-spacing:-.035em;line-height:1.02}
   .hh-meta{display:block;margin-top:7px;font-size:.82rem;line-height:1.4;letter-spacing:.002em;color:color-mix(in srgb,var(--tint) 19%,#ffffff);text-shadow:0 1px 3px rgba(4,22,28,.4)}
-  .hh-act{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:11px;
+  .hh-act{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:11px;
     border-top:1px solid rgba(255,255,255,.2);font-size:.74rem;font-weight:700;color:rgba(255,255,255,.88)}
   .hh-prog{display:block;margin-top:9px;height:3px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
   .hh-prog i{display:block;height:100%;background:var(--yellow);border-radius:99px}
@@ -642,7 +642,6 @@
              '<span class="hh-in">' +
                '<span class="hh-kick">' + esc(kicker) + '</span>' +
                '<span class="hh-name">' + esc(title) + '</span>' +
-               (subline ? '<span class="hh-meta">' + esc(subline) + '</span>' : '') +
                '<span class="hh-act"><span>Open module</span><span aria-hidden="true">\u2192</span></span>' +
              '</span>' +
            '</a>';
