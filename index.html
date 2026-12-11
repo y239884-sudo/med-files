@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="medicosis-version" content="20261211r">
+<meta name="medicosis-version" content="20261211s">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
@@ -974,6 +974,41 @@ main#app{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0
   .mods .mod{min-height:196px;height:auto}
   .xfill,.stats{flex:0 0 auto}
   .stats{margin-top:0}
+}
+</style>
+<style id="acadbig">
+/* the faculty line beside the hero: sized to read next to the headline on a tablet */
+@media screen and (min-width:560px){
+  .acad{font-size:1.05rem!important;line-height:1.45!important;font-weight:600!important;
+        letter-spacing:.002em!important;max-width:44ch!important;gap:9px!important}
+  .acad b{font-weight:800!important}
+  .acad svg{width:19px!important;height:19px!important;margin-top:2px!important}
+}
+@media screen and (min-width:760px) and (min-height:600px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(300px,.58fr)!important;column-gap:40px!important}
+  .acad{font-size:1.14rem!important;line-height:1.5!important;max-width:32ch!important;
+        padding-left:20px!important;border-left:2px solid rgba(248,192,32,.32)!important}
+  .acad svg{width:20px!important;height:20px!important;margin-top:3px!important}
+}
+@media screen and (min-width:1000px){
+  .acad{font-size:1.2rem!important;line-height:1.5!important;max-width:34ch!important}
+}
+</style>
+<style id="footstack">
+/* footer on a tablet: credit line, then the buttons, then the Arabic note, evenly spaced */
+@media screen and (min-width:560px){
+  footer{display:flex!important;flex-direction:column!important;align-items:center!important;
+         justify-content:center!important;text-align:center!important;gap:0!important;
+         padding:28px 16px 32px!important}
+  footer .fmark{margin:0 0 16px!important;font-size:.9rem!important;line-height:1.5!important}
+  footer .sig-f{font-size:17px!important}
+  footer .fcontact{margin:0 0 16px!important;justify-content:center!important;flex-wrap:wrap!important;
+                   gap:10px!important}
+  footer .fcontact a{min-height:40px!important;padding:9px 15px!important;font-size:.84rem!important;
+                     gap:8px!important;border-radius:12px!important}
+  footer .fcontact svg{width:17px!important;height:17px!important}
+  footer .note{margin:0!important;max-width:52ch!important;font-size:1.08rem!important;line-height:1.62!important;
+               grid-column:auto!important;justify-self:auto!important}
 }
 </style>
 <script src="chrome.js?v=2"></script>
