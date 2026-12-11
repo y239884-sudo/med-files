@@ -4,14 +4,14 @@
   "description": "Your medical study library",
   "lang": "en",
   "dir": "ltr",
-  "start_url": "./?v=20261211q",
+  "start_url": "./?v=20261211v",
   "scope": "./",
   "display": "standalone",
   "background_color": "#fffdf6",
   "theme_color": "#0f3b36",
   "icons": [
     {
-      "src": "icon.svg?v=2",
+      "src": "icon.svg?v=3",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
