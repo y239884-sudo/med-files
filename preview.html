@@ -9,9 +9,10 @@
 <body>
 <iframe id="f"></iframe>
 <script>
-  var h = decodeURIComponent(location.hash.replace(/^#/, ''));
-  var parts = h.split('|');
-  document.body.className = parts[0] === 'ipad' ? 'ipad' : 'phone';
-  document.getElementById('f').src = 'index.html' + (parts[1] ? '#' + parts[1] : '');
+  var q = new URLSearchParams(location.search);
+  var device = q.get('d') === 'ipad' ? 'ipad' : 'phone';
+  var section = q.get('s') || '';
+  document.body.className = device;
+  document.getElementById('f').src = 'index.html' + (section ? '#' + section : '');
 </script>
 </body></html>
