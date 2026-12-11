@@ -1,12 +1,18 @@
 {
-  "name": "Medicosis",
+  "id": "/med-files/?app=medicosis-2",
+  "name": "Medicosis - Interactive Medical Study Files",
   "short_name": "Medicosis",
-  "description": "Your medical study library",
+  "description": "Every lecture in one place. Read, practise and revise. Al-Azhar Faculty of Medicine, New Damietta.",
   "lang": "en",
   "dir": "ltr",
-  "start_url": "./?v=20261211z6",
+  "start_url": "./?v=20261211z8",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
   "background_color": "#fffdf6",
   "theme_color": "#0f3b36",
   "icons": [
@@ -20,7 +26,13 @@
       "src": "icon-v5-512.svg",
       "sizes": "512x512",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "icon-v5-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
     },
     {
       "src": "icon-v4.svg",
@@ -29,5 +41,5 @@
       "purpose": "any"
     }
   ],
-  "orientation": "any"
+  "prefer_related_applications": false
 }
