@@ -24,6 +24,9 @@
     + '.askai:not(.open) a{padding:0 10px}'
     + '.askai.open .lbl{display:inline}'
     + '.askai.open #askaiCopy{display:inline-flex}'
+    + '.askai .cpmsg{display:none;align-items:center;padding:0 12px;min-height:40px;color:#f8c020;font-weight:800}'
+    + '.askai.copied .cpmsg{display:inline-flex}'
+    + '.askai.copied .lbl,.askai.copied #askaiCopy{display:none}'
     + '@media print{.askai{display:none}}';
 
   var st = document.createElement('style');
@@ -36,7 +39,8 @@
   box.id = 'askai';
   box.innerHTML = '<a id="askaiGo" href="https://chatgpt.com/" target="_blank" rel="noopener">' + MARK
     + '<span class="lbl">Ask <b>ChatGPT</b></span></a>'
-    + '<button id="askaiCopy" type="button" title="Copy the question" aria-label="Copy the question">' + COPY + '</button>';
+    + '<button id="askaiCopy" type="button" title="Copy the question" aria-label="Copy the question">' + COPY + '</button>'
+    + '<span class="cpmsg" role="status">Copied - paste it in ChatGPT</span>';
   document.body.appendChild(box);
 
   var go = document.getElementById('askaiGo'), cp = document.getElementById('askaiCopy');
@@ -99,9 +103,16 @@
   box.addEventListener('focusin', function () { open(0); });
   box.addEventListener('focusout', function () { shut(); });
 
-  var press = null, copied = false;
+  var press = null, copied = false, msgTimer;
+  function showCopied() {
+    box.classList.add('copied');
+    clearTimeout(msgTimer);
+    clearTimeout(fold);
+    msgTimer = setTimeout(function () { box.classList.remove('copied'); }, 4000);
+  }
   function done() {
     cp.classList.add('done'); cp.innerHTML = TICK;
+    showCopied();
     setTimeout(function () { cp.classList.remove('done'); cp.innerHTML = CP_ICON; }, 1600);
   }
   function writeClip(text) {
@@ -125,7 +136,10 @@
     go.addEventListener(ev, function () { clearTimeout(press); });
   });
   go.addEventListener('click', function (e) {
-    if (copied) { e.preventDefault(); copied = false; }
+    if (copied) { e.preventDefault(); copied = false; return; }
+    /* the same tap that opens ChatGPT also puts the question on the clipboard */
+    writeClip(question());
+    showCopied();
   });
   go.addEventListener('contextmenu', function (e) { if (!box.classList.contains('open')) e.preventDefault(); });
   cp.addEventListener('click', function (e) { e.preventDefault(); writeClip(question()); });
