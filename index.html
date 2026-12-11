@@ -493,7 +493,7 @@
              '<span class="mod-top">' +
                '<span class="mod-ico">' + icon(icoName) + '</span>' +
                '<span><span class="mod-t">' + esc(title) + '</span>' +
-               '<span class="mod-sub">' + esc(subline) + '</span></span>' +
+               (subline ? '<span class="mod-sub">' + esc(subline) + '</span>' : '') + '</span>' +
              '</span>' +
              '<span class="pills">' + pl + '</span>' +
              '<span class="mod-open">Open <span aria-hidden="true">›</span></span>' +
@@ -544,7 +544,6 @@
                 '<span class="ico">' + icon(it.icon && ty === 'html' ? it.icon : info.icon) + '</span>' +
                 '<span class="body">' +
                   '<span class="t">' + esc(it.title) + '</span>' +
-                  '<span class="d">' + esc(it.desc || '') + '</span>' +
                   '<span class="tags">' +
                     (it.dept && it.dept !== sub.title ? '<span class="tag">' + esc(it.dept) + '</span>' : '') +
                     (info.label ? '<span class="tag type">' + esc(info.label) + '</span>' : '') +
@@ -576,7 +575,7 @@
       if (seen) pills.push(seen + ' opened');
       html += modCard('#' + encodeURIComponent(mod.id) + '/' + encodeURIComponent(s.id),
                       s.accent || mod.accent, s.icon || mod.icon || 'folder', s.title,
-                      s.sub || '', pills, i);
+                      '', pills, i);
     });
     html += '</div>';
     app.innerHTML = html;
