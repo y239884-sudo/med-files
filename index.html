@@ -48,11 +48,11 @@
   .hero::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;
     background:linear-gradient(180deg,rgba(8,11,20,.18),rgba(8,11,20,.62) 78%)}
   .hero-in{display:flex;align-items:center;gap:15px;position:relative}
-  .mark{width:60px;height:60px;border-radius:19px;flex:0 0 auto;display:grid;place-items:center;
+  .mark{width:74px;height:74px;border-radius:23px;flex:0 0 auto;display:grid;place-items:center;
     background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
     box-shadow:0 10px 26px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.18)}
-  .mark img{width:44px;height:44px;display:block;border-radius:13px}
-  .wordmark{font-size:1.9rem;font-weight:780;letter-spacing:-.035em;line-height:1.05}
+  .mark img{width:56px;height:56px;display:block;border-radius:17px}
+  .wordmark{font-size:2.15rem;font-weight:790;letter-spacing:-.035em;line-height:1.05}
   .wordmark span{display:inline-block;opacity:0;transform:translateY(10px);
     animation:wm .42s var(--ease) forwards;animation-delay:calc(.05s + var(--n) * .028s)}
   @keyframes wm{to{opacity:1;transform:none}}
@@ -213,9 +213,9 @@
   @media (min-width:700px){
     .wrap{padding:30px 26px 64px}
     .hero{padding:34px 30px 26px;border-radius:34px}
-    .wordmark{font-size:2.3rem}
-    .mark{width:70px;height:70px;border-radius:22px}
-    .mark img{width:52px;height:52px}
+    .wordmark{font-size:2.7rem}
+    .mark{width:88px;height:88px;border-radius:26px}
+    .mark img{width:66px;height:66px;border-radius:19px}
     .mods{grid-template-columns:1fr 1fr;gap:16px}
     .mod{min-height:168px;padding:22px 20px}
     .mod-t{font-size:1.34rem}
@@ -307,7 +307,7 @@
   </main>
 
   <p class="note">Add this page to your home screen from the share menu and it opens like an app. Every file opens on its own, nothing to install.</p>
-  <footer>Medicosis · a study library by <b>Yahya Ali</b><br>Modules, subjects and files load from files.json</footer>
+  <footer>Medicosis · a study library by <b>Yahya Ali</b></footer>
 </div>
 
 <script>
@@ -448,7 +448,7 @@
                '<span class="sec-count">' + files(totals().total) + '</span></div><div class="mods">';
     mods.forEach(function (mod, i) {
       var n = moduleCount(mod), seen = moduleSeen(mod, opened), sn = (mod.subjects || []).length;
-      var sub = subs(sn) + (sn === 1 ? ' · ' + (((mod.subjects || [])[0] || {}).title || '') : '');
+      var sub = mod.sub || subs(sn);
       var pills = [files(n)];
       if (sn > 1) pills.push(subs(sn));
       if (seen) pills.push(seen + ' opened');
@@ -514,7 +514,7 @@
       if (seen) pills.push(seen + ' opened');
       html += modCard('#' + encodeURIComponent(mod.id) + '/' + encodeURIComponent(s.id),
                       s.accent || mod.accent, s.icon || mod.icon || 'folder', s.title,
-                      items.length === 1 ? (items[0].dept || '') : '', pills, i);
+                      s.sub || '', pills, i);
     });
     html += '</div>';
     app.innerHTML = html;
