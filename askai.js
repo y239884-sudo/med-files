@@ -307,12 +307,12 @@
     + '@media (max-width:900px){.yn-wide{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;'
     + 'padding:0 0 12px!important;margin:0!important;max-width:100%!important}'
     + '.yn-wide svg{display:block;height:auto!important;max-width:none!important}'
-    + '.yn-zoom{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;font:600 13px system-ui,-apple-system,Segoe UI,Roboto;'
+    + '.yn-zoom{display:inline-flex;align-items:center;gap:6px;position:sticky;left:0;top:6px;z-index:5;margin:0 0 8px;font:600 13px system-ui,-apple-system,Segoe UI,Roboto;'
     + 'padding:9px 15px;border-radius:99px;border:0;background:#0f3b36;color:#fff;box-shadow:0 4px 14px rgba(10,42,38,.22);cursor:pointer}'
-    + '.yn-wide.yn-fs{position:fixed!important;inset:0!important;z-index:2147483000!important;background:#fffdf6!important;'
-    + 'padding:14px!important;overflow:auto!important;margin:0!important}'
-    + '.yn-wide.yn-fs svg{min-width:0!important;width:auto!important;max-width:none!important}'
-    + '.yn-wide.yn-fs .yn-zoom{position:fixed;right:14px;bottom:14px;z-index:2147483001}}'
+    + '.yn-wide.yn-fs{position:fixed!important;inset:0!important;z-index:2147483000!important;background:#0b2b27!important;'
+    + 'padding:52px 14px 14px!important;overflow:auto!important;margin:0!important;max-width:none!important}'
+    + '.yn-wide.yn-fs svg{min-width:0!important;max-width:none!important}'
+    + '.yn-wide.yn-fs .yn-zoom{position:fixed;right:14px;top:12px;left:auto;bottom:auto;z-index:2147483001;background:#fffdf6;color:#0f3b36}}'
     + '@media (max-width:700px){'
     + '.card,.bx,.box{padding:16px 15px!important;border-radius:14px!important}'
     + 'p,li{line-height:1.68!important}'
@@ -524,15 +524,26 @@
         sv.parentNode.insertBefore(w, sv);
         w.appendChild(sv);
         sv.style.minWidth = (window.innerWidth < 700 ? Math.min(vb[2], 900) : 0) + 'px';
+        var nat = Math.min(vb[2], 1200);
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'yn-zoom'; b.textContent = 'Expand';
-        b.addEventListener('click', function (wrap, btn) {
-          return function () {
-            wrap.classList.toggle('yn-fs');
-            btn.textContent = wrap.classList.contains('yn-fs') ? 'Close' : 'Expand';
-          };
-        }(w, b));
-        w.appendChild(b);
+        w.insertBefore(b, sv);
+        b.addEventListener('click', function () {
+          var home = w.parentNode, next = w.nextSibling;
+          if (w.classList.contains('yn-fs')) {
+            w.classList.remove('yn-fs');
+            sv.style.width = '';
+            if (home) home.insertBefore(w, next);
+            b.textContent = 'Expand';
+            window.scrollTo(0, 0);
+          } else {
+            document.body.appendChild(w);
+            w.classList.add('yn-fs');
+            sv.style.width = nat + 'px';
+            sv.style.minWidth = nat + 'px';
+            b.textContent = 'Close';
+          }
+        });
       }
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', widen);
