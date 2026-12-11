@@ -124,9 +124,11 @@
               "type": "html",
               "color": "#475569"
             }
-          ]
+          ],
+          "sub": "Personality, emotion, stress, attention and more"
         }
-      ]
+      ],
+      "sub": "12 lectures · personality, emotion, thinking and more"
     },
     {
       "id": "cvs",
@@ -168,7 +170,8 @@
             }
           ]
         }
-      ]
+      ],
+      "sub": "Physiology and Biochemistry"
     },
     {
       "id": "renal",
@@ -193,7 +196,8 @@
             }
           ]
         }
-      ]
+      ],
+      "sub": "Physiology question bank"
     }
   ]
 }
