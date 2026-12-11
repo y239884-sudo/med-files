@@ -521,7 +521,33 @@ footer{margin-bottom:0!important}
 </div>
 <script src="art-a.js?v=3"></script>
 <script src="art-b.js?v=3"></script>
-<!-- opening motion now runs from intro2.js -->
+<script>
+(function () {
+  var el = document.getElementById('intro');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen = false;
+  try { seen = sessionStorage.getItem('medicosis.intro.v4') === '1'; } catch (e) {}
+  if (reduce || seen) return;
+  el.hidden = false;
+  document.documentElement.classList.add('intro-on');
+  var ended = false;
+  function end() {
+    if (ended) return;
+    ended = true;
+    try { sessionStorage.setItem('medicosis.intro.v4', '1'); } catch (e) {}
+    el.classList.add('out');
+    setTimeout(function () {
+      el.hidden = true; el.classList.remove('out');
+      document.documentElement.classList.remove('intro-on');
+    }, 700);
+  }
+  var t = setTimeout(end, 2650);
+  function skip() { clearTimeout(t); end(); }
+  el.addEventListener('click', skip);
+  el.addEventListener('touchstart', skip, { passive: true });
+  document.addEventListener('keydown', skip, { once: true });
+})();
+</script>
 
 <nav class="topbar">
   <div class="topbar-in">
@@ -913,6 +939,5 @@ main#app{flex:1 1 auto;display:flex;flex-direction:column;width:100%;min-width:0
   .stats{margin-top:0}
 }
 </style>
-<script src="intro2.js?v=1"></script>
 </body>
 </html>
