@@ -67,7 +67,12 @@
   function seenAt() { try { return +(localStorage.getItem(SEEN) || 0); } catch (e) { return 0; } }
   function markSeen() { try { localStorage.setItem(SEEN, String(Date.now())); } catch (e) {} }
 
-  function isFresh(n) { return new Date(n.at).getTime() > BASE; }
+  function isFresh(n) {
+    var t = new Date(n.at).getTime();
+    if (!isFinite(t)) return false;
+    var days = (n.days > 0 ? n.days : 14);
+    return Date.now() - t <= days * 864e5;
+  }
 
   function unread() {
     if (!news) return 0;
