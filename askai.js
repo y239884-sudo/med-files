@@ -935,3 +935,16 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
 })();
+
+/* Private visitor count (GoatCounter): reports a pageview on every page.
+   Async, no cookies, no personal data, nothing drawn on screen. */
+(function () {
+  if (window.__gcLoaded) return;
+  window.__gcLoaded = 1;
+  var s = document.createElement('script');
+  s.async = true;
+  s.defer = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter', 'https://yahya-medicosis.goatcounter.com/count');
+  (document.head || document.documentElement).appendChild(s);
+})();
