@@ -15,7 +15,14 @@ body{font-family:"Segoe UI","Noto Naskh Arabic","Cairo",system-ui,-apple-system,
 header{background:var(--acc);color:#fff;border-radius:18px;padding:18px 16px 16px;box-shadow:0 6px 18px rgba(18,67,58,.18)}
 header h1{margin:0;font-size:19px;font-weight:700}
 header p{margin:6px 0 0;font-size:12.5px;color:#cfe3db}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.list{margin-top:14px}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.pname{font-size:15px;font-weight:600}
+.pvals{display:flex;gap:16px}
+.pv{text-align:center;min-width:62px}
+.pv b{display:block;font-size:27px;font-weight:800;line-height:1.05;color:var(--acc);font-variant-numeric:tabular-nums}
+.pv span{display:block;margin-top:2px;font-size:11.5px;color:var(--mut)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
 .card.wide{grid-column:1 / -1}
 .card .num{font-size:38px;font-weight:800;line-height:1.05;color:var(--acc);font-variant-numeric:tabular-nums}
@@ -38,11 +45,31 @@ h2{font-size:15px;margin:20px 2px 8px}
     <p id="upd">آخر تحديث: —</p>
   </header>
 
-  <div class="grid">
-    <div class="card"><div class="num" id="today">—</div><div class="lbl">مشاهدات النهارده</div></div>
-    <div class="card"><div class="num" id="week">—</div><div class="lbl">مشاهدات آخر ٧ أيام</div></div>
-    <div class="card wide"><div class="num" id="total">—</div><div class="lbl">إجمالي المشاهدات</div></div>
+  <div class="list" id="periods">
+    <div class="prow">
+      <div class="pname">النهارده</div>
+      <div class="pvals">
+        <div class="pv"><b id="v-today">—</b><span>مشاهدة</span></div>
+        <div class="pv"><b id="u-today">—</b><span>زائر</span></div>
+      </div>
+    </div>
+    <div class="prow">
+      <div class="pname">آخر ٧ أيام</div>
+      <div class="pvals">
+        <div class="pv"><b id="v-week">—</b><span>مشاهدة</span></div>
+        <div class="pv"><b id="u-week">—</b><span>زائر</span></div>
+      </div>
+    </div>
+    <div class="prow">
+      <div class="pname">الإجمالي</div>
+      <div class="pvals">
+        <div class="pv"><b id="v-total">—</b><span>مشاهدة</span></div>
+        <div class="pv"><b id="u-total">—</b><span>زائر</span></div>
+      </div>
+    </div>
   </div>
+
+  <p class="note" style="margin-top:8px">المشاهدات بتتحدث كل ١٠ دقايق، والزوار كل ساعة.</p>
 
   <h2>أكتر المحاضرات اللي بتتفتح (عدد المشاهدات)</h2>
   <div class="list" id="top"></div>
@@ -57,6 +84,7 @@ var STATS = {
   today: 19,
   week: 19,
   total: 19,
+  visitors: { today: 19, week: 19, total: 19 },
   top: [
     { name: "الصفحة الرئيسية", count: 9 },
     { name: "أسئلة وأجوبة فسيولوجي القلب والأوعية", count: 4 },
@@ -76,9 +104,10 @@ var STATS = {
   var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? "ص" : "م";
   h = h % 12; if (h === 0) h = 12;
   document.getElementById("upd").textContent = "آخر تحديث: " + d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear() + "، " + h + ":" + (m < 10 ? "0" + m : m) + " " + ap;
-  document.getElementById("today").textContent = S.today;
-  document.getElementById("week").textContent = S.week;
-  document.getElementById("total").textContent = S.total;
+  function put(id, v) { document.getElementById(id).textContent = (v === null || v === undefined || v === "") ? "—" : v; }
+  put("v-today", S.today); put("v-week", S.week); put("v-total", S.total);
+  var U = S.visitors || {};
+  put("u-today", U.today); put("u-week", U.week); put("u-total", U.total);
   var box = document.getElementById("top");
   if (!S.top || !S.top.length) { box.innerHTML = '<div class="empty">لسه مفيش زيارات متسجلة</div>'; return; }
   box.innerHTML = S.top.map(function (r) {
