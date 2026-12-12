@@ -64,7 +64,7 @@ h2{font-size:15px;margin:20px 2px 8px}
     </div>
   </div>
 
-  <p class="note" id="vnote">المشاهدات بتتحدث لحظة ما تفتح الصفحة، والزوار كل ساعة.</p>
+  <p class="note" id="vnote">المشاهدات لحظية. الزوار بيتحدثوا من التحديث المحفوظ.</p>
 
   <h2>أكتر المحاضرات اللي بتتفتح (عدد المشاهدات)</h2>
   <div class="rows" id="top"><div class="empty">بيتم التحميل…</div></div>
@@ -154,7 +154,7 @@ function paintVisitors(V, fromFallback) {
   if (fromFallback) {
     note.textContent = "المشاهدات والزوار من آخر تحديث محفوظ: " + stamp(new Date(V && V.updated ? V.updated : Date.now())) + ".";
   } else if (V && V.updated) {
-    note.textContent = "المشاهدات لحظية، والزوار آخر تحديث: " + stamp(new Date(V.updated)) + " (بيتحدثوا كل ساعة).";
+    note.textContent = "المشاهدات لحظية، والزوار آخر تحديث: " + stamp(new Date(V.updated)) + ".";
   }
 }
 
