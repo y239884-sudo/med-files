@@ -39,12 +39,12 @@ h2{font-size:15px;margin:20px 2px 8px}
   </header>
 
   <div class="grid">
-    <div class="card"><div class="num" id="today">—</div><div class="lbl">زوار النهارده</div></div>
-    <div class="card"><div class="num" id="week">—</div><div class="lbl">آخر ٧ أيام</div></div>
-    <div class="card wide"><div class="num" id="total">—</div><div class="lbl">إجمالي الزيارات</div></div>
+    <div class="card"><div class="num" id="today">—</div><div class="lbl">مشاهدات النهارده</div></div>
+    <div class="card"><div class="num" id="week">—</div><div class="lbl">مشاهدات آخر ٧ أيام</div></div>
+    <div class="card wide"><div class="num" id="total">—</div><div class="lbl">إجمالي المشاهدات</div></div>
   </div>
 
-  <h2>أكتر المحاضرات اللي بتتفتح (عدد الزيارات)</h2>
+  <h2>أكتر المحاضرات اللي بتتفتح (عدد المشاهدات)</h2>
   <div class="list" id="top"></div>
 
   <p class="note">الأرقام دي خاصة بيك لوحدك، مفيش حد تاني بيشوفها.</p>
@@ -69,19 +69,27 @@ var STATS = {
 };
 /* ================================================== */
 (function () {
-  var d = new Date(STATS.updated);
+  var FALLBACK = STATS;
+  function render(S) {
+  var d = new Date(S.updated);
   var months = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? "ص" : "م";
   h = h % 12; if (h === 0) h = 12;
   document.getElementById("upd").textContent = "آخر تحديث: " + d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear() + "، " + h + ":" + (m < 10 ? "0" + m : m) + " " + ap;
-  document.getElementById("today").textContent = STATS.today;
-  document.getElementById("week").textContent = STATS.week;
-  document.getElementById("total").textContent = STATS.total;
+  document.getElementById("today").textContent = S.today;
+  document.getElementById("week").textContent = S.week;
+  document.getElementById("total").textContent = S.total;
   var box = document.getElementById("top");
-  if (!STATS.top.length) { box.innerHTML = '<div class="empty">لسه مفيش زيارات متسجلة</div>'; return; }
-  box.innerHTML = STATS.top.map(function (r) {
+  if (!S.top || !S.top.length) { box.innerHTML = '<div class="empty">لسه مفيش زيارات متسجلة</div>'; return; }
+  box.innerHTML = S.top.map(function (r) {
     return '<div class="row"><div class="name">' + r.name + '</div><div class="n">' + r.count + '</div></div>';
   }).join("");
+  }
+  render(FALLBACK);
+  fetch("stats.json?v=" + Date.now(), { cache: "no-store" })
+    .then(function (r) { return r.json(); })
+    .then(function (S) { if (S && typeof S.today === "number" && S.top) render(S); })
+    .catch(function () {});
 })();
 </script>
 </body>
