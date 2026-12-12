@@ -15,7 +15,7 @@ body{font-family:"Segoe UI","Noto Naskh Arabic","Cairo",system-ui,-apple-system,
 header{background:var(--acc);color:#fff;border-radius:18px;padding:18px 16px 16px;box-shadow:0 6px 18px rgba(18,67,58,.18)}
 header h1{margin:0;font-size:19px;font-weight:700}
 header p{margin:6px 0 0;font-size:12.5px;color:#cfe3db}
-.list{margin-top:14px}
+.list{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}
 .prow:last-child{border-bottom:0}
 .pname{font-size:15px;font-weight:600}
@@ -23,17 +23,12 @@ header p{margin:6px 0 0;font-size:12.5px;color:#cfe3db}
 .pv{text-align:center;min-width:62px}
 .pv b{display:block;font-size:27px;font-weight:800;line-height:1.05;color:var(--acc);font-variant-numeric:tabular-nums}
 .pv span{display:block;margin-top:2px;font-size:11.5px;color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
-.card.wide{grid-column:1 / -1}
-.card .num{font-size:38px;font-weight:800;line-height:1.05;color:var(--acc);font-variant-numeric:tabular-nums}
-.card .lbl{margin-top:6px;font-size:13px;color:var(--mut)}
 h2{font-size:15px;margin:20px 2px 8px}
-.list{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 .row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:0}
 .row .name{flex:1;font-size:15px}
 .row .n{font-weight:800;font-size:18px;color:var(--acc);font-variant-numeric:tabular-nums;min-width:30px;text-align:left}
-.row .n span{font-weight:500;font-size:11.5px;color:var(--mut);margin-inline-start:3px}
 .note{margin:14px 2px 0;font-size:12px;color:var(--mut);text-align:center}
 .empty{padding:16px;text-align:center;color:var(--mut);font-size:13px}
 </style>
@@ -42,10 +37,10 @@ h2{font-size:15px;margin:20px 2px 8px}
 <div class="wrap">
   <header>
     <h1>إحصائيات <span dir="ltr" style="unicode-bidi:isolate;display:inline-block">Medicosis</span></h1>
-    <p id="upd">آخر تحديث: —</p>
+    <p id="upd">بيتم التحديث…</p>
   </header>
 
-  <div class="list" id="periods">
+  <div class="list">
     <div class="prow">
       <div class="pname">النهارده</div>
       <div class="pvals">
@@ -69,56 +64,149 @@ h2{font-size:15px;margin:20px 2px 8px}
     </div>
   </div>
 
-  <p class="note" style="margin-top:8px">المشاهدات بتتحدث كل ١٠ دقايق، والزوار كل ساعة.</p>
+  <p class="note" id="vnote">المشاهدات بتتحدث لحظة ما تفتح الصفحة، والزوار كل ساعة.</p>
 
   <h2>أكتر المحاضرات اللي بتتفتح (عدد المشاهدات)</h2>
-  <div class="list" id="top"></div>
+  <div class="rows" id="top"><div class="empty">بيتم التحميل…</div></div>
 
   <p class="note">الأرقام دي خاصة بيك لوحدك، مفيش حد تاني بيشوفها.</p>
 </div>
 
 <script>
-/* ===== الأرقام: لتحديث الصفحة بدّل الكائن ده بس ===== */
-var STATS = {
-  updated: "2026-12-12T13:06:00+02:00",
-  today: 19,
-  week: 19,
-  total: 19,
-  visitors: { today: 19, week: 19, total: 19 },
-  top: [
-    { name: "الصفحة الرئيسية", count: 9 },
-    { name: "أسئلة وأجوبة فسيولوجي القلب والأوعية", count: 4 },
-    { name: "التفكير", count: 1 },
-    { name: "الأسس البيولوجية للسلوك", count: 1 },
-    { name: "الذاكرة", count: 1 },
-    { name: "كيمياء حيوية: الدهون والكوليسترول", count: 1 },
-    { name: "ميكروبيولوجي القلب والأوعية", count: 1 }
-  ]
+var API = "https://yahya-medicosis.goatcounter.com/api/v0";
+var TOK = "hsyqci4njpm81assazvpxne6etm6xpg2klse117xrfl6w0v59w";
+var AR = {
+  "/med-files": "الصفحة الرئيسية",
+  "/med-files/CVS_Microbiology_Interactive.html": "ميكروبيولوجي القلب والأوعية",
+  "/med-files/Physiology_CVS_QA_Interactive.html": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
+  "/med-files/Biochemistry_CVS_Interactive.html": "كيمياء حيوية: الدهون والكوليسترول",
+  "/med-files/Renal_Pathology_Interactive.html": "باثولوجي الكلى",
+  "/med-files/Renal_Physiology_MCQs_Interactive.html": "أسئلة فسيولوجي الكلى",
+  "/med-files/Psychology_of_Attention_Interactive.html": "علم نفس الانتباه",
+  "/med-files/Psychology_of_Motivation_Interactive.html": "علم نفس الدافعية",
+  "/med-files/Psychology_of_Stress_Interactive.html": "علم نفس الضغط",
+  "/med-files/Personality_Psychology_Interactive.html": "علم نفس الشخصية",
+  "/med-files/Developmental_Psychology_Interactive.html": "علم نفس النمو",
+  "/med-files/Emotion_Module_Interactive.html": "وحدة الانفعالات",
+  "/med-files/Frustration_Defense_Mechanisms_Interactive.html": "الإحباط وآليات الدفاع",
+  "/med-files/Doctor_Patient_Relationship_Interactive.html": "علاقة الطبيب بالمريض",
+  "/med-files/SocialPsych_Interactive.html": "علم النفس الاجتماعي",
+  "/med-files/Thinking_Interactive.html": "التفكير",
+  "/med-files/Sensory_Deprivation_Interactive.html": "الحرمان الحسي",
+  "/med-files/Biological_Bases_of_Behavior_Interactive.html": "الأسس البيولوجية للسلوك",
+  "/med-files/Constructing_Reality_Interactive.html": "بناء الواقع",
+  "/med-files/Aggression_Interactive.html": "العدوان",
+  "/med-files/Memory_Interactive.html": "الذاكرة"
 };
-/* ================================================== */
-(function () {
-  var FALLBACK = STATS;
-  function render(S) {
-  var d = new Date(S.updated);
+
+function put(id, v) {
+  document.getElementById(id).textContent = (v === null || v === undefined || v === "") ? "—" : v;
+}
+function stamp(d) {
   var months = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
   var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? "ص" : "م";
   h = h % 12; if (h === 0) h = 12;
-  document.getElementById("upd").textContent = "آخر تحديث: " + d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear() + "، " + h + ":" + (m < 10 ? "0" + m : m) + " " + ap;
-  function put(id, v) { document.getElementById(id).textContent = (v === null || v === undefined || v === "") ? "—" : v; }
-  put("v-today", S.today); put("v-week", S.week); put("v-total", S.total);
-  var U = S.visitors || {};
-  put("u-today", U.today); put("u-week", U.week); put("u-total", U.total);
+  return d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear() + "، " + h + ":" + (m < 10 ? "0" + m : m) + " " + ap;
+}
+function renderTop(rows) {
   var box = document.getElementById("top");
-  if (!S.top || !S.top.length) { box.innerHTML = '<div class="empty">لسه مفيش زيارات متسجلة</div>'; return; }
-  box.innerHTML = S.top.map(function (r) {
+  if (!rows || !rows.length) { box.innerHTML = '<div class="empty">لسه مفيش زيارات متسجلة</div>'; return; }
+  box.innerHTML = rows.map(function (r) {
     return '<div class="row"><div class="name">' + r.name + '</div><div class="n">' + r.count + '</div></div>';
   }).join("");
+}
+function cairoDateStr(d) {
+  return d.toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
+}
+function cairoMidnightUTC(dateStr) {
+  var offs = ["+02:00", "+03:00"];
+  for (var i = 0; i < offs.length; i++) {
+    var d = new Date(dateStr + "T00:00:00" + offs[i]);
+    if (cairoDateStr(d) === dateStr &&
+        d.toLocaleTimeString("en-GB", { timeZone: "Africa/Cairo" }).slice(0, 5) === "00:00") return d;
   }
-  render(FALLBACK);
-  fetch("stats.json?v=" + Date.now(), { cache: "no-store" })
+  return new Date(dateStr + "T00:00:00+02:00");
+}
+function api(path, tries) {
+  tries = tries || 0;
+  return fetch(API + path, {
+    headers: { "Authorization": "Bearer " + TOK, "Content-Type": "application/json" },
+    cache: "no-store"
+  }).then(function (r) {
+    if (r.status === 429 && tries < 2) {
+      return new Promise(function (ok) { setTimeout(ok, 1500 * (tries + 1)); })
+        .then(function () { return api(path, tries + 1); });
+    }
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    return r.json();
+  });
+}
+function sumDaily(list) {
+  var n = 0;
+  (list || []).forEach(function (s) { n += (s.daily || 0); });
+  return n;
+}
+function paintVisitors(V, fromFallback) {
+  if (V) {
+    put("u-today", V.today); put("u-week", V.week); put("u-total", V.total);
+  }
+  var note = document.getElementById("vnote");
+  if (fromFallback) {
+    note.textContent = "المشاهدات والزوار من آخر تحديث محفوظ: " + stamp(new Date(V && V.updated ? V.updated : Date.now())) + ".";
+  } else if (V && V.updated) {
+    note.textContent = "المشاهدات لحظية، والزوار آخر تحديث: " + stamp(new Date(V.updated)) + " (بيتحدثوا كل ساعة).";
+  }
+}
+
+function fromFallback() {
+  return fetch("stats.json?v=" + Date.now(), { cache: "no-store" })
     .then(function (r) { return r.json(); })
-    .then(function (S) { if (S && typeof S.today === "number" && S.top) render(S); })
-    .catch(function () {});
+    .then(function (S) {
+      put("v-today", S.today); put("v-week", S.week); put("v-total", S.total);
+      renderTop(S.top || []);
+      paintVisitors(S.visitors, true);
+      document.getElementById("upd").textContent = "آخر تحديث محفوظ: " + stamp(new Date(S.updated));
+    });
+}
+
+(function () {
+  var now = new Date();
+  var todayStr = cairoDateStr(now);
+  var startToday = cairoMidnightUTC(todayStr);
+  var startWeek = new Date(startToday.getTime() - 6 * 86400000);
+  var endISO = now.toISOString();
+  var q = function (a) { return encodeURIComponent(a.toISOString()) + "&end=" + encodeURIComponent(endISO); };
+
+  Promise.all([
+    api("/stats/total?start=" + q(startWeek)),
+    api("/stats/total"),
+    api("/stats/hits?start=" + q(startWeek) + "&limit=50")
+  ]).then(function (res) {
+    var weekViews = sumDaily(res[0].stats);
+    var todayViews = 0;
+    (res[0].stats || []).forEach(function (s) { if (s.day === todayStr) todayViews += (s.daily || 0); });
+    put("v-today", todayViews); put("v-week", weekViews); put("v-total", res[1].total);
+
+    var rows = [];
+    (res[2].hits || []).forEach(function (h) {
+      if (h.path.indexOf("?v=") > -1) return;
+      var n = sumDaily(h.stats);
+      if (n <= 0) return;
+      var name = AR[h.path] || h.path.split("/").pop().replace("_Interactive.html", "").replace(/_/g, " ");
+      rows.push({ name: name, count: n });
+    });
+    rows.sort(function (a, b) { return b.count - a.count; });
+    renderTop(rows.slice(0, 8));
+
+    document.getElementById("upd").textContent = "آخر تحديث: " + stamp(new Date());
+    return fetch("stats.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .catch(function () { return null; })
+      .then(function (S) { paintVisitors(S && S.visitors, false); });
+  }).catch(function (e) {
+    console.error("live stats failed:", e);
+    fromFallback();
+  });
 })();
 </script>
 </body>
