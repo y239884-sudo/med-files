@@ -58,7 +58,7 @@ jobs:
               r = urllib.request.Request(API + path, method=method, headers={
                   "Authorization": "Bearer " + TOK,
                   "Content-Type": "application/json",
-              }, data=b"{}" if method == "POST" else None)
+              }, data=b'{"format":"csv"}' if method == "POST" else None)
               return urllib.request.urlopen(r, timeout=60)
 
           def get(path):
