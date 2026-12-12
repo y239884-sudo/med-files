@@ -23,7 +23,7 @@ jobs:
           GC_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, urllib.parse, datetime
+          import json, os, csv, gzip, io, time, urllib.request, urllib.parse, datetime
           from zoneinfo import ZoneInfo
 
           TZ = ZoneInfo("Africa/Cairo")
@@ -54,12 +54,15 @@ jobs:
               "/med-files/Memory_Interactive.html": "الذاكرة",
           }
 
-          def get(url):
-              req = urllib.request.Request(url, headers={
+          def req(path, method="GET"):
+              r = urllib.request.Request(API + path, method=method, headers={
                   "Authorization": "Bearer " + TOK,
                   "Content-Type": "application/json",
-              })
-              return json.load(urllib.request.urlopen(req, timeout=30))
+              }, data=b"{}" if method == "POST" else None)
+              return urllib.request.urlopen(r, timeout=60)
+
+          def get(path):
+              return json.load(req(path))
 
           def window(a, b):
               return (urllib.parse.quote(a.isoformat()) + "&end=" + urllib.parse.quote(b.isoformat()))
@@ -68,10 +71,17 @@ jobs:
           today = now.replace(hour=0, minute=0, second=0, microsecond=0)
           week = today - datetime.timedelta(days=6)
 
-          total = get(API + "/stats/total")["total"]
-          day = get(API + "/stats/total?start=" + window(today, now))
-          wk = get(API + "/stats/total?start=" + window(week, now))
-          hits = get(API + "/stats/hits?start=" + window(week, now) + "&limit=50")
+          old = {}
+          try:
+              old = json.load(open("stats.json", encoding="utf-8"))
+          except Exception:
+              pass
+
+          # ---- pageviews, every run ----
+          total = get("/stats/total")["total"]
+          day = get("/stats/total?start=" + window(today, now))
+          wk = get("/stats/total?start=" + window(week, now))
+          hits = get("/stats/hits?start=" + window(week, now) + "&limit=50")
 
           rows = []
           for h in hits.get("hits", []):
@@ -95,18 +105,70 @@ jobs:
               "top": rows[:8],
           }
 
-          old = {}
-          try:
-              old = json.load(open("stats.json"))
-          except Exception:
-              pass
-          same = all(old.get(k) == out[k] for k in ("today", "week", "total", "top"))
+          # ---- visitors, at most once an hour (GoatCounter allows one export per hour) ----
+          prev = old.get("visitors") if isinstance(old.get("visitors"), dict) else None
+          need = True
+          if prev and prev.get("updated"):
+              try:
+                  need = (now - datetime.datetime.fromisoformat(prev["updated"])) > datetime.timedelta(minutes=60)
+              except Exception:
+                  need = True
+
+          vis = None
+          if need:
+              try:
+                  eid = json.load(req("/export", "POST"))["id"]
+                  for _ in range(20):
+                      st = json.load(req("/export/%s" % eid))
+                      if st.get("finished_at"):
+                          break
+                      time.sleep(2)
+                  raw = req("/export/%s/download" % eid).read()
+                  try:
+                      raw = gzip.decompress(raw)
+                  except Exception:
+                      pass
+                  rdr = csv.DictReader(io.StringIO(raw.decode("utf-8", "replace")))
+                  cols = {(c or "").strip().lower().replace(" ", "-"): c for c in (rdr.fieldnames or [])}
+                  sc = cols.get("session")
+                  tc = cols.get("created-at") or cols.get("created_at") or cols.get("time") or cols.get("created")
+                  if sc and tc:
+                      t_set, w_set, a_set = set(), set(), set()
+                      for row in rdr:
+                          s = (row.get(sc) or "").strip()
+                          t = (row.get(tc) or "").strip()
+                          if not s or not t:
+                              continue
+                          try:
+                              d = datetime.datetime.fromisoformat(t.replace("Z", "+00:00"))
+                          except Exception:
+                              continue
+                          if d.tzinfo is None:
+                              d = d.replace(tzinfo=datetime.timezone.utc)
+                          d = d.astimezone(TZ)
+                          a_set.add(s)
+                          if d.date() >= week.date():
+                              w_set.add(s)
+                          if d.date() >= today.date():
+                              t_set.add(s)
+                      vis = {"today": len(t_set), "week": len(w_set), "total": len(a_set),
+                             "updated": now.isoformat(timespec="seconds")}
+                      print("visitors from export:", vis)
+                  else:
+                      print("export columns not recognised:", rdr.fieldnames)
+              except Exception as e:
+                  print("export failed (rate limit or error):", e)
+
+          if vis:
+              out["visitors"] = vis
+          elif prev:
+              out["visitors"] = prev
+
+          same = all(old.get(k) == out.get(k) for k in ("today", "week", "total", "top", "visitors"))
           if same and old.get("updated"):
               try:
-                  age = now - datetime.datetime.fromisoformat(old["updated"])
-                  if age < datetime.timedelta(minutes=55):
+                  if (now - datetime.datetime.fromisoformat(old["updated"])) < datetime.timedelta(minutes=55):
                       out["updated"] = old["updated"]
-                      print("numbers unchanged, keeping timestamp")
               except Exception:
                   pass
 
