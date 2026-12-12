@@ -131,10 +131,13 @@ jobs:
                   rdr = csv.DictReader(io.StringIO(raw.decode("utf-8", "replace")))
                   cols = {(c or "").strip().lower().replace(" ", "-"): c for c in (rdr.fieldnames or [])}
                   sc = cols.get("session")
-                  tc = cols.get("created-at") or cols.get("created_at") or cols.get("time") or cols.get("created")
+                  tc = cols.get("date") or cols.get("created-at") or cols.get("created_at") or cols.get("time") or cols.get("created")
+                  bc = cols.get("bot")
                   if sc and tc:
                       t_set, w_set, a_set = set(), set(), set()
                       for row in rdr:
+                          if bc and (row.get(bc) or "0").strip() not in ("0", ""):
+                              continue
                           s = (row.get(sc) or "").strip()
                           t = (row.get(tc) or "").strip()
                           if not s or not t:
