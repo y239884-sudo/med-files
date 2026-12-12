@@ -941,6 +941,10 @@
 (function () {
   if (window.__gcLoaded) return;
   window.__gcLoaded = 1;
+  window.goatcounter = window.goatcounter || {};
+  /* Count the path only: index.html rewrites its own URL with ?v=<build>,
+     which would otherwise split the stats into a new page on every bump. */
+  window.goatcounter.path = function () { return location.pathname; };
   var s = document.createElement('script');
   s.async = true;
   s.defer = true;
