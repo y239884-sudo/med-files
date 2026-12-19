@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-19T13:51:51+02:00",
- "today": 1,
- "week": 120,
- "total": 468,
+ "updated": "2026-12-19T16:05:37+02:00",
+ "today": 3,
+ "week": 122,
+ "total": 470,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 69
+   "count": 70
   },
   {
    "name": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
@@ -29,18 +29,18 @@
    "count": 4
   },
   {
-   "name": "Behavioral Science",
-   "count": 3
+   "name": "ميكروبيولوجي القلب والأوعية",
+   "count": 4
   },
   {
-   "name": "باثولوجي الكلى",
+   "name": "Behavioral Science",
    "count": 3
   }
  ],
  "visitors": {
-  "today": 2,
-  "week": 77,
-  "total": 183,
-  "updated": "2026-12-19T13:51:51+02:00"
+  "today": 3,
+  "week": 78,
+  "total": 184,
+  "updated": "2026-12-19T16:05:37+02:00"
  }
 }
