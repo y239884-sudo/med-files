@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-20T19:22:03+02:00",
- "today": 1,
- "week": 73,
- "total": 124,
+ "updated": "2026-12-20T21:39:05+02:00",
+ "today": 3,
+ "week": 75,
+ "total": 126,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 47
+   "count": 48
   },
   {
    "name": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
@@ -17,12 +17,12 @@
    "count": 3
   },
   {
-   "name": "CVS Physiology Complete Revision.html",
+   "name": "Intelligence",
    "count": 3
   },
   {
-   "name": "Intelligence",
-   "count": 2
+   "name": "CVS Physiology Complete Revision.html",
+   "count": 3
   },
   {
    "name": "باثولوجي الكلى",
@@ -38,9 +38,9 @@
   }
  ],
  "visitors": {
-  "today": 1,
-  "week": 50,
-  "total": 186,
-  "updated": "2026-12-20T19:22:03+02:00"
+  "today": 2,
+  "week": 51,
+  "total": 187,
+  "updated": "2026-12-20T21:39:05+02:00"
  }
 }
