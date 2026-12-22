@@ -1,24 +1,20 @@
 {
- "updated": "2026-12-22T23:22:52+02:00",
- "today": 4,
- "week": 47,
+ "updated": "2026-12-23T00:33:40+02:00",
+ "today": 0,
+ "week": 33,
  "total": 485,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 29
-  },
-  {
-   "name": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
-   "count": 5
+   "count": 19
   },
   {
    "name": "Behavioral Science",
    "count": 3
   },
   {
-   "name": "Intelligence",
-   "count": 2
+   "name": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
+   "count": 3
   },
   {
    "name": "باثولوجي الكلى",
@@ -29,18 +25,22 @@
    "count": 2
   },
   {
-   "name": "CVS Physiology Complete Revision.html",
+   "name": "Intelligence",
    "count": 1
   },
   {
    "name": "أسئلة فسيولوجي الكلى",
    "count": 1
+  },
+  {
+   "name": "الأسس البيولوجية للسلوك",
+   "count": 1
   }
  ],
  "visitors": {
-  "today": 3,
-  "week": 33,
+  "today": 0,
+  "week": 21,
   "total": 195,
-  "updated": "2026-12-22T23:22:52+02:00"
+  "updated": "2026-12-23T00:33:40+02:00"
  }
 }
