@@ -78,7 +78,7 @@ jobs:
               pass
 
           # ---- pageviews, every run ----
-          total = get("/stats/total")["total"]
+          total = get("/stats/total?start=" + window(datetime.datetime(2026, 12, 12, tzinfo=TZ), now))["total"]
           day = get("/stats/total?start=" + window(today, now))
           wk = get("/stats/total?start=" + window(week, now))
           hits = get("/stats/hits?start=" + window(week, now) + "&limit=50")
