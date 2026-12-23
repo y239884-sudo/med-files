@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-23T08:41:35+02:00",
- "today": 0,
- "week": 33,
- "total": 485,
+ "updated": "2026-12-23T09:59:56+02:00",
+ "today": 1,
+ "week": 34,
+ "total": 486,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 19
+   "count": 20
   },
   {
    "name": "Behavioral Science",
@@ -38,9 +38,9 @@
   }
  ],
  "visitors": {
-  "today": 0,
-  "week": 21,
-  "total": 195,
-  "updated": "2026-12-23T08:41:35+02:00"
+  "today": 1,
+  "week": 22,
+  "total": 196,
+  "updated": "2026-12-23T09:59:56+02:00"
  }
 }
