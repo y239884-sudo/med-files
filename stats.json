@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-24T11:58:06+02:00",
- "today": 0,
- "week": 25,
- "total": 486,
+ "updated": "2026-12-24T13:08:42+02:00",
+ "today": 2,
+ "week": 27,
+ "total": 488,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 15
+   "count": 16
   },
   {
    "name": "باثولوجي الكلى",
@@ -25,22 +25,22 @@
    "count": 1
   },
   {
+   "name": "CVS Physiology Complete Revision.html",
+   "count": 1
+  },
+  {
    "name": "أسئلة فسيولوجي الكلى",
    "count": 1
   },
   {
    "name": "الأسس البيولوجية للسلوك",
    "count": 1
-  },
-  {
-   "name": "كيمياء حيوية: الدهون والكوليسترول",
-   "count": 1
   }
  ],
  "visitors": {
-  "today": 0,
-  "week": 17,
-  "total": 196,
-  "updated": "2026-12-24T11:58:06+02:00"
+  "today": 1,
+  "week": 18,
+  "total": 197,
+  "updated": "2026-12-24T13:08:42+02:00"
  }
 }
