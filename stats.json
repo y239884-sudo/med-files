@@ -1,15 +1,27 @@
 {
- "updated": "2026-12-24T14:19:31+02:00",
- "today": 2,
- "week": 27,
- "total": 488,
+ "updated": "2026-12-24T15:30:29+02:00",
+ "today": 7,
+ "week": 32,
+ "total": 493,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 16
+   "count": 18
+  },
+  {
+   "name": "CVS Physiology Complete Revision.html",
+   "count": 2
   },
   {
    "name": "باثولوجي الكلى",
+   "count": 2
+  },
+  {
+   "name": "كيمياء حيوية: الدهون والكوليسترول",
+   "count": 2
+  },
+  {
+   "name": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
    "count": 2
   },
   {
@@ -23,24 +35,12 @@
   {
    "name": "Intelligence",
    "count": 1
-  },
-  {
-   "name": "CVS Physiology Complete Revision.html",
-   "count": 1
-  },
-  {
-   "name": "أسئلة فسيولوجي الكلى",
-   "count": 1
-  },
-  {
-   "name": "الأسس البيولوجية للسلوك",
-   "count": 1
   }
  ],
  "visitors": {
-  "today": 1,
-  "week": 18,
-  "total": 197,
-  "updated": "2026-12-24T14:19:31+02:00"
+  "today": 3,
+  "week": 20,
+  "total": 199,
+  "updated": "2026-12-24T15:30:29+02:00"
  }
 }
