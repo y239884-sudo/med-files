@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="medicosis-version" content="20261226x7">
+<title>أسئلة كتاب القسم</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--bg:#faf4ec;--c:#ffffff;--tx:#2b211a;--mut:#6b5a4b;--a:#6d1f2c;--a2:#571622;--t:#b4552d;--gold:#c99a4b;--ok:#2f6b4f;--bad:#a63a2f;--bd:#e7dccd;--chip:#f6ecdf}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#241d19;--c:#2f2721;--tx:#f7efe3;--mut:#d6c3ae;--a:#e9a3ae;--a2:#c9848f;--t:#e0a06f;--gold:#e2be7f;--ok:#8fd0a9;--bad:#f0a094;--bd:#4a3d33;--chip:#3a2f28}}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.85 system-ui,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased}
+header.top{position:relative;background:linear-gradient(150deg,var(--a) 0%,var(--a2) 70%,var(--a2) 100%);color:#fdf6ec;padding:34px 20px 26px;border-bottom:3px solid var(--gold);overflow:hidden}
+header.top h1{margin:0 0 10px;font-family:"Amiri","Playfair Display",serif;font-size:30px;line-height:1.5;font-weight:700;color:#fff8ee}
+header.top p{margin:0 0 18px;color:#f0dcc9;font-size:15px;max-width:46ch}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(201,154,75,.55);color:#f6e6cf;font-size:12.5px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.badge svg{width:15px;height:15px;fill:none;stroke:#e2be7f;stroke-width:1.7}
+.pdfbtn{display:inline-block;background:var(--t);color:#fff;text-decoration:none;font-weight:800;padding:11px 20px;border-radius:14px;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 70px}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--bg);padding:12px 0 14px;margin-bottom:8px;border-bottom:1px solid var(--bd)}
+.tab{border:1px solid var(--bd);background:var(--c);color:var(--tx);padding:9px 16px;border-radius:999px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tab.on{background:var(--t) !important;color:#fff !important;border-color:var(--t) !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tab.on{color:#221812 !important}}
+.search{flex:1;min-width:140px;padding:11px 14px;border:1px solid var(--bd);border-radius:14px;background:var(--c);color:var(--tx);font:inherit;font-size:15px}
+.score{font-weight:800;font-size:14px;color:var(--mut);background:var(--chip);padding:6px 12px;border-radius:999px}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:16px;padding:20px 18px;margin:0 0 18px;box-shadow:0 2px 10px rgba(43,33,26,.05)}
+.qhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.num{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;background:var(--chip);color:var(--a);border:1px solid var(--bd);border-radius:11px;font-size:13.5px;font-weight:800}
+.src{font-size:11.5px;color:var(--mut);border:1px dashed var(--bd);border-radius:999px;padding:3px 10px}
+.qt{margin:0 0 16px;font-weight:700;font-size:16.5px;line-height:1.6;text-align:left;direction:ltr;font-family:"Playfair Display",Georgia,serif}
+.opts{display:grid;gap:10px}
+.opt{display:block;width:100%;text-align:left;direction:ltr;background:var(--c);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:13px 15px;font:inherit;font-size:15px;line-height:1.6;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--t)}
+.opt b{display:inline-block;min-width:20px;color:var(--t);font-weight:800}
+.opt.right{border-color:var(--ok);background:rgba(47,107,79,.09);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border-color:var(--bad);background:rgba(166,58,47,.09);box-shadow:inset 0 0 0 1px var(--bad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .opt.right{background:rgba(143,208,169,.13)}:root:not([data-theme=light]) .opt.wrong{background:rgba(240,160,148,.13)}}
+.card.done .opt{cursor:default}
+.card:not(.done) .exp,.card:not(.done) .verdict{display:none}
+.verdict{font-weight:800;font-size:14.5px;margin:14px 0 0;text-align:left;direction:ltr}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.exp{margin:10px 0 0;font-size:14.5px;color:var(--mut);border-top:1px dashed var(--bd);padding-top:10px;text-align:left;direction:ltr;line-height:1.7}
+.exp b{color:var(--tx)}
+.en{font-family:system-ui,"Segoe UI",Roboto,sans-serif}
+#yn-reset-progress{border:1px solid var(--bd) !important;background:var(--c) !important;color:var(--mut) !important;border-radius:999px !important;padding:9px 14px !important;font:inherit !important;font-size:13.5px !important;font-weight:700 !important;box-shadow:none !important}
+#yn-wrong-panel .yn-wrow,#yn-wrong-panel .yn-head{text-align:left}
+.yn-drill{background:var(--t) !important;border-color:var(--t) !important;border-radius:14px !important}
+#yn-wrong-tab.on{background:var(--t) !important;border-color:var(--t) !important;color:#fff !important}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #yn-wrong-tab.on{color:#221812 !important}}
+.exp:empty{display:none}
+.unsure{margin-inline-start:auto;border:1px solid var(--bd);background:var(--chip);color:var(--mut);font:inherit;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer}
+.unsure[aria-pressed="true"]{background:rgba(166,58,47,.12);border-color:var(--bad);color:var(--bad)}
+.opt.sel{border-color:var(--t);background:rgba(180,85,45,.10);box-shadow:inset 0 0 0 1px var(--t)}
+.card.answered .opt{cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z"/><path d="M12 7v9"/></svg>Anatomy · CVS</div>
+  <h1>أسئلة كتاب القسم</h1>
+  <p>121 سؤال اختيار من متعدد من كتاب القسم — تختار إجابتك وتتحفظ، وتعلّم اللي مش عارفه وتراجعه لوحده.</p>
+</header>
+<div class="wrap">
+  <div class="bar">
+    <input class="search" id="q" type="search" placeholder="بحث…">
+    <span class="score" id="count">جاوبت 0 من 121</span>
+  </div>
+  <main id="list">
+<article class="card" data-t="The highest branch from RT coronary." data-i="1">
+  <div class="qhead"><span class="num">1</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The highest branch from RT coronary.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Right marginal artery.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">A V nodal artery.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Conus artery.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Posterior interventricular branch.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of above.</span></button></div>
+</article>
+<article class="card" data-t="All are correct statements about pulmonary trunk except:" data-i="2">
+  <div class="qhead"><span class="num">2</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">All are correct statements about pulmonary trunk except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It is about 5 cm long</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">It arises from the infundibulum of the right ventricle</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Its termination lies in front of the arch of aorta</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">It is completely enclosed within the fibrous pericardium</span></button></div>
+</article>
+<article class="card" data-t="All the statements regarding SVC are correct except:" data-i="3">
+  <div class="qhead"><span class="num">3</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">All the statements regarding SVC are correct except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It is 2-3 inches long</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">It has no valves</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Its lower half is covered by pericardium</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">It is completely enclosed in the pericardium</span></button></div>
+</article>
+<article class="card" data-t="The atrio-ventricular canal:" data-i="4">
+  <div class="qhead"><span class="num">4</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The atrio-ventricular canal:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Connect the primitive atrium &amp; primitive ventricle.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Divided into two canals anterior &amp; posterior.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Connect the primitive atrium&amp; Sinus Venosus.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">The Two cushions divide it fuses to form septum intermedium.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">a&amp; d</span></button></div>
+</article>
+<article class="card" data-t="AS regard, the moderator band one is wrong:" data-i="5">
+  <div class="qhead"><span class="num">5</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">AS regard, the moderator band one is wrong:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">In The left ventricle</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">In The right ventricle</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Transmit RBBF.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Prevent Over Extesnion.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Connect the I V S to the ant wall of right ventricle</span></button></div>
+</article>
+<article class="card" data-t="Vetilline veins:" data-i="6">
+  <div class="qhead"><span class="num">6</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Vetilline veins:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Carries unoxygenated blood from yolk sac.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Open medially in RT horne of sinus venosus.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Give rise to prehepatic part of I.V.C.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Give rise to ligamentum teres.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="The fibrous pericardium" data-i="7">
+  <div class="qhead"><span class="num">7</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The fibrous pericardium</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Has visceral and parietal layers.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Has no external attachments.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Encloses part only of the superior vena cava.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Is related inferiorly to the diaphragmatic pleura.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Has none of the above properties.</span></button></div>
+</article>
+<article class="card" data-t="The base of the heart is formed by:" data-i="8">
+  <div class="qhead"><span class="num">8</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The base of the heart is formed by:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Right and left ventricles</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Right and left atria</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Right atrium and right ventricle</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Left atrium and left ventricle</span></button></div>
+</article>
+<article class="card" data-t="The heart is:" data-i="9">
+  <div class="qhead"><span class="num">9</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The heart is:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Ectodermal in origin.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Endodermal in origin.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Splanchnic mesodermal in origin.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Mesodermal in origin.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Endo-Mesodermal in origin.</span></button></div>
+</article>
+<article class="card" data-t="The Left coronary artery:" data-i="10">
+  <div class="qhead"><span class="num">10</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The Left coronary artery:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Arising from the left posterior aortic.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Arising from the right posterior aortic.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Arising from the Ant. aortic sinus</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="All the statements regarding accessory azygos vein are correct except:" data-i="11">
+  <div class="qhead"><span class="num">11</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">All the statements regarding accessory azygos vein are correct except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It lies on left side only</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">It receives left superior intercostal vein</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">It receives left bronchial veins</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">It drains into azygos vein</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">It commonly possesses 12 ganglia. F. It lies in front of posterior intercostal nerve and vessels</span></button></div>
+</article>
+<article class="card" data-t="The following is not Tributaries of Inferior vena cava:" data-i="12">
+  <div class="qhead"><span class="num">12</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The following is not Tributaries of Inferior vena cava:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">2 common iliac veins.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">2 pairs of lumber veins (RT&amp;LT 3RD &amp; 4TH).</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">RT suprarenal v.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">2 renal veins (RT&amp;LT).</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">LT suprarenal v.</span></button></div>
+</article>
+<article class="card" data-t="The pace maker of the heart." data-i="13">
+  <div class="qhead"><span class="num">13</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The pace maker of the heart.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Atrio-ventricular node (AV node).</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Atrio-ventricular bundle (bundle of hiss).</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Sino-atrial (SA) node.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">A plexus of purkinji fibers.</span></button></div>
+</article>
+<article class="card" data-t="The fibrous pericardium" data-i="14">
+  <div class="qhead"><span class="num">14</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The fibrous pericardium</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The outer layer of pericardium.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Blends with the tunica adventitia of the great vessels.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Finessed inferiorly to the central tendon of the diaphragm.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Encloses the whole heart.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">All of the above.</span></button></div>
+</article>
+<article class="card" data-t="The heart is formed infront of:" data-i="15">
+  <div class="qhead"><span class="num">15</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The heart is formed infront of:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Buccopharyngeal membrane from somatic mesoderm.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Buccopharyngeal membrane from splanchnic mesoderm.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Colacal membrane.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Buccopharyngeal membrane from Paraxial mesoderm.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Septum transversum</span></button></div>
+</article>
+<article class="card" data-t="One of the following isn&#x27;t branch from Left coronary artery." data-i="16">
+  <div class="qhead"><span class="num">16</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">One of the following isn&#x27;t branch from Left coronary artery.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Circumflex branch.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Anterior interventricular artery.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Diagonal and obtuse marginal vessels.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Posterior interventricular artery.</span></button></div>
+</article>
+<article class="card" data-t="The superior vena cava" data-i="17">
+  <div class="qhead"><span class="num">17</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The superior vena cava</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Has no valves.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Is formed by union of the brachiocephalic veins.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Lies partly within the pericardium.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">All of the above.</span></button></div>
+</article>
+<article class="card" data-t="The thoracic aorta:" data-i="18">
+  <div class="qhead"><span class="num">18</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The thoracic aorta:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Has the thoracic duct anteriorly.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Usually has the azygos vein to its left.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Enters the abdomen to the left of the mid-line.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Leaves the thorax at the level of the 12th thoracic vertebra.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="The pulmonary trunk" data-i="19">
+  <div class="qhead"><span class="num">19</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The pulmonary trunk</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Is continuous with the conus arteriosus.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Transmit (non oxygenated blood) from Rt. Ventricle to lungs.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">5 cm long &amp; 3 cm in diameter.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Terminate Below aortic arch at level (T4-T5) v.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">All of the above.</span></button></div>
+</article>
+<article class="card" data-t="AS regard The fibrous pericardium the following is true:" data-i="20">
+  <div class="qhead"><span class="num">20</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">AS regard The fibrous pericardium the following is true:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Conical in shape with base upwards.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Formed of fibrous tissue.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Conical in shape with apex upwards.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Is related inferiorly to the diaphragmatic pleura.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">b &amp; c</span></button></div>
+</article>
+<article class="card" data-t="the membranous part of interventricular septum is derived from:" data-i="21">
+  <div class="qhead"><span class="num">21</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">the membranous part of interventricular septum is derived from:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Dorsal A-V Endocardial cushion.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Ventral A-V Endocardial cushion.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Bulbar ridges [right &amp; left]</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">All of the above.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="The anterior interventricular artery" data-i="22">
+  <div class="qhead"><span class="num">22</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The anterior interventricular artery</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Supplies most of the interventricular septum.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Descends towards the apex of the heart.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Turns onto the diaphragmatic surface of the heart.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Generally anastomoses with the posterior interventricular branch of the rig coronary artery.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">All of the above.</span></button></div>
+</article>
+<article class="card" data-t="As regard RT &amp; LT Common carotid artery." data-i="23">
+  <div class="qhead"><span class="num">23</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">As regard RT &amp; LT Common carotid artery.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Lt. Common carotid artery branch from arch of aorta.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Rt. Common carotid artery branch from Brachiocephalic artery.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Both of them terminate between (C3-C4) disc.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">All of the above.</span></button></div>
+</article>
+<article class="card" data-t="Each of the following statements are correctly paired EXCEPT:" data-i="24">
+  <div class="qhead"><span class="num">24</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Each of the following statements are correctly paired EXCEPT:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Right vitelline vein - inferior vena cava.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Left vitelline vein - liver sinusoids.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Right anterior cardinal vein - part of superior vena cava</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Right umbilical vein - definitive umbilical vein.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Left sinus horn - coronary sinus.</span></button></div>
+</article>
+<article class="card" data-t="The arch of the aorta" data-i="25">
+  <div class="qhead"><span class="num">25</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The arch of the aorta</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Is crossed anteriorly and to the left by the left phrenic nerve.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Lies almost in a sagittal planex</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Has the left brachiocephalic vein above it.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Usually causes an impression on the left side of the oesophagus.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above. Explanation: البصمجة ملف</span></button></div>
+</article>
+<article class="card" data-t="The left atrium" data-i="26">
+  <div class="qhead"><span class="num">26</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The left atrium</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The rough anterior part from LT half of primitive atria</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The smooth posterior part contain four separate openings for the pulmonary veins.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">The rough anterior part from RT half of primitive atria.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Lt. lower of atrio-ventricular canal share in formation.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">a &amp; b</span></button></div>
+</article>
+<article class="card" data-t="Select the incorrect statement about the pulmonary trunk:" data-i="27">
+  <div class="qhead"><span class="num">27</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Select the incorrect statement about the pulmonary trunk:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It is completely enclosed within the fibrous pericardium</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">It along with ascending aorta is enclosed by a common sheath of visceral pericardium</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">It is intimately related to the two coronary arteries</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">It lies entirely to the right of ascending aorta</span></button></div>
+</article>
+<article class="card" data-t="As regard, Development of left ventricle:" data-i="28">
+  <div class="qhead"><span class="num">28</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">As regard, Development of left ventricle:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The aortic vestibule from middle -medial third of bulbus cordis.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The aortic vestibule middle -lateral third of bulbus cordis.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">The aortic vestibule from lower -lateral third of bulbus cordis.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">The aortic vestibule from lower - medial third of bulbus cordis.</span></button></div>
+</article>
+<article class="card" data-t="The Descending thoracic aorta begining at:" data-i="29">
+  <div class="qhead"><span class="num">29</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The Descending thoracic aorta begining at:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Level of the lower border of (T4) vertebrae.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Level of the upper border of (T4) vertebrae.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Level of the lower border of (T3) vertebrae.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Level of the upper border of (T3) vertebrae.</span></button></div>
+</article>
+<article class="card" data-t="The base of the heart faces" data-i="30">
+  <div class="qhead"><span class="num">30</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The base of the heart faces</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Anteriorly and to the right.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Superioriy.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Posteriorly and to the right.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Inferioriy.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Anteriorly&amp; downward</span></button></div>
+</article>
+<article class="card" data-t="All the statements about azygos vein are correct except:" data-i="31">
+  <div class="qhead"><span class="num">31</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">All the statements about azygos vein are correct except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">They are paravertebral in position</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">They are not accompanied by corresponding arteries</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">They have no valves in their lumen</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">They may appear tortuous</span></button></div>
+</article>
+<article class="card" data-t="As regarding coronary arteries the following are true except:" data-i="32">
+  <div class="qhead"><span class="num">32</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">As regarding coronary arteries the following are true except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Right coronary artery arising from the Ant aortic sinus.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The LT coronary may end by 3 branches instated of 2.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">In most common the heart is &#x27;left dominance&#x27;.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">30% SA nodal artery arise from circumflex branch.</span></button></div>
+</article>
+<article class="card" data-t="VSD means defct in:" data-i="33">
+  <div class="qhead"><span class="num">33</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">VSD means defct in:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Persistent inter-ventricular foramen.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Inter-ventricular septum mainly the Muscular part.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Transposition of great vessels.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Persistent atrio-ventricular canal</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Atrio-ventricular canal.</span></button></div>
+</article>
+<article class="card" data-t="Mitral stenosis means Unequal division of:" data-i="34">
+  <div class="qhead"><span class="num">34</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Mitral stenosis means Unequal division of:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Inter-ventricular septum.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Muscular septal defect.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Atrio-ventricular canal.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Truncus arteriosus</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="The Visceral layer of pericardium derived from;" data-i="35">
+  <div class="qhead"><span class="num">35</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The Visceral layer of pericardium derived from;</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Somatic layer of lateral plate mesoderm</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Splanchnic layer of lateral plate mesoderm</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Intraembryonic coelom.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Paraxial mesoderm.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Extraembryonic mesoderm</span></button></div>
+</article>
+<article class="card" data-t="Aortic stenosis means:" data-i="36">
+  <div class="qhead"><span class="num">36</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Aortic stenosis means:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Complete fusion of aortic cusps.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Complete fusion of pulmonary cusps.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Fusion of aortic cusps.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Fusion of pulmonary cusps.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Fusion Atrio-ventricular canal.</span></button></div>
+</article>
+<article class="card" data-t="The following are true about arch of aorta except:" data-i="37">
+  <div class="qhead"><span class="num">37</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The following are true about arch of aorta except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Terminate opposite to disc between (T3-T4).</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Ascends in an arched course behind lower 1/2 of maniburm sterni.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">It has Upper convex aspect &amp; lower concave aspect.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">RT. sub clavian artery branch from it.</span></button></div>
+</article>
+<article class="card" data-t="The fossa ovalis is in" data-i="38">
+  <div class="qhead"><span class="num">38</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The fossa ovalis is in</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The right atrium on the interatrial septum.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The left ventricle on the interventricular septum.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">The right ventricle on the interventricular septum.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">The anterior wall of the right atrium.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">The posterior wall of the left atrium.</span></button></div>
+</article>
+<article class="card" data-t="the following are anomalies in Inter-atrial septum except:" data-i="39">
+  <div class="qhead"><span class="num">39</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">the following are anomalies in Inter-atrial septum except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Patent foramen premium.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Patent foramen secondum.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Patent foramen ovale.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Persistent atrio-ventricular canal.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="One of the following is true about truncus arteriosus." data-i="40">
+  <div class="qhead"><span class="num">40</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">One of the following is true about truncus arteriosus.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The ridges unite to form aortico-pulmonary septum.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">At The Middle Parn, the septum lies transversely.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Gives ascending aorta &amp; pulmonary trunk.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">A&amp;c</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">A&amp;b</span></button></div>
+</article>
+<article class="card" data-t="All are the tributaries of SVC except:" data-i="41">
+  <div class="qhead"><span class="num">41</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">All are the tributaries of SVC except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Right brachiocephalic vein</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Left brachiocephalic vein</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Hemiazygos vein</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Azygos vein</span></button></div>
+</article>
+<article class="card" data-t="The left pulmonary artery" data-i="42">
+  <div class="qhead"><span class="num">42</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The left pulmonary artery</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">On a plane posterior to the left main bronchus throughout its course.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Connected to the aortic arch by the ligamentum arteriosum.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Longer than the right pulmonary artery.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Passes posterior to the descending aorta.</span></button></div>
+</article>
+<article class="card" data-t="The following is incorrect about Internal Jugular Vein:" data-i="43">
+  <div class="qhead"><span class="num">43</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The following is incorrect about Internal Jugular Vein:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Beginning as a continuation of sigmoid sinus in the Jugular foramen.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Descends downward inside carotid Sheath.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Sup. Thyroid v &amp; inf Thyroid v consider as tributaries.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Termination by union with subclavian v. to form brachiocephalic. V.</span></button></div>
+</article>
+<article class="card" data-t="The ascending aorta gives origin to:" data-i="44">
+  <div class="qhead"><span class="num">44</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The ascending aorta gives origin to:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Brachiocephalic trunk</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Left common carotid artery</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Left subclavian artery</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Right and left coronary arteries</span></button></div>
+</article>
+<article class="card" data-t="The 1st constriction in primitive heart tube dividing it into:" data-i="45">
+  <div class="qhead"><span class="num">45</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The 1st constriction in primitive heart tube dividing it into:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Two Primitive ventricle.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Two Primitive atria.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Primitive ventricle cephalic part &amp; Primitive atria caudal part.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Primitive ventricle caudal part &amp; Primitive atria cephalic part.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Primitive ventricle &amp; bulbus cordis</span></button></div>
+</article>
+<article class="card" data-t="Select the correct statement about the transverse pericardial sinus:" data-i="46">
+  <div class="qhead"><span class="num">46</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Select the correct statement about the transverse pericardial sinus:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It lies in front of superior vena cava</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">It lies in front of pulmonary veins</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">It lies behind the ascending aorta and pulmonary trunk</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">It lies in front of ascending aorta and pulmonary trunk</span></button></div>
+</article>
+<article class="card" data-t="After birth the Foramen ovale:" data-i="47">
+  <div class="qhead"><span class="num">47</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">After birth the Foramen ovale:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Occluded due to increased pressure of Lt. atrium.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Occluded due to increased pressure of Rt. atrium.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Decreased pressure of Rt. Atrium</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">a &amp; c</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">b &amp; c Explanation: البصمجة ملف+ الكتاب نص</span></button></div>
+</article>
+<article class="card" data-t="The sinus venosus Formed of:" data-i="48">
+  <div class="qhead"><span class="num">48</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The sinus venosus Formed of:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Formed of body &amp; one Horne</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Body &amp; two RT Horne.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Body &amp; two LT Horne.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Body &amp; two (RT&amp;LT) Horne.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Two Horne</span></button></div>
+</article>
+<article class="card" data-t="The most superior part of the inferior vena cava is derived from:" data-i="49">
+  <div class="qhead"><span class="num">49</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The most superior part of the inferior vena cava is derived from:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Left vitelline vein.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Right vitelline vein.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Right umbilial vein.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Left umbilical vein.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Sinus venosus.</span></button></div>
+</article>
+<article class="card" data-t="Select the Incorrect statement about the oblique pericardial sinus:" data-i="50">
+  <div class="qhead"><span class="num">50</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Select the Incorrect statement about the oblique pericardial sinus:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It is the recess of serous pericardium</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">It lies behind the left atrium</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">It lies behind the right atrium</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">It is closed on all sides except below</span></button></div>
+</article>
+<article class="card" data-t="The arch of the aorta." data-i="51">
+  <div class="qhead"><span class="num">51</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The arch of the aorta.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Begins opposite the left third costal cartilage at its junction with the sternum.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Extends superiorly to the suprasternal notch.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Gives off the coronary arteries, e</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Gives off the left subclavian artery</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Has none of the above properties.</span></button></div>
+</article>
+<article class="card" data-t="Blood from the myocardium returns to the right atrium via:" data-i="52">
+  <div class="qhead"><span class="num">52</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Blood from the myocardium returns to the right atrium via:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Coronary sinus.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Venae cordis minimae.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Anterior cardiac veins.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Oblique vein of the left atrium.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">a &amp;b</span></button></div>
+</article>
+<article class="card" data-t="All structures meet at the crux of the heart except:" data-i="53">
+  <div class="qhead"><span class="num">53</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">All structures meet at the crux of the heart except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Posterior interventricular groove</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Posterior atrioventricular groov</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Interatrial groove</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Sulcus terminalis</span></button></div>
+</article>
+<article class="card" data-t="Pericardial cavity lies between:" data-i="54">
+  <div class="qhead"><span class="num">54</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Pericardial cavity lies between:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Fibrous pericardium and serous pericardium</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Fibrous pericardium and epicardium</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Parietal pericardium and visceral pericardium</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Epicardium and myocardium</span></button></div>
+</article>
+<article class="card" data-t="Select the incorrect statement about the area of superficial cardiac dullness:" data-i="55">
+  <div class="qhead"><span class="num">55</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Select the incorrect statement about the area of superficial cardiac dullness:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It lies in front of right ventricle</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">It is related to the left 4th and 5th intercostal spaces</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">It is covered by lung and pleura</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">It can be used as a site of aspiration of fluid in pericardial effusion</span></button></div>
+</article>
+<article class="card" data-t="Sternocostal surface of the heart is mainly formed by:" data-i="56">
+  <div class="qhead"><span class="num">56</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Sternocostal surface of the heart is mainly formed by:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Right atrium</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Right ventricle</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Left ventricle</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">(a) and (b)</span></button></div>
+</article>
+<article class="card" data-t="The interventricular septum" data-i="57">
+  <div class="qhead"><span class="num">57</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The interventricular septum</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Lies in a sagittal plane.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Muscular throughout.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Lies obliquely.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Has a septal cusp of the pulmonary valve attached to it</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Membranous throughout.</span></button></div>
+</article>
+<article class="card" data-t="Apex beat in adults is normally felt in the:" data-i="58">
+  <div class="qhead"><span class="num">58</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Apex beat in adults is normally felt in the:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Left 4th intercostal space in the midclavicular line.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Left 5th intercostal space just medial to the midclavicular line</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Left 6th intercostal space just medial to the midclavicular line</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Left 3rd intercostal space just lateral to the midclavicular line</span></button></div>
+</article>
+<article class="card" data-t="As regard Rt. &amp; Lt. pulomonary. aa." data-i="59">
+  <div class="qhead"><span class="num">59</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">As regard Rt. &amp; Lt. pulomonary. aa.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The RT is Longer &amp; wider than LT.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The LT is Longer &amp; wider than RT.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">The RT is connected to aortic arch.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="AS regard Development of I.V.C, which IS wrong." data-i="60">
+  <div class="qhead"><span class="num">60</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">AS regard Development of I.V.C, which IS wrong.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Developed in 6th segment</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Suprahepatic segment: form the proximal part of Rt. vitelline vein.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Renal segment form Rt. Sub-supracardinal anastomosis.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Postrenal segment form LT. Supracardinal.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above. Explanation: المفروض البصمجة ملف d Right</span></button></div>
+</article>
+<article class="card" data-t="The embryonic origin of the ligamentum arteriosum is from the:" data-i="61">
+  <div class="qhead"><span class="num">61</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The embryonic origin of the ligamentum arteriosum is from the:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Second arch artery.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Third arch artery</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Fourth arch artery</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Fifth arch artery.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Sixth arch artery.</span></button></div>
+</article>
+<article class="card" data-t="As regard, Development of right ventricle:" data-i="62">
+  <div class="qhead"><span class="num">62</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">As regard, Development of right ventricle:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The infundibulum from middle-medial third of bulbus cordis.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The infundibulum middle -lateral third of bulbus cordis.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">The infundibulum from lower -lateral third of bulbus cordis.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">The infundibulum from lower - medial third of bulbus cordis.</span></button></div>
+</article>
+<article class="card" data-t="All the statements are correct about the conducting system of the heart except:" data-i="63">
+  <div class="qhead"><span class="num">63</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">All the statements are correct about the conducting system of the heart except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It is made up of specialized cardiac muscle fibres</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">It is responsible for initiation and conduction of impulses</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Nearly whole of the conducting system is supplied by left coronary artery</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Its SA node is known as the pacemaker of the heart</span></button></div>
+</article>
+<article class="card" data-t="At early stage of development, the heart and pericardium located in:" data-i="64">
+  <div class="qhead"><span class="num">64</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">At early stage of development, the heart and pericardium located in:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The neck later on, they descends caudally to the thorax.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The thorax</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">The abdomen &amp; ascended to thorax.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">The head &amp; descends to thorax.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">The abdomen&amp; descends to pelvice.</span></button></div>
+</article>
+<article class="card" data-t="About abdominal aorta, which is wrong:" data-i="65">
+  <div class="qhead"><span class="num">65</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">About abdominal aorta, which is wrong:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Beginning At aortic opening of diaphragm at lower border of ( T12 vertebra)</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Lies inside peritoneum.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Terminate at lower border of 4th lumber vertebrae.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Have single branches &amp; paired branches.</span></button></div>
+</article>
+<article class="card" data-t="The site of Superficial Cardiac Plexus:" data-i="66">
+  <div class="qhead"><span class="num">66</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The site of Superficial Cardiac Plexus:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Below the arch of the aorta on the LT side of ligamentum aiteriosum.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Below the arch of the aorta on the right side of ligamentum aiteriosum.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Above the arch of the aorta.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">On the right of the arch of the aorta</span></button></div>
+</article>
+<article class="card" data-t="The thoracic aorta:" data-i="67">
+  <div class="qhead"><span class="num">67</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The thoracic aorta:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Lies directly anterior to the vertebral column throughout its course.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Is crossed by the oesophagus.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Pierces the central tendon of the diaphragm.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Gives off nine pairs of posterior intercostal arteries.</span></button></div>
+</article>
+<article class="card" data-t="About subclavian arteries:" data-i="68">
+  <div class="qhead"><span class="num">68</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">About subclavian arteries:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Lt. subclavian artery branch From Arch of aorta.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Both of them terminate at outer border of 1st rib.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Rt. subclavian artery branch From Arch of aorta.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">a &amp; b.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">b &amp;c</span></button></div>
+</article>
+<article class="card" data-t="The following Is true about Fetal circulation:" data-i="69">
+  <div class="qhead"><span class="num">69</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The following Is true about Fetal circulation:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Circulation of blood between fetus and mother and through the fetus.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Circulation of blood between fetus and placentae.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Circulation of blood between mother and placentae.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Circulation of blood between fetus and mother but not through the fetus.</span></button></div>
+</article>
+<article class="card" data-t="as regard Development of aorta the following is true:" data-i="70">
+  <div class="qhead"><span class="num">70</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">as regard Development of aorta the following is true:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Development from aortic sac.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Development from left horn of aortic sac.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Development from left 4th aortic arch.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Development from left dorsal aorta between 4th &amp; 6th.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">All of the above.</span></button></div>
+</article>
+<article class="card" data-t="The left ventricle" data-i="71">
+  <div class="qhead"><span class="num">71</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The left ventricle</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Longer and more conical than the right ventricle.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Separated from the left lung by aorta &amp; esophagus.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Forms one third of the diaphragmatic surface of the heart.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Has a moderator band.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Has 3 papillary muscles.</span></button></div>
+</article>
+<article class="card" data-t="Patent ductus arteriosus means:" data-i="72">
+  <div class="qhead"><span class="num">72</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Patent ductus arteriosus means:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Duct between left pulmonary artery &amp; arch of aorta.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Duct between RT pulmonary artery &amp; arch of aorta</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Duct between left I CA &amp; arch of aorta.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Duct between left subclavian artery &amp; arch of aorta.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="Exposure to cold After birth leading to:" data-i="73">
+  <div class="qhead"><span class="num">73</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Exposure to cold After birth leading to:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Blood shifted from lungs to pulmonary trunk.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Lungs become functioning.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Blood returns to Rt. atrium through pulmonary veins.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Increase in resistance of lungs.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="AS regard right coronary artery the following is true:" data-i="74">
+  <div class="qhead"><span class="num">74</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">AS regard right coronary artery the following is true:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Arises from ant aortic sinus.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Only blood supply to the sinu-atrial node.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Runs posterior to the pulmonary trunk.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Supplies the right atrium.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">a &amp; d</span></button></div>
+</article>
+<article class="card" data-t="All are the tributaries of azygos vein except:" data-i="75">
+  <div class="qhead"><span class="num">75</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">All are the tributaries of azygos vein except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Hemiazygos vein</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Accessory hemiazygos vein</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Right first posterior intercostal vein</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Right bronchial vein</span></button></div>
+</article>
+<article class="card" data-t="The remnant of the first aortic arch artery is:" data-i="76">
+  <div class="qhead"><span class="num">76</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The remnant of the first aortic arch artery is:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Stapedial artery.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Internal carotid artery.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Maxillary artery.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Common carotid artery.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">The 1st arch artery regresses without remnants.</span></button></div>
+</article>
+<article class="card" data-t="The left coronary artery" data-i="77">
+  <div class="qhead"><span class="num">77</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The left coronary artery</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Lies between the pulmonary trunk and RT auricle.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Arises from the ventral aortic sinus.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Gives off an anterior interventricular branch.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Has no effective anastomoses with the right coronary artery.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Arises from RT posterior aortic sinus.</span></button></div>
+</article>
+<article class="card" data-t="Features which can be seen inside the right atrium show that the:" data-i="78">
+  <div class="qhead"><span class="num">78</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Features which can be seen inside the right atrium show that the:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Wall of the auricle is smooth.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Wall is ridged anteriorly and smooth posteriorly.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Opening of the superior vena cava has a valve.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Opening of the coronary sinus has no valve.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Opening of the inferior vena cava has no valve.</span></button></div>
+</article>
+<article class="card" data-t="Closure of the foramen primum results from fusion of the:" data-i="79">
+  <div class="qhead"><span class="num">79</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Closure of the foramen primum results from fusion of the:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Septum secundum and the fused endocardial cushions.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Septum secundum and the septum primum</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Septum primum and the fused endocardial cushions</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Septum primum and the septum spurium.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Septum primum and the sinoatrial valves.</span></button></div>
+</article>
+<article class="card" data-t="The right atrium:" data-i="80">
+  <div class="qhead"><span class="num">80</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The right atrium:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The rough anterior part from LT half of primitive atria.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The rough anterior part from RT half of primitive atria.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">The smooth posterior part from Rt. horn of sinus Venosus.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">The smooth posterior part from LT. horn of sinus Venosus.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">b&amp;c</span></button></div>
+</article>
+<article class="card" data-t="One is wrong about Tributeries of coronary sinus." data-i="81">
+  <div class="qhead"><span class="num">81</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">One is wrong about Tributeries of coronary sinus.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Great cardiac. v.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Middle cardiac .v.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Small cardiac .v.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Ant. Cardiac .v.v.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of above.</span></button></div>
+</article>
+<article class="card" data-t="The Pulmonary trunk." data-i="82">
+  <div class="qhead"><span class="num">82</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The Pulmonary trunk.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The trunk that transmit oxygenated blood from Rt. Ventricle to lungs.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The trunk that transmit none oxygenated blood from LT. Ventricle to lungs.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Summit of infundibulum of Rt. Ventricle opposite RT. 3rd sternocostal junction.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Terminate Below aortic arch at level (T4-T5).</span></button></div>
+</article>
+<article class="card" data-t="the part of S.V.C. inside the pericardium developed from:" data-i="83">
+  <div class="qhead"><span class="num">83</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">the part of S.V.C. inside the pericardium developed from:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Lt. C.C.V.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Rt. C.C.V.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Rt. P.C.V.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Lt. P.C.V.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">RT supracardinal v</span></button></div>
+</article>
+<article class="card" data-t="The coronary sinus." data-i="84">
+  <div class="qhead"><span class="num">84</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The coronary sinus.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Developed from LT Horne of Sinus Venosus.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Received most of venous return of the heart.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Developed from RT Horne of Sinus Venosus.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Present in anterior part of coronary sulcus.</span></button></div>
+</article>
+<article class="card" data-t="The mesenchymal cells which aggregate to form blood islands are called:" data-i="85">
+  <div class="qhead"><span class="num">85</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The mesenchymal cells which aggregate to form blood islands are called:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Hemoblasts.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Mesoblasts.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Fibroblasts.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Angioblasts.</span></button></div>
+</article>
+<article class="card" data-t="The Great cardiac V." data-i="86">
+  <div class="qhead"><span class="num">86</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The Great cardiac V.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Accompanies post inter ventricular.a.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Accompanies ant inter ventricular.a.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Ends by joining aortic sinus at it&#x27;s middle.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Runs in post. Inter ventricular groove.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of above.</span></button></div>
+</article>
+<article class="card" data-t="The stem of the left coronary artery." data-i="87">
+  <div class="qhead"><span class="num">87</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The stem of the left coronary artery.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Lies posterior to the pulmonary trunk.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Anterior to the RT atrium.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Lies beneath the serous pericardium.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Arises from the left aortic sinus.</span></button></div>
+</article>
+<article class="card" data-t="The region of the atrioventricular canal develops into:" data-i="88">
+  <div class="qhead"><span class="num">88</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The region of the atrioventricular canal develops into:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The semilunar valves.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The atrial septum.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">The mitral and tricuspid valves.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">The base of the ventricle.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">The trabeculated portion of the right atrium.</span></button></div>
+</article>
+<article class="card" data-t="In the adult the right atrium" data-i="89">
+  <div class="qhead"><span class="num">89</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">In the adult the right atrium</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It is cavity is rough throughout.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Is partly separated from the right ventricle by the interventricular septum.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Has a bicuspid valve leading from it into the right ventricle.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Extends about 5 cm from the right margin of the sternum.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">The coronary sinus draining into it.</span></button></div>
+</article>
+<article class="card" data-t="The right ventricle" data-i="90">
+  <div class="qhead"><span class="num">90</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The right ventricle</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Forms most of the right border of the heart.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Has thicker walls than the left ventricle.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Lies anterior in plane to the right atrium.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Is ridged throughout by trabeculae cameae.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Receives the opening of the coronary sinus.</span></button></div>
+</article>
+<article class="card" data-t="AS regard Foramen ovale the following is true:" data-i="91">
+  <div class="qhead"><span class="num">91</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">AS regard Foramen ovale the following is true:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Passage between septum premium&amp; septum secondum.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Allow Passage of blood from Rt. Atrium to Lt. atrium.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">After birth gives Fossa ovalis &amp; Annulus fossa ovalis.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">All of the above.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="Blood supply to Anterior 213 of inter-ventricular septum via:" data-i="92">
+  <div class="qhead"><span class="num">92</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Blood supply to Anterior 213 of inter-ventricular septum via:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">RT coronary.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">LT coronary.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">SA nodal artery.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Anterior interventricular artery.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Conus artery.</span></button></div>
+</article>
+<article class="card" data-t="The sinus venosus" data-i="93">
+  <div class="qhead"><span class="num">93</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The sinus venosus</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Cranial to primitive atria in the mesoderm of septum transversum.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Caudal to primitive ventricle in the mesoderm of septum transversum.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Caudal to primitive atria in the mesoderm of septum transversum.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">In early stage of development formed of Body only.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">In early stage of development formed of two Horne.</span></button></div>
+</article>
+<article class="card" data-t="AS regard conus cordis, which of the following is true:" data-i="94">
+  <div class="qhead"><span class="num">94</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">AS regard conus cordis, which of the following is true:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Divided By two bulbar ridges.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The two ridges unite together to form bulbar septum.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Gives infundibulum &amp; aortic vestibule.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">All of the above</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above</span></button></div>
+</article>
+<article class="card" data-t="The following is not Tributaries of Internal Jugular Vein:" data-i="95">
+  <div class="qhead"><span class="num">95</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The following is not Tributaries of Internal Jugular Vein:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Pharyngeal sinus</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Lingual v.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Common facial v.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Inf Thyroid v.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Sup Thyroid v.</span></button></div>
+</article>
+<article class="card" data-t="In more common, the heart." data-i="96">
+  <div class="qhead"><span class="num">96</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">In more common, the heart.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Left dominance.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Right dominance.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">All of the above.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">None of the above.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">a &amp; b</span></button></div>
+</article>
+<article class="card" data-t="Most anteriorly located valve of the heart is:" data-i="97">
+  <div class="qhead"><span class="num">97</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Most anteriorly located valve of the heart is:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Pulmonary</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Aortic</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Tricuspid</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Bicuspid</span></button></div>
+</article>
+<article class="card" data-t="About Branches of abdominal aorta, one is true:" data-i="98">
+  <div class="qhead"><span class="num">98</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">About Branches of abdominal aorta, one is true:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Coeliac artery is a single branch at Upper border of L1.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Superior mesenteric artery at Upper border of L1.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">RT &amp; LT Inferior phrenic artery at Lower border of L1.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Gonadal arteries is a single branch.</span></button></div>
+</article>
+<article class="card" data-t="Thebezian valve for:" data-i="99">
+  <div class="qhead"><span class="num">99</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Thebezian valve for:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">IVC</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">SVC</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Coronary sinus</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">RT ventricle.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Foramine ovalle</span></button></div>
+</article>
+<article class="card" data-t="AS regard portal vein, which IS wrong." data-i="100">
+  <div class="qhead"><span class="num">100</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">AS regard portal vein, which IS wrong.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The Stem of portal vein arise from Rt. V.V&amp; Lt. V.V.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Right Terminal Branch from Rt. V.V.Cranial to Cranial Ventral Anastomosis.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">The Stem of portal vein arise from Umbilical vein.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Left terminal branch from Lt. V.V.cranial to cranial ventral anastomosis.</span></button></div>
+</article>
+<article class="card" data-t="As regard Descending thoracic aorta:" data-i="101">
+  <div class="qhead"><span class="num">101</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">As regard Descending thoracic aorta:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It descends vertically down words in post. Media stinum.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Post. Inter costal aa (3-11) + supcostal A (12th) branches from them.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Large artery (2-5) cm in diameter.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">All of the above.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of above.</span></button></div>
+</article>
+<article class="card" data-t="As regarding Sinuses of pericardium the following are true:" data-i="102">
+  <div class="qhead"><span class="num">102</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">As regarding Sinuses of pericardium the following are true:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">They are recesses inside the pericardal cavity.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">They includes Transvers &amp; oblique sinuses.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Oblique sinus lies behind the base of the heart.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">All of above.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of above.</span></button></div>
+</article>
+<article class="card" data-t="The Descending thoracic aorta terminate at:" data-i="103">
+  <div class="qhead"><span class="num">103</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The Descending thoracic aorta terminate at:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">At aortic opening of diaphragm at upper border of (T12 vertebra).</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">At aortic opening of diaphragm at lower border of ( T12 vertebra).</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">At aortic opening of diaphragm at lower border of ( T11 vertebra).</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">At aortic opening of diaphragm at upper border of ( T12 vertebra).</span></button></div>
+</article>
+<article class="card" data-t="The crista terminalis is derived from:" data-i="104">
+  <div class="qhead"><span class="num">104</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The crista terminalis is derived from:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Right horn of the sinus venosus.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Left horn of the sinus venosus.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Primitive atrium.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">AV canal.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Right cusp of the valve of the sinus venosus.</span></button></div>
+</article>
+<article class="card" data-t="The pulmonary valve" data-i="105">
+  <div class="qhead"><span class="num">105</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The pulmonary valve</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Lies at RT 3RD Sternocostal junction.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Lies between the right ventricle and the pulmonary veins.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Transmits highly oxygenated blood. X</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Has three cusps.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Has none of the above properties. X</span></button></div>
+</article>
+<article class="card" data-t="as regard derivatives of aortic arches the following is true:" data-i="106">
+  <div class="qhead"><span class="num">106</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">as regard derivatives of aortic arches the following is true:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The 2nd arch give stapedial artery</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">The 1st arch Its distal part will give rise to maxillary artery.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">The 3rd arch Its distal part give rise to internal carotid artery.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">The 5th Disappear</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">All of the above.</span></button></div>
+</article>
+<article class="card" data-t="All the statements about SVC are correct except:" data-i="107">
+  <div class="qhead"><span class="num">107</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">All the statements about SVC are correct except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It lies both in superior and middle mediastina</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">It is devoid of valves</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">It is formed at the lower border of the right 1st costal cartilage</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">It pierces pericardium at the level of the right 2nd costal cartilage</span></button></div>
+</article>
+<article class="card" data-t="The following is correct about Inferior vena cava:" data-i="108">
+  <div class="qhead"><span class="num">108</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The following is correct about Inferior vena cava:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Beginning by union of the right and left common iliac veins.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Beginning at the level L5 vertebrae.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Terminate at RT atrium 112 inch above the diaphragm.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">All of the above.</span></button></div>
+</article>
+<article class="card" data-t="The one most closely associated with the portal vein is:" data-i="109">
+  <div class="qhead"><span class="num">109</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The one most closely associated with the portal vein is:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Umbilical vein.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Umbilical artery.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Vitelline vein.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">3rd aortic arch.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">6th aortic arch.</span></button></div>
+</article>
+<article class="card" data-t="The following are true about Umbilical vein." data-i="110">
+  <div class="qhead"><span class="num">110</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The following are true about Umbilical vein.</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Two in number</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Carries oxygenated blood from placenta.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">The Caudal part of Lt. one give rise to ligamentum teres</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">All of the above.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="External Jugular Vein formed by:" data-i="111">
+  <div class="qhead"><span class="num">111</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">External Jugular Vein formed by:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Post division of the retro mandibular vein and post auricular vein.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Ant division of the retro mandibular vein and posterior auricular vein.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Posterior division of the retromandibular vein and ant auricular vein.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Posterior division of the retromandibular vein and facial vein.</span></button></div>
+</article>
+<article class="card" data-t="The Beginning of Arch of aorta at:" data-i="112">
+  <div class="qhead"><span class="num">112</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The Beginning of Arch of aorta at:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Behind Lt. 2nd sternocostal Junction</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Behind Rt. 2nd sternocostal Junction.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Behind Rt. 3rd sternocostal Junction.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Behind Rt. 2nd sternocostal space.</span></button></div>
+</article>
+<article class="card" data-t="The rough part of right ventricle Developed from:" data-i="113">
+  <div class="qhead"><span class="num">113</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The rough part of right ventricle Developed from:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Primitive ventricle.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Bulbus cordis.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Trabeculated proximal third of the bulbus cordis.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Inter-ventricular septum.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Primitive atrium</span></button></div>
+</article>
+<article class="card" data-t="All are the branches of descending thoracic aorta except:" data-i="114">
+  <div class="qhead"><span class="num">114</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">All are the branches of descending thoracic aorta except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Superior intercostal arteries</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Posterior intercostal arteries</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Subcostal arteries</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Left bronchial arteries</span></button></div>
+</article>
+<article class="card" data-t="The heart tube consists of the following chambers after 3rd constriction:" data-i="115">
+  <div class="qhead"><span class="num">115</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The heart tube consists of the following chambers after 3rd constriction:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Sinus venosus &amp; primitive atria.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">primitive atria &amp; Primitive ventricle.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Primitive ventricle, Sinus venosus &amp; primitive atria.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Bulbus cordis&amp; Primitive ventricle.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Sinus venosus, primitive atria, Primitive ventricle&amp; Bulbus cordis.</span></button></div>
+</article>
+<article class="card" data-t="As regard Derivatives of Sinus Venosus:" data-i="116">
+  <div class="qhead"><span class="num">116</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">As regard Derivatives of Sinus Venosus:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Body gives the coronary sinus.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Right horn gives smooth posterior part of right atrium.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Left horn gives oblique vein of left atrium.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">All of the above.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of the above.</span></button></div>
+</article>
+<article class="card" data-t="All are the branches of arch of aorta except:" data-i="117">
+  <div class="qhead"><span class="num">117</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">All are the branches of arch of aorta except:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Brachiocephalic trunk</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Right common carotid artery</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Left common carotid artery</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Left subclavian artery</span></button></div>
+</article>
+<article class="card" data-t="The cardiac apex:" data-i="118">
+  <div class="qhead"><span class="num">118</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The cardiac apex:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Located in the 5th left intercostal space 9 cm from middle line.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Formed mainly by Rt ventricle</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Lies to the RT 9 cm from middle line.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">The best place for hearing sounds transmitted from the aortic valves.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">Located in the 6th left intercostal space 9 cm from middle line.</span></button></div>
+</article>
+<article class="card" data-t="AS regard The Coronary sinus, the following are true:" data-i="119">
+  <div class="qhead"><span class="num">119</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">AS regard The Coronary sinus, the following are true:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">It&#x27;s a wide venous channel (4 cm long).</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Opening into Rt. Atrium Just above &amp; Lt. to (I.V.C) opening.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Guarded by thebesian valve.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">All of the above.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">None of above.</span></button></div>
+</article>
+<article class="card" data-t="Early in embryonic life, the Contents of umbilical cord:" data-i="120">
+  <div class="qhead"><span class="num">120</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">Early in embryonic life, the Contents of umbilical cord:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">Two umbilical arteries&amp; one umbilical vein.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Two umbilical veins &amp; one umbilical artery.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Two umbilical arteries &amp; Two umbilical veins</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">None of the above.</span></button><button class="opt" data-k="E"><b>E</b> <span class="en">All of the above.</span></button></div>
+</article>
+<article class="card" data-t="The aortic sac:" data-i="121">
+  <div class="qhead"><span class="num">121</span><button class="unsure" type="button">مش عارفها</button></div>
+  <p class="qt"><span class="en">The aortic sac:</span></p>
+  <div class="opts"><button class="opt" data-k="A"><b>A</b> <span class="en">The area immediately distal to the ventricles.</span></button><button class="opt" data-k="B"><b>B</b> <span class="en">Connected to the dorsal aorta via the aortic arch arteries.</span></button><button class="opt" data-k="C"><b>C</b> <span class="en">Preserved as the region of the semilunar valves in the adult heart.</span></button><button class="opt" data-k="D"><b>D</b> <span class="en">Also known as the truncus arteriosus.</span></button></div>
+</article>
+  </main>
+</div>
+<script>
+document.getElementById('q').addEventListener('input',function(e){
+  var v=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#list .card').forEach(function(c){
+    c.style.display=(!v||(c.dataset.t||'').toLowerCase().indexOf(v)>=0)?'':'none';
+  });
+});
+</script>
+<script>
+(function(){
+  var page=location.pathname.split('/').pop();
+  var KEY='medicosis:exam:'+page;
+  var st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+  st.ans=st.ans||{}; st.unsure=st.unsure||{};
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  var list=document.getElementById('list');
+  var cards=[].slice.call(list.querySelectorAll('.card'));
+  var countEl=document.getElementById('count');
+  function idx(c){return c.getAttribute('data-i');}
+  function paint(c){
+    var i=idx(c), k=st.ans[i];
+    c.querySelectorAll('.opt').forEach(function(o){o.classList.toggle('sel', !!k && o.dataset.k===k);});
+    var u=c.querySelector('.unsure');
+    u.setAttribute('aria-pressed', st.unsure[i]?'true':'false');
+    u.textContent=st.unsure[i]?'شيلها من القايمة':'مش عارفها';
+    c.classList.toggle('answered', !!k);
+  }
+  function answered(){return Object.keys(st.ans).length;}
+  function unsureList(){return cards.filter(function(c){return st.unsure[idx(c)];});}
+  function upd(){
+    countEl.textContent='جاوبت '+answered()+' من '+cards.length;
+    var n=unsureList().length;
+    tab.innerHTML='اللي مش عارفها <span style="display:inline-block;min-width:22px;padding:1px 7px;margin-inline-start:6px;border-radius:999px;background:'+(n?'#a63a2f':'#e6ece8')+';color:'+(n?'#fff':'#4a5a53')+';font-size:12.5px;font-weight:700">'+n+'</span>';
+  }
+  list.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b){var c=b.closest('.card'); st.ans[idx(c)]=b.dataset.k; save(); paint(c); upd(); return;}
+    var u=e.target.closest('.unsure');
+    if(u){var c2=u.closest('.card'); var i=idx(c2); if(st.unsure[i]) delete st.unsure[i]; else st.unsure[i]=true; save(); paint(c2); upd(); if(reviewing) applyFilter(); renderPanel(); }
+  });
+  var bar=document.querySelector('.bar');
+  var tab=document.createElement('button'); tab.type='button'; tab.className='tab'; bar.appendChild(tab);
+  var panel=document.createElement('section'); panel.style.display='none'; panel.id='yn-unsure-panel';
+  list.parentNode.insertBefore(panel,list);
+  var reviewing=false, reviewIds=[];
+  function renderPanel(){
+    panel.innerHTML='';
+    var src=reviewing?cards.filter(function(c){return reviewIds.indexOf(idx(c))>=0;}):unsureList();
+    var head=document.createElement('div'); head.className='yn-head';
+    head.innerHTML='<div class="yn-count">'+(reviewing?(src.length+' فاضل من وضع المراجعة'):(src.length+' سؤال في القايمة'))+'</div>';
+    var btn=document.createElement('button'); btn.type='button'; btn.className='yn-drill';
+    btn.textContent=reviewing?'خروج من وضع المراجعة':'راجعهم لوحدهم';
+    btn.addEventListener('click',function(){reviewing?stop():start();});
+    head.appendChild(btn); panel.appendChild(head);
+    if(!src.length){var p=document.createElement('p');p.className='yn-empty';p.textContent='مفيش أسئلة متعلمة «مش عارفها»';panel.appendChild(p);return;}
+    src.forEach(function(c){
+      var row=document.createElement('div'); row.className='yn-wrow';
+      var q=c.querySelector('.qt').textContent.trim();
+      var chosen=st.ans[idx(c)];
+      var co=c.querySelector('.opt[data-k="'+chosen+'"]');
+      row.innerHTML='<div class="yn-q"></div>'+(chosen?'<div class="yn-a"><b dir="rtl">اختيارك</b> <span class="yn-c"></span></div>':'');
+      row.querySelector('.yn-q').textContent=q;
+      if(chosen&&co) row.querySelector('.yn-c').textContent=co.textContent.trim();
+      var ok=document.createElement('button'); ok.type='button'; ok.className='yn-ok'; ok.textContent='عرفتها ✓';
+      ok.addEventListener('click',function(){delete st.unsure[idx(c)];save();paint(c);if(reviewing){reviewIds=reviewIds.filter(function(x){return x!==idx(c);});c.style.display='none';}upd();renderPanel();});
+      row.appendChild(ok); panel.appendChild(row);
+    });
+  }
+  function applyFilter(){
+    var ids=reviewing?reviewIds:[];
+    cards.forEach(function(c){c.style.display=(reviewing&&ids.indexOf(idx(c))<0)?'none':'';});
+  }
+  function start(){reviewing=true;reviewIds=unsureList().map(idx);applyFilter();renderPanel();upd();}
+  function stop(){reviewing=false;reviewIds=[];cards.forEach(function(c){c.style.display='';});renderPanel();upd();}
+  tab.addEventListener('click',function(){
+    var open=panel.style.display!=='none';
+    panel.style.display=open?'none':'';
+    tab.classList.toggle('on',!open);
+    if(open&&reviewing)stop(); else {renderPanel();upd();}
+  });
+  cards.forEach(paint); upd();
+})();
+</script>
+<script src="askai.js?v=20261226x7"></script>
+</body>
+</html>
