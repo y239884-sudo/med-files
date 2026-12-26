@@ -481,6 +481,28 @@
         "MCQ",
         "Review list"
        ]
+      },
+      {
+       "file": "CVS_Embryology_Explanation.html",
+       "title": "شرح الإمبريو الكامل",
+       "desc": "",
+       "icon": "doc",
+       "dept": "Anatomy",
+       "type": "html",
+       "color": "#6d1f2c",
+       "inside": [
+        "MCQ",
+        "Wrong answers"
+       ]
+      },
+      {
+       "file": "CVS_Embryology_Handout.pdf",
+       "title": "شرح الإمبريو",
+       "desc": "",
+       "icon": "pdf",
+       "dept": "Anatomy",
+       "type": "pdf",
+       "color": "#6d1f2c"
       }
      ]
     },
