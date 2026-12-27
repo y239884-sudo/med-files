@@ -555,6 +555,16 @@ footer{margin-bottom:0!important}
 <link rel="icon" type="image/svg+xml" href="icon-v4.svg">
 <link rel="apple-touch-icon" href="icon-v5-192.svg">
 <link rel="manifest" href="manifest.webmanifest">
+
+<style id="mobile-topbar-fix">
+@media (max-width:560px){
+  nav.topbar{overflow:visible}
+  .topbar-in{max-width:100%!important;display:flex!important;flex-wrap:wrap!important;gap:8px!important;padding:8px 10px!important;box-sizing:border-box}
+  .topbar-in .brand{flex:1 1 auto;min-width:0;overflow:hidden}
+  .topbar-in a{white-space:nowrap;font-size:12.5px;padding:6px 8px}
+  .topbar-in a.go{margin-inline-start:auto;flex:0 0 auto}
+}
+</style>
 </head>
 <body>
 <div id="intro" class="intro" hidden aria-hidden="true">
