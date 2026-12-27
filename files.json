@@ -572,6 +572,30 @@
        "dept": "Final Revision & Exams",
        "type": "pdf",
        "color": "#2e6f66"
+      },
+      {
+       "file": "CVS_Final_Exam_2025_Interactive.html",
+       "title": "فاينل CVS 2025",
+       "desc": "امتحان فاينل CVS 2025 تفاعلي — الإجابة تظهر بعد الاختيار",
+       "icon": "target",
+       "dept": "Final Revision & Exams",
+       "type": "html",
+       "color": "#39471a",
+       "inside": [
+        "MCQ"
+       ]
+      },
+      {
+       "file": "CVS_Final_Exam_2024_Interactive.html",
+       "title": "فاينل CVS 2024",
+       "desc": "امتحان فاينل CVS 2024 تفاعلي — الإجابة تظهر بعد الاختيار",
+       "icon": "target",
+       "dept": "Final Revision & Exams",
+       "type": "html",
+       "color": "#39471a",
+       "inside": [
+        "MCQ"
+       ]
       }
      ]
     }
