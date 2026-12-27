@@ -48,6 +48,14 @@ window.addEventListener('load', function () {
   place(); setTimeout(place, 500); setTimeout(place, 1500);
 });
 </script>
+
+
+<style id="no-overlap-fix">
+/* page header must not slide under the injected site topbar */
+header.top{position:static!important;top:auto!important;z-index:auto!important}
+#tabs{position:static!important}
+</style>
 </head>
-<body></body>
+<body>
+</body>
 </html>
