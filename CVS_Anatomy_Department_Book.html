@@ -73,7 +73,7 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
 <header class="top">
   <div class="badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.3A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 7 3.7C19 15.6 12 20 12 20z"/><path d="M12 7v9"/></svg>Anatomy · CVS</div>
   <h1>أسئلة كتاب القسم</h1>
-  <p>121 سؤال اختيار من متعدد من كتاب القسم — تختار فتظهر الإجابة الصح مع سطر شرح.</p>
+  <p>121 سؤال اختيار من متعدد من كتاب القسم — تختار فيظهر Correct answer مع سطر شرح.</p>
 </header>
 <div class="wrap">
   <div class="bar">
@@ -823,7 +823,7 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
     var ro=card.querySelector('.opt[data-c="1"]');
     var rk=ro&&ro.querySelector('b')?ro.querySelector('b').textContent.trim():'';
     var rt=ro?(ro.textContent||'').replace(rk,'').trim():'';
-    v.textContent='الإجابة الصح: ('+rk+') — '+rt;
+    v.textContent='Correct answer: ('+rk+') — '+rt;
     v.className='verdict '+(ok?'ok':'no');
     card.classList.add('done');
     if(ok){ right++; upd(); }
