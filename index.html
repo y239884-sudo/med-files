@@ -19,7 +19,7 @@
   .sig{font-family:"NameSerif",Georgia,serif;font-weight:400;line-height:1;letter-spacing:.01em}
   :root{
     --tint:#12453d;
-    --bg:#faf6ee; --card:#fffefb; --ink:#14140f; --mut:#6b675c; --line:#e9e4d6;
+    --bg:#f6f4ed; --card:#fffefb; --ink:#14140f; --mut:#6b675c; --line:#e9e4d6;
     --paper:#fffefb; --paper-2:#fbf9f1; --edge:#e7e1d1;
     --ink-2:#3d3a30;
     --shadow-s:0 1px 2px rgba(12,18,34,.05), 0 6px 16px rgba(12,18,34,.05);
@@ -555,6 +555,17 @@ footer{margin-bottom:0!important}
 <link rel="icon" type="image/svg+xml" href="icon-v4.svg">
 <link rel="apple-touch-icon" href="icon-v5-192.svg">
 <link rel="manifest" href="manifest.webmanifest">
+
+<style id="mobile-topbar-fix">
+@media (max-width:560px){
+  nav.topbar{overflow:visible}
+  .topbar-in{max-width:100%!important;display:flex!important;flex-wrap:wrap!important;gap:8px!important;padding:8px 10px!important;box-sizing:border-box}
+  .topbar-in .brand{flex:1 1 auto;min-width:0;overflow:hidden}
+  .topbar-in .brand img{width:26px;height:26px}
+  .topbar-in a{white-space:nowrap;font-size:12.5px;padding:6px 8px}
+  .topbar-in a.go{margin-inline-start:auto;flex:0 0 auto}
+}
+</style>
 </head>
 <body>
 <div id="intro" class="intro" hidden aria-hidden="true">
