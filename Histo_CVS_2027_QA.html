@@ -50,6 +50,21 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) #yn-wrong-tab.on{color:#2c2519 !important}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pdfbtn,:root:not([data-theme=light]) .yn-drill{color:#2c2519 !important}}
 /*--pdfbtn-dark*/
+
+/* unified card fixes: one answer line, stronger correct highlight */
+.exp{display:none!important}
+.opt.right{background:rgba(47,107,79,.18)!important;border-color:#2f6b4f!important;box-shadow:inset 0 0 0 2px #2f6b4f!important;font-weight:700!important}
+.opt.right b{color:#2f6b4f!important}
+.verdict{font-weight:900!important;font-size:15px!important}
+.verdict.ok{color:#1f5c3f!important}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme=light]) .opt.right{background:rgba(168,192,138,.26)!important;border-color:#a8c08a!important;box-shadow:inset 0 0 0 2px #a8c08a!important}
+ :root:not([data-theme=light]) .opt.right b{color:#c8e0ad!important}
+ :root:not([data-theme=light]) .verdict.ok{color:#c8e0ad!important}
+}
+[data-theme=dark] .opt.right{background:rgba(168,192,138,.26)!important;border-color:#a8c08a!important;box-shadow:inset 0 0 0 2px #a8c08a!important}
+[data-theme=dark] .opt.right b{color:#c8e0ad!important}
+[data-theme=dark] .verdict.ok{color:#c8e0ad!important}
 </style>
 </head>
 <body>
@@ -621,7 +636,7 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
     var ro=card.querySelector('.opt[data-c="1"]');
     var rk=ro&&ro.querySelector('b')?ro.querySelector('b').textContent.trim():'';
     var rt=ro?(ro.textContent||'').replace(rk,'').trim():'';
-    v.textContent='الإجابة الصح: ('+rk+') '+rt;
+    v.textContent='الإجابة الصح: ('+rk+') — '+rt;
     v.className='verdict '+(ok?'ok':'no');
     card.classList.add('done');
     if(ok){ right++; upd(); }
@@ -760,10 +775,10 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
       panel.innerHTML = '';
       var head = document.createElement('div');
       head.className = 'yn-head';
-      head.innerHTML = '<div class="yn-count">' + (reviewing ? (ws.length + ' فاضل من وضع المراجعة') : (ws.length + ' غلط من ' + mcqTotal)) + '</div>';
+      head.innerHTML = '<div class="yn-count">' + (reviewing ? (ws.length + ' فاضل في التدريب') : (ws.length + ' غلط من ' + mcqTotal)) + '</div>';
       var drill = document.createElement('button');
       drill.type = 'button'; drill.className = 'yn-drill';
-      drill.textContent = reviewing ? 'خروج من وضع المراجعة' : 'حل الغلط لوحده';
+      drill.textContent = reviewing ? 'خروج من التدريب' : 'حل الغلط لوحده';
       drill.addEventListener('click', function () { reviewing ? stopReview() : startReview(); });
       head.appendChild(drill);
       panel.appendChild(head);
