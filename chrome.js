@@ -328,3 +328,51 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* The owner's name is a link to his Telegram chat, everywhere it appears.
+   Visible text stays exactly "Yahya Ali"; no @username is shown anywhere. */
+(function () {
+  var A = 'https://t.me/JustYahya';
+  function addCSS() {
+    if (document.getElementById('yl-style')) return;
+    var st = document.createElement('style');
+    st.id = 'yl-style';
+    st.appendChild(document.createTextNode(
+      'a.yl-name{color:inherit!important;text-decoration:none!important;cursor:pointer;font:inherit}'
+      + 'a.yl-name:hover,a.yl-name:focus-visible{text-decoration:underline!important;text-underline-offset:2px}'
+    ));
+    document.head.appendChild(st);
+  }
+  function walk() {
+    if (!document.body) return;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), ns = [], n;
+    while ((n = w.nextNode())) ns.push(n);
+    ns.forEach(function (node) {
+      var p = node.parentNode;
+      if (!p || !p.closest) return;
+      if (p.closest('a,script,style,textarea,option,[contenteditable]')) return;
+      var v = node.nodeValue || '';
+      if (v.indexOf('Yahya Ali') < 0) return;
+      var parts = v.split(/(Yahya\s+Ali)/);
+      var frag = document.createDocumentFragment();
+      parts.forEach(function (t) {
+        if (/^Yahya\s+Ali$/.test(t)) {
+          var a = document.createElement('a');
+          a.href = A; a.target = '_blank'; a.rel = 'noopener'; a.className = 'yl-name';
+          a.textContent = t;
+          frag.appendChild(a);
+        } else if (t) frag.appendChild(document.createTextNode(t));
+      });
+      p.replaceChild(frag, node);
+    });
+    var w2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), ns2 = [];
+    while ((n = w2.nextNode())) ns2.push(n);
+    ns2.forEach(function (node) {
+      if (!node.nodeValue || node.nodeValue.indexOf('@JustYahya') < 0) return;
+      node.nodeValue = node.nodeValue.replace(/@JustYahya/g, 'Telegram');
+    });
+  }
+  function boot() { addCSS(); walk(); [500, 1500, 3000, 6000].forEach(function (t) { setTimeout(walk, t); }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
