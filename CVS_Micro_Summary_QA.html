@@ -43,6 +43,7 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
 .exp{margin:10px 0 0;font-size:14.5px;color:var(--mut);border-top:1px dashed var(--bd);padding-top:10px;text-align:left;direction:ltr;line-height:1.7}
 .exp b{color:var(--tx)}
 .en{font-family:system-ui,"Segoe UI",Roboto,sans-serif;direction:ltr;unicode-bidi:isolate;text-align:left}
+.card p,.card li,.card td,.card th,.card div,.yn-q,.yn-your,.yn-right,.yn-exp{unicode-bidi:plaintext}
 #yn-reset-progress{border:1px solid var(--bd) !important;background:var(--c) !important;color:var(--mut) !important;border-radius:999px !important;padding:9px 14px !important;font:inherit !important;font-size:13.5px !important;font-weight:700 !important;box-shadow:none !important}
 #yn-wrong-panel .yn-wrow,#yn-wrong-panel .yn-head{text-align:left}
 .yn-drill{background:var(--t) !important;border-color:var(--t) !important;border-radius:14px !important}
@@ -93,6 +94,25 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .opt.right{background:#12301f;color:#bfe6cd}:root:not([data-theme=light]) .opt.wrong{background:#33110f;color:#f4c7c2}}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pdfbtn,:root:not([data-theme=light]) .yn-drill{color:#2c2519 !important}}
 /*--pdfbtn-dark*/
+
+/* darkfix v1 */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#15120d; --c:#241f18; --tx:#f4ede1; --mut:#c0b29a;
+    --bd:#4a4034; --chip:#2e281f; --a:#5d6b2f; --a2:#4a5525;
+    --t:#5d6b2f; --gold:#e0b93f; --ok:#4fb07a; --bad:#e08270;
+  }
+  :root:not([data-theme=light]) .num,
+  :root:not([data-theme=light]) .opt b{color:#b9cd83}
+  :root:not([data-theme=light]) .tab.on,
+  :root:not([data-theme=light]) #yn-wrong-tab.on,
+  :root:not([data-theme=light]) .pdfbtn,
+  :root:not([data-theme=light]) .yn-drill{color:#fffdf8 !important}
+  :root:not([data-theme=light]) .opt.right{background:rgba(79,176,122,.18);border-color:#4fb07a}
+  :root:not([data-theme=light]) .opt.wrong{background:rgba(224,130,112,.16);border-color:#e08270}
+  :root:not([data-theme=light]) .verdict.ok{color:#7fd39b}
+  :root:not([data-theme=light]) .verdict.no{color:#f0a08f}
+}
 </style>
 </head>
 <body>
