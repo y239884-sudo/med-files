@@ -1,35 +1,35 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Physiology CVS Q&amp;A – Interactive</title><meta name="claude:search" content="Interactive multiple-choice question bank for cardiovascular physiology (CVS) with 867 questions across 7 chapter tabs. Tap an answer to see right or wrong instantly, track your score, search, and retry wrong answers in a separate tab. Looks like a colorful quiz app with light and dark modes."><meta name="claude:search" content="Interactive multiple-choice question bank for cardiovascular physiology with 867 MCQs across seven chapters. Pick an answer to see right or wrong instantly, track your score, search questions, and retry the ones you got wrong in a separate tab. Light and dark modes; works like a quiz or flashcard review app.">
 <style>
-:root{--bg:#f6f7fb;--fg:#1b1f2a;--card:#fff;--mut:#5b6475;--bd:#dfe3ec;--ok:#16a34a;--no:#dc2626}
+:root{--bg:#faf6ee;--fg:#1b1f2a;--card:#fffdf8;--mut:#6b5c46;--bd:#e6dcc8;--ok:#2f6b4f;--no:#dc2626}
 html[data-t=dark]{--bg:#12151c;--fg:#e8ebf3;--card:#1b2030;--mut:#9aa3b8;--bd:#2c3347}
 *{box-sizing:border-box}html,body{margin:0;max-width:100%;overflow-x:hidden}
 body{background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 90px}
 #prog{position:fixed;top:0;left:0;height:3px;background:#f59e0b;width:0;z-index:50;transition:width .3s}
-.hero{background:linear-gradient(135deg,#0e7490,#7c3aed 55%,#be185d);color:#fff;padding:36px 18px;text-align:center}
+.hero{background:linear-gradient(135deg,#4a5d23,#7a4a2c 55%,#be185d);color:#fffdf8;padding:36px 18px;text-align:center}
 .hero h1{margin:0 0 8px;font-size:clamp(22px,5vw,36px)}.chips span{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:3px 12px;margin:3px;font-size:13px}
 .badge{display:inline-block;background:#facc15;color:#1b1f2a;font-weight:800;font-size:18px;border-radius:12px;padding:8px 18px;margin:14px 0}
-button{font:inherit;cursor:pointer}.go{background:#fff;color:#0e7490;border:0;border-radius:10px;padding:10px 22px;font-weight:700}
+button{font:inherit;cursor:pointer}.go{background:#fffdf8;color:#4a5d23;border:0;border-radius:10px;padding:10px 22px;font-weight:700}
 .bar{position:sticky;top:3px;z-index:40;background:var(--card);border-bottom:1px solid var(--bd);padding:6px 8px}
 #tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
 #tabs button{flex:none;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--card));color:var(--fg);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:600}
-#tabs button.on{background:var(--c);color:#fff;transform:translateY(-2px);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+#tabs button.on{background:var(--c);color:#fffdf8;transform:translateY(-2px);box-shadow:0 3px 8px rgba(0,0,0,.25)}
 .tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px}
 #srch{flex:1;min-width:120px;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg)}
 .tb{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:8px;padding:5px 10px}
 main{max-width:900px;margin:0 auto;padding:12px}
 html.js .sec{display:none}html.js .sec.on{display:block}
-.sh{background:var(--c);color:#fff;border-radius:12px;padding:12px 14px;margin:6px 0 12px}.sh h2{margin:0;font-size:18px}.sh small{opacity:.9}
+.sh{background:var(--c);color:#fffdf8;border-radius:12px;padding:12px 14px;margin:6px 0 12px}.sh h2{margin:0;font-size:18px}.sh small{opacity:.9}
 .q{background:color-mix(in srgb,var(--c) 7%,var(--card));border:2px solid var(--c);border-radius:12px;margin:0 0 14px;overflow:hidden}
-.qh{background:var(--c);color:#fff;padding:6px 12px;font-weight:700;font-size:14px}.qb{padding:10px 12px}
+.qh{background:var(--c);color:#fffdf8;padding:6px 12px;font-weight:700;font-size:14px}.qb{padding:10px 12px}
 .qt{margin:0 0 8px;font-weight:600}
 .opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);border:1.5px solid var(--c);border-radius:9px;padding:8px 10px;margin:6px 0}
 .opt b{color:var(--c);margin-right:6px}.q.done .opt{cursor:default}
-.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.ok b{color:#fff}.opt.bad{background:var(--no);border-color:var(--no);color:#fff}.opt.bad b{color:#fff}
-.fb{display:none;margin-top:8px;border-radius:9px;padding:8px 10px;background:color-mix(in srgb,#7c3aed 14%,var(--card));border:1px solid #7c3aed;font-size:14px}.q.done .fb{display:block}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fffdf8}.opt.ok b{color:#fffdf8}.opt.bad{background:var(--no);border-color:var(--no);color:#fffdf8}.opt.bad b{color:#fffdf8}
+.fb{display:none;margin-top:8px;border-radius:9px;padding:8px 10px;background:color-mix(in srgb,#7a4a2c 14%,var(--card));border:1px solid #7a4a2c;font-size:14px}.q.done .fb{display:block}
 .hid{display:none!important}
 #score{position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--card);border-top:2px solid #f59e0b;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;font-weight:700;font-size:14px}
 #nav{position:fixed;right:10px;bottom:calc(70px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;z-index:44}
-#nav button{width:42px;height:42px;border-radius:50%;border:0;background:#0e7490;color:#fff;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+#nav button{width:42px;height:42px;border-radius:50%;border:0;background:#4a5d23;color:#fffdf8;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 #mark{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;font-size:11px;background:#facc15;color:#1b1f2a;border-radius:6px;padding:2px 7px;font-weight:700;z-index:60;opacity:.9}
 #res{display:none;max-width:900px;margin:10px auto;padding:12px;background:#facc15;color:#1b1f2a;border-radius:12px;font-weight:700;text-align:center}
 footer{text-align:center;color:var(--mut);padding:16px;font-size:13px}
@@ -72,8 +72,8 @@ footer{text-align:center;color:var(--mut);padding:16px;font-size:13px}
 }
 
 /* tabfill: on a tablet the page fills the screen instead of ending in a white band */
-html{background:var(--bg,#f3f6fb)}
-body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+html{background:var(--bg,#faf6ee)}
+body{min-height:100dvh;background:var(--bg,#faf6ee)}
 @media screen and (min-width:560px){
   main{max-width:1180px;margin-left:auto;margin-right:auto}
   .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
@@ -86,8 +86,8 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
   gap:12px!important;margin:28px auto 80px!important;padding:0!important;background:none!important;
   border:0!important;box-shadow:none!important;z-index:auto!important;width:auto!important;max-width:none!important}
 .nb button,#nav button{width:auto!important;height:46px!important;min-width:72px!important;padding:0 20px!important;
-  border-radius:12px!important;font-size:15px!important;font-weight:700!important;background:var(--ac,#0e7490)!important;
-  color:#fff!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important}
+  border-radius:12px!important;font-size:15px!important;font-weight:700!important;background:var(--ac,#4a5d23)!important;
+  color:#fffdf8!important;box-shadow:0 2px 8px rgba(0,0,0,.18)!important}
 </style>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Medicosis">
