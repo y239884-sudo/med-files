@@ -105,6 +105,18 @@ jobs:
               "top": rows[:8],
           }
 
+          # the public total only ever goes up: never publish a smaller number than the
+          # one already published, even if the analytics API returns a shorter range
+          try:
+              prev_total = int(old.get("total") or 0)
+          except Exception:
+              prev_total = 0
+          try:
+              cur_total = int(out["total"] or 0)
+          except Exception:
+              cur_total = 0
+          out["total"] = max(prev_total, cur_total)
+
           # ---- visitors, at most once an hour (GoatCounter allows one export per hour) ----
           prev = old.get("visitors") if isinstance(old.get("visitors"), dict) else None
           need = True
@@ -163,11 +175,27 @@ jobs:
                   print("export failed (rate limit or error):", e)
 
           if vis:
+              if prev:
+                  for k in ("today", "week", "total"):
+                      try:
+                          vis[k] = max(int(vis.get(k) or 0), int(prev.get(k) or 0))
+                      except Exception:
+                          pass
               out["visitors"] = vis
           elif prev:
               out["visitors"] = prev
 
-          same = all(old.get(k) == out.get(k) for k in ("today", "week", "total", "top", "visitors"))
+          # one small daily record for reporting the change since the last check
+          hist = old.get("history") if isinstance(old.get("history"), list) else []
+          hist = [h for h in hist if isinstance(h, dict) and h.get("date") != now.date().isoformat()]
+          entry = {"date": now.date().isoformat(), "total": out["total"]}
+          if isinstance(out.get("visitors"), dict):
+              entry["visitors"] = out["visitors"].get("total", 0)
+          hist.append(entry)
+          hist.sort(key=lambda h: str(h.get("date")))
+          out["history"] = hist[-180:]
+
+          same = all(old.get(k) == out.get(k) for k in ("today", "week", "total", "top", "visitors", "history"))
           if same and old.get("updated"):
               try:
                   if (now - datetime.datetime.fromisoformat(old["updated"])) < datetime.timedelta(minutes=55):
