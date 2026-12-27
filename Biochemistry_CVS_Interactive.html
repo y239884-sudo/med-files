@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Lipid, Cholesterol &amp; Lipoprotein Metabolism · Yahya Ali</title>
 <style>
-:root{--bg:#faf6ee;--card:#fffdf8;--card2:#f1f4fa;--tx:#2c2519;--mut:#6b5c46;--bd:#e6dcc8;--ok:#2f6b4f;--okbg:#eaf3e2;--no:#c92a2a;--nobg:#ffe3e3;--sh:0 2px 10px rgba(57,71,26,.08);--c:#fffdf8}
+:root{--bg:#faf6ee;--card:#fff;--card2:#f1f4fa;--tx:#1b2236;--mut:#55607a;--bd:#dde2ee;--ok:#2b8a3e;--okbg:#d3f9d8;--no:#c92a2a;--nobg:#ffe3e3;--sh:0 2px 10px rgba(20,30,60,.08);--c:#2c3a12}
 [data-theme=dark]{--bg:#0f1420;--card:#192031;--card2:#222b40;--tx:#e8ecf6;--mut:#a3adc6;--bd:#2d3750;--ok:#69db7c;--okbg:#14391f;--no:#ff8787;--nobg:#4a1a1a;--sh:none}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
-#pg{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#f59f00,#e03131,#9c36b5,#1971c2);z-index:60;transition:width .35s}
+#pg{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#c9a227,#a63a2f,#39471a,#4a5d23);z-index:60;transition:width .35s}
 .stick{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--bd);box-shadow:var(--sh)}
 .tools{display:flex;gap:6px;padding:6px 8px;align-items:center}
 .tools input{flex:1;min-width:0;padding:7px 10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:15px}
@@ -26,14 +26,14 @@ main{max-width:1100px;margin:0 auto;padding:12px 12px 90px}
 .js.searching .panel{display:block}
 .js.searching .panel.nomatch{display:none}
 .hid{display:none!important}
-.hero{background:linear-gradient(135deg,#364fc7,#9c36b5 55%,#e8590c);color:#fffdf8;border-radius:18px;padding:26px 20px;text-align:center;margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#2c3a12,#39471a 55%,#a8642f);color:#fff;border-radius:18px;padding:26px 20px;text-align:center;margin-bottom:14px}
 .hero h1{margin:0 0 6px;font-size:clamp(22px,5vw,36px);line-height:1.25}
 .hero p{margin:4px 0 12px;opacity:.95}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
 .chip{background:rgba(255,255,255,.2);border-radius:20px;padding:3px 11px;font-size:13px}
-.badge{display:inline-block;background:#ffd43b;color:#3b2f00;font-weight:800;font-size:clamp(17px,4.5vw,24px);border-radius:14px;padding:8px 20px;margin:8px 0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
-.go{display:block;margin:12px auto 0;background:#fffdf8;color:#364fc7;border:0;border-radius:12px;padding:10px 24px;font-size:17px;font-weight:700;cursor:pointer}
-.sh{background:var(--c);color:#fffdf8;border-radius:14px;padding:13px 16px;margin:4px 0 14px}
+.badge{display:inline-block;background:#e0c05a;color:#2c2519;font-weight:800;font-size:clamp(17px,4.5vw,24px);border-radius:14px;padding:8px 20px;margin:8px 0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.go{display:block;margin:12px auto 0;background:#fff;color:#2c3a12;border:0;border-radius:12px;padding:10px 24px;font-size:17px;font-weight:700;cursor:pointer}
+.sh{background:var(--c);color:#fff;border-radius:14px;padding:13px 16px;margin:4px 0 14px}
 .sh h2{margin:0;font-size:clamp(19px,4.5vw,26px)}
 h3{margin:18px 0 8px;color:var(--c);font-size:18px}
 .sc{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
@@ -41,22 +41,22 @@ h3{margin:18px 0 8px;color:var(--c);font-size:18px}
 .mmbox svg{display:block}
 .ln{stroke:var(--c);stroke-width:2;fill:none}
 .rt{fill:var(--c)}
-.rtx,.bt{fill:#fffdf8;font-weight:700;font-size:13px}
+.rtx,.bt{fill:#fff;font-weight:700;font-size:13px}
 .br{fill:var(--c);opacity:.92}
 .it{fill:var(--card2);stroke:var(--c);stroke-width:1.5}
 .tx{fill:var(--tx);font-size:12px}
 .box{border-radius:12px;padding:11px 14px;margin:12px 0;border-left:5px solid var(--c);background:var(--card);box-shadow:var(--sh)}
 .box>b:first-child{display:block;margin-bottom:3px}
 .box p{margin:4px 0}
-.en{background:rgba(25,113,194,.1);border-color:#1971c2}
-.eg{background:rgba(47,158,68,.12);border-color:#2f9e44;border-left:0;border-right:5px solid #2f9e44;text-align:right;line-height:1.9}
-.imp{background:rgba(245,159,0,.14);border-color:#f59f00}
-.cc{background:rgba(224,49,49,.1);border-color:#e03131}
-.ex{background:rgba(156,54,181,.12);border-color:#9c36b5}
+.en{background:rgba(25,113,194,.1);border-color:#4a5d23}
+.eg{background:rgba(47,158,68,.12);border-color:#2f6b4f;border-left:0;border-right:5px solid #2f6b4f;text-align:right;line-height:1.9}
+.imp{background:rgba(245,159,0,.14);border-color:#c9a227}
+.cc{background:rgba(224,49,49,.1);border-color:#a63a2f}
+.ex{background:rgba(156,54,181,.12);border-color:#39471a}
 .warn{background:rgba(255,107,107,.15);border-color:#fa5252}
-.ez{background:rgba(25,113,194,.1);border-left:0;border-right:5px solid #1971c2;text-align:right;line-height:1.9}
-.mn{background:rgba(232,89,12,.12);border-left:0;border-right:5px solid #e8590c;text-align:right;line-height:1.9}
-.joke{background:rgba(232,89,12,.12);border-color:#e8590c;font-weight:600}
+.ez{background:rgba(25,113,194,.1);border-left:0;border-right:5px solid #4a5d23;text-align:right;line-height:1.9}
+.mn{background:rgba(232,89,12,.12);border-left:0;border-right:5px solid #a8642f;text-align:right;line-height:1.9}
+.joke{background:rgba(232,89,12,.12);border-color:#a8642f;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
 .grid>*{min-width:0}
 .card{background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--c);border-radius:12px;padding:10px 14px;box-shadow:var(--sh);break-inside:avoid;page-break-inside:avoid}
@@ -68,13 +68,13 @@ h3{margin:18px 0 8px;color:var(--c);font-size:18px}
 .flow span{background:var(--card2);border:1px solid var(--c);border-radius:8px;padding:3px 9px;font-size:14px}
 .flow i{color:var(--c);font-style:normal;font-weight:800}
 table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px}
-th{background:var(--c);color:#fffdf8;text-align:left;padding:7px 9px}
+th{background:var(--c);color:#fff;text-align:left;padding:7px 9px}
 td{padding:7px 9px;border-bottom:1px solid var(--bd)}
 tr:nth-child(even) td{background:var(--card2)}
 .scorebar{position:sticky;top:92px;z-index:30;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;box-shadow:var(--sh);margin-bottom:10px}
 .scorebar b{flex:1;min-width:150px}
 .res{display:none;background:var(--okbg);border:1px solid var(--ok);border-radius:12px;padding:10px 14px;margin-bottom:10px;font-weight:700}
-.qs{margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:var(--c);color:#fffdf8;font-weight:700}
+.qs{margin:14px 0 4px;padding:8px 12px;border-radius:10px;background:var(--c);color:#fff;font-weight:700}
 .q{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--c);border-radius:12px;padding:10px 12px;margin:10px 0;box-shadow:var(--sh)}
 .qn{font-size:12.5px;color:var(--mut)}
 .qt{margin:3px 0 8px;font-weight:600}
@@ -95,17 +95,17 @@ tr:nth-child(even) td{background:var(--card2)}
 .fc.on .bk{display:block}
 .ck{display:block;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin:6px 0}
 .ck input{margin-right:8px;transform:scale(1.2)}
-.fab{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;border-radius:50%;border:0;background:var(--c);color:#fffdf8;font-size:20px;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer}
+.fab{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));z-index:45;width:46px;height:46px;border-radius:50%;border:0;background:var(--c);color:#fff;font-size:20px;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer}
 #nx{right:14px}
 #pv{right:68px}
-.mark{position:fixed;left:8px;bottom:8px;z-index:40;background:#ffd43b;color:#3b2f00;font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;opacity:.9}
+.mark{position:fixed;left:8px;bottom:8px;z-index:40;background:#e0c05a;color:#2c2519;font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;opacity:.9}
 footer{text-align:center;padding:18px 10px 70px;color:var(--mut);font-size:14px}
-footer b{background:#ffd43b;color:#3b2f00;border-radius:8px;padding:2px 10px}
+footer b{background:#e0c05a;color:#2c2519;border-radius:8px;padding:2px 10px}
 @media print{
  .stick,.fab,#pg,.scorebar,.btn,.go,.res{display:none!important}
  .js .panel,.panel{display:block!important;animation:none}
  .hid{display:block!important}
- body{background:#fffdf8;color:#000}
+ body{background:#fff;color:#000}
  .exp,.model{display:block!important}
  .fc .bk{display:block}
  .opt[data-ok="1"]{background:#d3f9d8!important}
@@ -117,24 +117,24 @@ footer b{background:#ffd43b;color:#3b2f00;border-radius:8px;padding:2px 10px}
 
 /* ---- stronger colors ---- */
 .card{background:rgba(128,128,128,.06);background:color-mix(in srgb,var(--c) 9%,var(--card));border:2px solid var(--c);border-top-width:6px;overflow:hidden}
-.card h4{background:var(--c);color:#fffdf8;margin:-10px -14px 8px;padding:8px 14px;font-size:15px}
+.card h4{background:var(--c);color:#fff;margin:-10px -14px 8px;padding:8px 14px;font-size:15px}
 .card li::marker{color:var(--c);font-weight:700}
 .card li b,.card b{color:var(--c)}
 .box{border-left-width:8px;border-top:1px solid var(--bd)}
 .box>b:first-child{font-size:15.5px}
-.en{background:rgba(25,113,194,.2);border-color:#1971c2}
+.en{background:rgba(25,113,194,.2);border-color:#4a5d23}
 .eg{background:rgba(47,158,68,.22);border-right-width:8px}
 .ez{background:rgba(25,113,194,.2);border-right-width:8px}
-.mn{background:rgba(245,159,0,.26);border-right:8px solid #f59f00;border-color:#f59f00}
-.imp{background:rgba(245,159,0,.28);border-color:#f59f00}
-.cc{background:rgba(224,49,49,.2);border-color:#e03131}
-.ex{background:rgba(156,54,181,.22);border-color:#9c36b5}
-.joke{background:rgba(232,89,12,.24);border-color:#e8590c}
-.en>b:first-child{color:#1971c2}.eg>b:first-child{color:#2b8a3e}.ez>b:first-child{color:#1971c2}
-.mn>b:first-child{color:#e67700}.imp>b:first-child{color:#e67700}.cc>b:first-child{color:#e03131}.ex>b:first-child{color:#9c36b5}.joke{color:inherit}
+.mn{background:rgba(245,159,0,.26);border-right:8px solid #c9a227;border-color:#c9a227}
+.imp{background:rgba(245,159,0,.28);border-color:#c9a227}
+.cc{background:rgba(224,49,49,.2);border-color:#a63a2f}
+.ex{background:rgba(156,54,181,.22);border-color:#39471a}
+.joke{background:rgba(232,89,12,.24);border-color:#a8642f}
+.en>b:first-child{color:#4a5d23}.eg>b:first-child{color:#2b8a3e}.ez>b:first-child{color:#4a5d23}
+.mn>b:first-child{color:#e67700}.imp>b:first-child{color:#e67700}.cc>b:first-child{color:#a63a2f}.ex>b:first-child{color:#39471a}.joke{color:inherit}
 [data-theme=dark] .en>b:first-child,[data-theme=dark] .ez>b:first-child{color:#74c0fc}
 [data-theme=dark] .eg>b:first-child{color:#8ce99a}
-[data-theme=dark] .mn>b:first-child,[data-theme=dark] .imp>b:first-child{color:#ffd43b}
+[data-theme=dark] .mn>b:first-child,[data-theme=dark] .imp>b:first-child{color:#e0c05a}
 [data-theme=dark] .cc>b:first-child{color:#ff8787}
 [data-theme=dark] .ex>b:first-child{color:#da77f2}
 th{background:var(--c)}
@@ -154,16 +154,16 @@ tr:nth-child(odd) td{background:color-mix(in srgb,var(--c) 4%,var(--card))}
 .ck{border:2px solid var(--c)}
 .mmbox{border:2px solid var(--c)}
 .scorebar{border:2px solid var(--c)}
-@media print{.card h4{background:var(--c)!important;color:#fffdf8!important}}
+@media print{.card h4{background:var(--c)!important;color:#fff!important}}
 
 /* ---- colored tabs ---- */
 .tabs{gap:6px;padding:6px 8px 8px}
 .tab{background:rgba(128,128,128,.15);background:color-mix(in srgb,var(--c) 18%,var(--card));color:var(--tx);border:2px solid var(--c);border-radius:12px;padding:7px 13px;font-weight:700;transition:background .2s,transform .2s}
 .tab:hover{background:color-mix(in srgb,var(--c) 34%,var(--card))}
-.tab.active{background:var(--c);color:#fffdf8;border-color:var(--c);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.tab.active{background:var(--c);color:#fff;border-color:var(--c);transform:translateY(-1px);box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .stick{border-bottom:3px solid var(--bd)}
-.tools button{background:linear-gradient(135deg,#364fc7,#9c36b5);color:#fffdf8;border:0}
-.tools input{border:2px solid #364fc7}
+.tools button{background:linear-gradient(135deg,#2c3a12,#39471a);color:#fff;border:0}
+.tools input{border:2px solid #2c3a12}
 
 /* tablet-scale */
 @media (min-width:760px){
@@ -226,15 +226,15 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
 <div class="stick">
  <div class="tools"><input id="srch" type="search" placeholder="🔍 Search all sections..."><button id="th" title="Light / Dark">🌓</button><button id="pr" title="Print">🖨️</button></div>
  <nav class="tabs" id="tabs">
-  <button class="tab" style="--c:#364fc7">Overview</button>
-  <button class="tab" style="--c:#e8590c">1 · TAG</button>
-  <button class="tab" style="--c:#1971c2">2 · Cholesterol</button>
-  <button class="tab" style="--c:#2f9e44">3 · Bile acids</button>
-  <button class="tab" style="--c:#9c36b5">4 · Lipoproteins</button>
-  <button class="tab" style="--c:#e03131">5 · Athero &amp; MI</button>
-  <button class="tab" style="--c:#c2255c">6 · Biomarkers</button>
+  <button class="tab" style="--c:#2c3a12">Overview</button>
+  <button class="tab" style="--c:#a8642f">1 · TAG</button>
+  <button class="tab" style="--c:#4a5d23">2 · Cholesterol</button>
+  <button class="tab" style="--c:#2f6b4f">3 · Bile acids</button>
+  <button class="tab" style="--c:#39471a">4 · Lipoproteins</button>
+  <button class="tab" style="--c:#a63a2f">5 · Athero &amp; MI</button>
+  <button class="tab" style="--c:#8f3a2f">6 · Biomarkers</button>
   <button class="tab" style="--c:#0c8599">7 · Quick recall</button>
-  <button class="tab" style="--c:#f59f00">High-Yield</button>
+  <button class="tab" style="--c:#c9a227">High-Yield</button>
   <button class="tab" style="--c:#1098ad">MCQs</button>
   <button class="tab" style="--c:#7048e8">Written</button>
   <button class="tab" style="--c:#d6336c">Flashcards</button>
@@ -243,7 +243,7 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
 <main>
 
 <!-- ============ OVERVIEW ============ -->
-<section class="panel" id="p0" style="--c:#364fc7">
+<section class="panel" id="p0" style="--c:#2c3a12">
  <div class="hero">
   <h1>Lipid, Cholesterol &amp; Lipoprotein Metabolism</h1>
   <p>Atherosclerosis and myocardial infarction · CVS module · high-yield</p>
@@ -266,7 +266,7 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
 </section>
 
 <!-- ============ 1 TAG ============ -->
-<section class="panel" id="p1" style="--c:#e8590c">
+<section class="panel" id="p1" style="--c:#a8642f">
  <div class="sh"><h2>1 · TAG metabolism</h2></div>
  <h3>🧠 Mind Map</h3>
  <div class="mmbox"><div class="sc"><div class="mmh" data-mm="1"></div></div></div>
@@ -317,7 +317,7 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
 </section>
 
 <!-- ============ 2 CHOLESTEROL ============ -->
-<section class="panel" id="p2" style="--c:#1971c2">
+<section class="panel" id="p2" style="--c:#4a5d23">
  <div class="sh"><h2>2 · Cholesterol</h2></div>
  <h3>🧠 Mind Map</h3>
  <div class="mmbox"><div class="sc"><div class="mmh" data-mm="2"></div></div></div>
@@ -366,7 +366,7 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
 </section>
 
 <!-- ============ 3 BILE ACIDS ============ -->
-<section class="panel" id="p3" style="--c:#2f9e44">
+<section class="panel" id="p3" style="--c:#2f6b4f">
  <div class="sh"><h2>3 · Bile acids</h2></div>
  <h3>🧠 Mind Map</h3>
  <div class="mmbox"><div class="sc"><div class="mmh" data-mm="3"></div></div></div>
@@ -408,7 +408,7 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
 </section>
 
 <!-- ============ 4 LIPOPROTEINS ============ -->
-<section class="panel" id="p4" style="--c:#9c36b5">
+<section class="panel" id="p4" style="--c:#39471a">
  <div class="sh"><h2>4 · The five lipoproteins</h2></div>
  <h3>🧠 Mind Map</h3>
  <div class="mmbox"><div class="sc"><div class="mmh" data-mm="4"></div></div></div>
@@ -458,7 +458,7 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
 </section>
 
 <!-- ============ 5 ATHERO & MI ============ -->
-<section class="panel" id="p5" style="--c:#e03131">
+<section class="panel" id="p5" style="--c:#a63a2f">
  <div class="sh"><h2>5 · Atherosclerosis and MI</h2></div>
  <h3>🧠 Mind Map</h3>
  <div class="mmbox"><div class="sc"><div class="mmh" data-mm="5"></div></div></div>
@@ -498,7 +498,7 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
  <div class="box joke sr">😂 الـ myoglobin أسرع واحد بيظهر، زي أول واحد بيسلّم الورقة ويقعد في الكافيتيريا.</div>
 </section>
 
-<section class="panel" id="pB" style="--c:#c2255c">
+<section class="panel" id="pB" style="--c:#8f3a2f">
  <div class="sh"><h2>6 · Cardiac biomarkers</h2></div>
  <h3>🧠 Mind Map</h3>
  <div class="mmbox"><div class="sc"><div class="mmh" data-mm="7"></div></div></div>
@@ -563,7 +563,7 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
 </section>
 
 <!-- ============ HIGH-YIELD ============ -->
-<section class="panel" id="p7" style="--c:#f59f00">
+<section class="panel" id="p7" style="--c:#c9a227">
  <div class="sh"><h2>⭐ High-Yield Summary</h2></div>
  <div class="box imp sr"><b>Top 3 facts</b><ul><li>Muscle and adipose lack glycerol kinase.</li><li>Cytosolic HMG-CoA → cholesterol; mitochondrial HMG-CoA → ketone bodies.</li><li>Oxidized LDL → scavenger receptors never down-regulated → foam cells.</li></ul></div>
  <h3>The five lipoproteins</h3>
@@ -719,7 +719,7 @@ function buildMM(){$$(".mmh").forEach(function(e){e.innerHTML=mmSvg(MM[+e.getAtt
 
 /* ---------- MCQs: sec|question|correct|d1|d2|d3|d4|explanation ---------- */
 var SEC=["1 · TAG metabolism","2 · Cholesterol","3 · Bile acids","4 · Lipoproteins and risk numbers","5 · Atherosclerosis and MI","6 · Cardiac biomarkers","7 · Quick recall"];
-var COL=["#e8590c","#1971c2","#2f9e44","#9c36b5","#e03131","#c2255c","#0c8599"];
+var COL=["#a8642f","#4a5d23","#2f6b4f","#39471a","#a63a2f","#8f3a2f","#0c8599"];
 var MQ=[
 "0|How many fatty acids are esterified to the glycerol backbone in a triacylglycerol?|3|1|2|4|5|TAG = 1 glycerol esterified with 3 fatty acids.",
 "0|Which description fits an OIL?|Unsaturated fatty acids, plant origin, liquid|Saturated fatty acids, animal origin, solid|Saturated fatty acids, plant origin, liquid|Unsaturated fatty acids, animal origin, solid|Saturated fatty acids, animal origin, liquid|Fat = saturated, animal, solid; oil = unsaturated, plant, liquid.",
@@ -1176,7 +1176,7 @@ function show(i){
  window.scrollTo(0,0);
  $("#pv").style.visibility=i===0?"hidden":"visible";
  $("#nx").style.visibility=i===panels.length-1?"hidden":"visible";
- $("#nx").style.background=getComputedStyle(panels[i]).getPropertyValue("--c")||"#364fc7";
+ $("#nx").style.background=getComputedStyle(panels[i]).getPropertyValue("--c")||"#2c3a12";
  $("#pv").style.background=$("#nx").style.background;
 }
 tabs.forEach(function(b,k){b.addEventListener("click",function(){show(k)})});
