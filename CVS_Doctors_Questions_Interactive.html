@@ -96,6 +96,20 @@ main, .wrap{counter-reset:q}
   :root:not([data-theme=light]) .verdict.ok{color:#7fd39b}
   :root:not([data-theme=light]) .verdict.no{color:#f0a08f}
 }
+
+/* darkfix v2 — readable answer highlight in dark */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]) .opt.right{
+    background:rgba(79,176,122,.20)!important;border-color:#4fb07a!important;
+    box-shadow:inset 0 0 0 2px #4fb07a!important;color:#eaf6ee!important}
+  :root:not([data-theme=light]) .opt.right .en,
+  :root:not([data-theme=light]) .opt.right b{color:#eaf6ee!important}
+  :root:not([data-theme=light]) .opt.wrong{
+    background:rgba(224,130,112,.18)!important;border-color:#e08270!important;
+    box-shadow:inset 0 0 0 2px #e08270!important;color:#ffe9e4!important}
+  :root:not([data-theme=light]) .opt.wrong .en,
+  :root:not([data-theme=light]) .opt.wrong b{color:#ffe9e4!important}
+}
 </style>
 </head>
 <body>
