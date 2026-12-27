@@ -55,13 +55,15 @@
     + '.cl-home svg{width:17px;height:17px;display:block;margin:0!important}'
     + '.cl-home:hover{background:rgba(15,59,54,.12)}'
     + '.dark .cl-home{background:rgba(255,255,255,.10);color:#fffdf6}'
-    + 'header.top{position:relative}'
-    + '.cl-home.cl-top{position:absolute;top:10px;right:12px;margin:0;background:rgba(255,255,255,.10);color:#fffdf6}'
-    + '.cl-home.cl-top:hover{background:rgba(255,255,255,.18)}'
-    + '.cl-home.cl-float{position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:130;margin:0;'
-    + 'background:rgba(15,59,54,.92);color:#fffdf6;box-shadow:0 4px 14px rgba(10,42,38,.28)}'
+    + '.cl-homerow{display:flex;direction:ltr;justify-content:flex-end;align-items:center;gap:6px;width:100%;'
+    + 'margin:0 0 8px;padding:0;box-sizing:border-box}'
+    + '.cl-homerow .cl-home{margin:0}'
+    + 'header.top>.cl-homerow{margin:0 0 10px}'
+    + 'header.top.cl-has-home{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:start}'
+    + 'header.top.cl-has-home>.cl-home{grid-column:1;grid-row:1;margin:2px 0 0}'
+    + 'header.top.cl-has-home>*:not(.cl-home){grid-column:2}'
     + '@media (max-width:560px){.cl-home{width:30px;height:30px;margin-left:2px}.cl-home svg{width:15px;height:15px}}'
-    + '@media print{.cl-bell,.cl-panel,.newpill{display:none!important}}';
+    + '@media print{.cl-bell,.cl-panel,.newpill,.cl-home,.cl-homerow{display:none!important}}';
 
   function addCSS() {
     var st = document.createElement('style');
@@ -225,19 +227,81 @@
     return a;
   }
 
-  /* the home page ships its own button; every other page gets one next to the bell */
+  /* the home page ships its own button; every other page gets one inside a real control row */
+  function vis(el) {
+    if (!el || !el.getBoundingClientRect) return false;
+    var r = el.getBoundingClientRect(), cs = window.getComputedStyle(el);
+    return r.width > 2 && r.height > 2 && cs.display !== 'none' && cs.visibility !== 'hidden' && cs.opacity !== '0';
+  }
+
+  var TARGETS = ['.cl-bell', '#topbar .bar-row', '#top', '.tools', '#topbar', '.nav', '.tb', '#yn-theme', 'header.top'];
+
+  function findRow() {
+    for (var i = 0; i < TARGETS.length; i++) {
+      var els = document.querySelectorAll(TARGETS[i]);
+      for (var j = 0; j < els.length; j++) {
+        var el = els[j];
+        if (!vis(el)) continue;
+        var host = el;
+        if (i === 0 && el.parentNode && vis(el.parentNode)) host = el.parentNode;
+        var d = window.getComputedStyle(host).display;
+        var isHeader = /(^|\s)top(\s|$)/.test(host.className || '') && host.tagName === 'HEADER';
+        return { el: host, flex: /flex|grid/.test(d), grid: (!/flex|grid/.test(d) && isHeader) };
+      }
+    }
+    return null;
+  }
+
+  function findHost() {
+    var list = ['header.top', 'main', '.wrap', '#app', '.content'];
+    for (var i = 0; i < list.length; i++) {
+      var el = document.querySelector(list[i]);
+      if (vis(el)) return el;
+    }
+    return document.body;
+  }
+
+  var slotRow = null;
+
+  function placeHome(a) {
+    var t = findRow();
+    if (t) {
+      if (a.getAttribute('data-medplace') === 'row' && a.parentNode === t.el) return;
+      if (slotRow && slotRow.parentNode) { slotRow.parentNode.removeChild(slotRow); slotRow = null; }
+      a.setAttribute('data-medplace', 'row');
+      a.style.order = '9';
+      a.style.margin = '0';
+      if (t.grid) {
+        t.el.classList.add('cl-has-home');
+        t.el.appendChild(a);
+      } else if (t.flex) {
+        t.el.appendChild(a);
+      } else {
+        slotRow = document.createElement('div');
+        slotRow.className = 'cl-homerow';
+        slotRow.appendChild(a);
+        t.el.appendChild(slotRow);
+      }
+      return;
+    }
+    if (a.getAttribute('data-medplace') === 'slot' && slotRow && slotRow.parentNode) return;
+    a.setAttribute('data-medplace', 'slot');
+    a.style.order = '';
+    a.style.margin = '0';
+    slotRow = document.createElement('div');
+    slotRow.className = 'cl-homerow';
+    slotRow.appendChild(a);
+    var host = findHost();
+    host.insertBefore(slotRow, host.firstChild);
+  }
+
   function placeHomeBtn() {
     if (document.querySelector('.cl-home')) return;
     var a = makeHome();
-    if (bell && bell.parentNode) { bell.parentNode.insertBefore(a, bell.nextSibling); return; }
-    var tools = document.querySelector('.tools');
-    if (tools) { tools.appendChild(a); return; }
-    var theme = document.querySelector('#yn-theme') || document.querySelector('.tb');
-    if (theme && theme.parentNode) { theme.parentNode.insertBefore(a, theme.nextSibling); return; }
-    var top = document.querySelector('header.top');
-    if (top) { a.className = 'cl-home cl-top'; top.appendChild(a); return; }
-    a.className = 'cl-home cl-float';
-    document.body.appendChild(a);
+    placeHome(a);
+    [120, 400, 900, 1600, 2600, 4000].forEach(function (t) {
+      setTimeout(function () { if (a.parentNode) placeHome(a); }, t);
+    });
   }
 
   function boot() {

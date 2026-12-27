@@ -641,7 +641,7 @@
 (function () {
   if (document.getElementById('cl-loader')) return;
   var s = document.createElement('script');
-  s.id = 'cl-loader'; s.src = 'chrome.js?v=7'; s.defer = true;
+  s.id = 'cl-loader'; s.src = 'chrome.js?v=8'; s.defer = true;
   document.head.appendChild(s);
 })();
 
