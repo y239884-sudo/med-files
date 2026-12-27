@@ -1,46 +1,46 @@
 {
- "updated": "2026-12-27T09:35:09+02:00",
- "today": 2,
- "week": 90,
- "total": 566,
+ "updated": "2026-12-27T13:29:14+02:00",
+ "today": 46,
+ "week": 134,
+ "total": 610,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 37
+   "count": 45
   },
   {
    "name": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
-   "count": 10
+   "count": 14
   },
   {
    "name": "CVS Physiology Complete Revision.html",
+   "count": 9
+  },
+  {
+   "name": "CVS Physiology",
+   "count": 7
+  },
+  {
+   "name": "ميكروبيولوجي القلب والأوعية",
    "count": 7
   },
   {
    "name": "كيمياء حيوية: الدهون والكوليسترول",
-   "count": 5
+   "count": 6
   },
   {
    "name": "CVS Anatomy Past Exams",
-   "count": 4
+   "count": 5
   },
   {
-   "name": "ميكروبيولوجي القلب والأوعية",
-   "count": 4
-  },
-  {
-   "name": "CVS Physiology",
-   "count": 3
-  },
-  {
-   "name": "باثولوجي الكلى",
-   "count": 3
+   "name": "Histo CVS 2027 QA.html",
+   "count": 5
   }
  ],
  "visitors": {
-  "today": 5,
-  "week": 42,
-  "total": 230,
-  "updated": "2026-12-27T09:35:09+02:00"
+  "today": 13,
+  "week": 50,
+  "total": 238,
+  "updated": "2026-12-27T13:29:14+02:00"
  }
 }
