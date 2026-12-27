@@ -35,7 +35,7 @@
     + '.cl-panel h4{margin:0 0 2px;font:800 14px/1.2 "Segoe UI",system-ui,sans-serif;color:' + GREEN + '}'
     + '.cl-panel .cl-empty{margin:2px 2px 6px;font:600 12.5px/1.55 "Segoe UI",system-ui,sans-serif;color:#6b7280}'
     + '.cl-panel .sub{display:block;font:600 11.5px/1.3 "Segoe UI",system-ui,sans-serif;color:#8a8f98;margin-bottom:11px}'
-    + '.cl-row{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid rgba(15,59,54,.12);'
+    + '.cl-row{display:flex;gap:10px;align-items:flex-start;background:#fffdf8;border:1px solid rgba(15,59,54,.12);'
     + 'border-radius:12px;padding:10px 11px;margin-bottom:8px;text-decoration:none;color:inherit;'
     + 'box-shadow:0 2px 6px rgba(15,59,54,.05)}'
     + '.cl-row:last-child{margin-bottom:0}'
