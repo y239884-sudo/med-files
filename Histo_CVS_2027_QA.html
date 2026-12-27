@@ -71,6 +71,25 @@ main, .wrap{counter-reset:q}
 .card{counter-increment:q;position:relative;padding-top:0!important;overflow:hidden;border:2px solid var(--a)!important}
 .card::before{content:"Q" counter(q);display:block;background:var(--a);color:#fff;font-weight:700;font-size:14px;padding:6px 14px;margin:0 -18px 12px;letter-spacing:.3px}
 .card>.qhead{margin-top:0!important}
+
+/* darkfix v1 */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#15120d; --c:#241f18; --tx:#f4ede1; --mut:#c0b29a;
+    --bd:#4a4034; --chip:#2e281f; --a:#5d6b2f; --a2:#4a5525;
+    --t:#5d6b2f; --gold:#e0b93f; --ok:#4fb07a; --bad:#e08270;
+  }
+  :root:not([data-theme=light]) .num,
+  :root:not([data-theme=light]) .opt b{color:#b9cd83}
+  :root:not([data-theme=light]) .tab.on,
+  :root:not([data-theme=light]) #yn-wrong-tab.on,
+  :root:not([data-theme=light]) .pdfbtn,
+  :root:not([data-theme=light]) .yn-drill{color:#fffdf8 !important}
+  :root:not([data-theme=light]) .opt.right{background:rgba(79,176,122,.18);border-color:#4fb07a}
+  :root:not([data-theme=light]) .opt.wrong{background:rgba(224,130,112,.16);border-color:#e08270}
+  :root:not([data-theme=light]) .verdict.ok{color:#7fd39b}
+  :root:not([data-theme=light]) .verdict.no{color:#f0a08f}
+}
 </style>
 </head>
 <body>
