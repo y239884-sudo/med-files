@@ -45,6 +45,28 @@ ul.tx li{margin:0 0 5px;direction:ltr;text-align:left}
 .card>.ans{display:none;margin:0 .8rem .8rem;border-radius:.55rem;padding:.5rem .7rem;background:color-mix(in srgb,var(--t) 14%,var(--c));border:1px solid var(--a);font-size:clamp(.85rem,2.8vw,.95rem);font-weight:800;color:#1f5c3f;line-height:1.6}
 .card.done>.ans{display:block}
 @media (prefers-color-scheme:dark){.card>.ans{color:#c8e0ad;background:color-mix(in srgb,var(--t) 26%,var(--c))}}
+
+/* darkfix v1 */
+@media (prefers-color-scheme:dark){
+ :root{--bg:#15120d;--c:#241f18;--tx:#f4eddd;--mut:#c9b9a0;--a:#8a9a4e;--a2:#6d7b3a;--t:#9dbd63;--gold:#d8b45a;--ok:#2e7d4f;--bad:#9c4436;--bd:#4a4132;--chip:#2b251c}
+ body{background:var(--bg)!important;color:var(--tx)!important}
+ header.top{background:linear-gradient(150deg,#4a5526,#2b3316)!important;color:#f7f0e2}
+ header.top p{color:#e4dcc4}
+ .wrap,main{background:transparent}
+ .card{background:#241f18!important;border-color:#7d8c46!important;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+ .qbar{background:#5d6b2f!important;color:#fff!important}
+ .card>.qt{color:#f4eddd!important}
+ .opt{background:#2a241b!important;color:#f4eddd!important;border-color:#7d8c46!important}
+ .opt b{color:#cfdc95!important}
+ .opt.ok{background:#2e7d4f!important;border-color:#57b07c!important;color:#fff!important}
+ .opt.ok b{color:#fff!important}
+ .opt.bad{background:#8c3a30!important;border-color:#c06a5c!important;color:#fff!important}
+ .opt.bad b{color:#fff!important}
+ .card>.ans{background:#1d3a29!important;border-color:#57b07c!important;color:#d5f0d8!important}
+ .note{color:#c9b9a0!important}
+ .hash{background:#2b251c!important;border-color:#4a4132!important;color:#d8c9a8!important}
+ .model{color:#f0e8d8}
+}
 </style></head><body>
 <header class="top"><h1>فاينل CVS 2025</h1><p>امتحان CVS النهائي 2025 — الأسئلة كما وردت</p></header>
 <div class="wrap"><p class="note">27 سؤال اختيار من متعدد + 14 سؤال مقالي. اختار عشان تشوف الإجابة الصح.</p>
