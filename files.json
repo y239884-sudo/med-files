@@ -565,6 +565,19 @@
      "accent": "#3d7a63",
      "items": [
       {
+       "file": "CVS_Final_Exam_2026_Interactive.html",
+       "title": "فاينل CVS 2026",
+       "desc": "امتحان فاينل CVS 2026 تفاعلي — اختيار من متعدد وأسئلة مقالية",
+       "icon": "target",
+       "dept": "Final Revision & Exams",
+       "type": "html",
+       "color": "#39471a",
+       "inside": [
+        "MCQ",
+        "Written"
+       ]
+      },
+      {
        "file": "CVS_Final_Exam_2026.pdf",
        "title": "CVS Final Exam 2026",
        "desc": "",
@@ -589,6 +602,18 @@
        "file": "CVS_Final_Exam_2024_Interactive.html",
        "title": "فاينل CVS 2024",
        "desc": "امتحان فاينل CVS 2024 تفاعلي — الإجابة تظهر بعد الاختيار",
+       "icon": "target",
+       "dept": "Final Revision & Exams",
+       "type": "html",
+       "color": "#39471a",
+       "inside": [
+        "MCQ"
+       ]
+      },
+      {
+       "file": "CVS_Final_Exam_2022_Interactive.html",
+       "title": "فاينل CVS 2022",
+       "desc": "امتحان فاينل CVS 2022 تفاعلي — الإجابة تظهر بعد الاختيار",
        "icon": "target",
        "dept": "Final Revision & Exams",
        "type": "html",
