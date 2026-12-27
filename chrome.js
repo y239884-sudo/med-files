@@ -263,7 +263,7 @@
 
   var slotRow = null;
 
-  function placeHome(a) {
+  function placeHomeIn(a) {
     var t = findRow();
     if (t) {
       if (a.getAttribute('data-medplace') === 'row' && a.parentNode === t.el) return;
@@ -298,9 +298,9 @@
   function placeHomeBtn() {
     if (document.querySelector('.cl-home')) return;
     var a = makeHome();
-    placeHome(a);
+    placeHomeIn(a);
     [120, 400, 900, 1600, 2600, 4000].forEach(function (t) {
-      setTimeout(function () { if (a.parentNode) placeHome(a); }, t);
+      setTimeout(function () { if (a.parentNode) placeHomeIn(a); }, t);
     });
   }
 
