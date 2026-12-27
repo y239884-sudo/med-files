@@ -31,15 +31,20 @@ ul.tx li{margin:0 0 5px;direction:ltr;text-align:left}
 .hash{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#f4ecda;border:1px solid var(--bd);font-size:13.5px;color:#39471a;direction:rtl}
 .hash b{color:#a8642f}
 
-/* qcard v2 */
-.card{position:relative;padding:0!important;overflow:hidden;border:2px solid var(--a)!important;border-radius:12px!important;background:color-mix(in srgb,var(--a) 6%,var(--c))!important}
-.qbar{background:var(--a);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;display:block}
-.card>.qt{margin:0!important;padding:12px 14px 4px;font-weight:700}
-.card>.opts{padding:2px 14px 10px}
-.card>.ans{padding:0 14px 12px;margin:0}
-.opt{background:var(--c)!important;border:1.5px solid var(--a)!important;border-radius:9px!important;margin:8px 0!important;padding:12px 14px!important}
-.opt.pick{border-width:2px!important;background:color-mix(in srgb,var(--t) 18%,var(--c))!important}
-@media (prefers-color-scheme:dark){.card{background:color-mix(in srgb,var(--a) 8%,var(--c))!important}.opt{background:var(--c)!important;border-color:var(--t)!important}.opt.pick{background:color-mix(in srgb,var(--t) 26%,var(--c))!important}}
+/* qcard-v3: exact Physiology Q&A card, responsive */
+.card{background:color-mix(in srgb,var(--a) 7%,var(--c))!important;border:2px solid var(--a)!important;border-radius:.75rem!important;margin:0 0 .9rem!important;overflow:hidden!important;padding:0!important;break-inside:avoid}
+.qbar{background:var(--a);color:#fff;padding:.38rem .75rem;font-weight:700;font-size:clamp(.78rem,2.6vw,.88rem);display:block;line-height:1.5}
+.card>.qt{margin:0!important;padding:.7rem .8rem .35rem;font-weight:600;font-size:clamp(.95rem,3.1vw,1.02rem);line-height:1.65;color:var(--tx)}
+.card>.opts{padding:.15rem .8rem .55rem}
+.opt{display:block;width:100%;text-align:left;background:var(--c)!important;color:var(--tx);border:1.5px solid var(--a)!important;border-radius:.55rem!important;padding:.55rem .7rem!important;margin:.4rem 0!important;font:inherit;font-size:clamp(.88rem,2.9vw,.98rem);line-height:1.55;cursor:pointer}
+.opt b{color:var(--a);margin-right:.4rem}
+.opt.ok{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+.opt.ok b{color:#fff!important}
+.opt.bad{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+.opt.bad b{color:#fff!important}
+.card>.ans{display:none;margin:0 .8rem .8rem;border-radius:.55rem;padding:.5rem .7rem;background:color-mix(in srgb,var(--t) 14%,var(--c));border:1px solid var(--a);font-size:clamp(.85rem,2.8vw,.95rem);font-weight:800;color:#1f5c3f;line-height:1.6}
+.card.done>.ans{display:block}
+@media (prefers-color-scheme:dark){.card>.ans{color:#c8e0ad;background:color-mix(in srgb,var(--t) 26%,var(--c))}}
 </style></head><body>
 <header class="top"><h1>فاينل CVS 2025</h1><p>امتحان CVS النهائي 2025 — الأسئلة كما وردت</p></header>
 <div class="wrap"><p class="note">27 سؤال اختيار من متعدد + 14 سؤال مقالي. اختار عشان تشوف الإجابة الصح.</p>
@@ -89,8 +94,13 @@ ul.tx li{margin:0 0 5px;direction:ltr;text-align:left}
 </div>
 <script>
 document.addEventListener('click',function(e){
- var b=e.target.closest('.opt');
- if(b){var c=b.closest('.card');if(c.classList.contains('done'))return;var L=c.querySelector('.ans').dataset.letter;c.querySelectorAll('.opt').forEach(function(o){if(L&&o.dataset.l===L)o.classList.add('pick')});c.classList.add('done');return;}
- var r=e.target.closest('.rv'); if(r){r.closest('.card').classList.add('open');}
+ var b=e.target.closest('.opt'); if(!b)return;
+ var c=b.closest('.card'); if(!c||c.classList.contains('done'))return;
+ var L=c.querySelector('.ans').dataset.letter;
+ c.querySelectorAll('.opt').forEach(function(o){
+   if(o.dataset.l===L)o.classList.add('ok');
+   else if(o===b)o.classList.add('bad');
+ });
+ c.classList.add('done');
 });
-</script></body></html>
+</script>
