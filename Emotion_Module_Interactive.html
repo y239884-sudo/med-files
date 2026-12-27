@@ -5,12 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emotion Module – Interactive Lecture</title>
 <style>
-:root{
-  --bg:#f4f7fb; --bg2:#e8eef7; --card:#ffffff; --text:#1e293b; --muted:#64748b; --line:#e2e8f0;
-  --teal:#0d9488; --purple:#7c3aed; --red:#dc2626; --amber:#d97706; --blue:#2563eb; --green:#16a34a;
-  --teal-bg:#ccfbf1; --purple-bg:#ede9fe; --red-bg:#fee2e2; --amber-bg:#fef3c7; --blue-bg:#dbeafe;
-  --shadow:0 4px 18px rgba(30,41,59,.08);
-}
+:root{--bg:#faf6ee;--bg2:#e8eef7;--card:#fffdf8;--text:#1e293b;--muted:#64748b;--line:#e2e8f0;--teal:#0d9488;--purple:#7a4a2c;--red:#dc2626;--amber:#d97706;--blue:#4a5d23;--green:#16a34a;--teal-bg:#ccfbf1;--purple-bg:#ede9fe;--red-bg:#fee2e2;--amber-bg:#fef3c7;--blue-bg:#dbeafe;--shadow:0 4px 18px rgba(57,71,26,.08)}
 :root[data-theme="dark"]{
   --bg:#0b1220; --bg2:#111a2e; --card:#16213a; --text:#e5ecf6; --muted:#94a3b8; --line:#263552;
   --teal-bg:#0f3b3a; --purple-bg:#2a2150; --red-bg:#3f1d1d; --amber-bg:#3d2f10; --blue-bg:#14284d;
@@ -26,18 +21,18 @@ a{color:inherit}
 .bar-row{display:flex;align-items:center;gap:8px;padding:6px 10px}
 #nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
 #nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:6px 11px;border-radius:999px;background:var(--bg2);color:var(--text)}
-#nav a.active{background:var(--teal);color:#fff}
+#nav a.active{background:var(--teal);color:#fffdf8}
 .btn{border:0;background:var(--bg2);color:var(--text);padding:7px 11px;border-radius:10px;cursor:pointer;font-size:14px}
 .btn:hover{filter:brightness(.95)}
-.btn.primary{background:var(--teal);color:#fff}
+.btn.primary{background:var(--teal);color:#fffdf8}
 #search{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:130px;font-size:14px}
 /* hero */
-.hero{background:linear-gradient(135deg,#0d9488 0%,#7c3aed 55%,#dc2626 100%);color:#fff;padding:54px 20px 60px;text-align:center}
+.hero{background:linear-gradient(135deg,#0d9488 0%,#7a4a2c 55%,#dc2626 100%);color:#fffdf8;padding:54px 20px 60px;text-align:center}
 .hero h1{margin:0 0 10px;font-size:clamp(28px,6vw,48px)}
 .hero p{margin:0 auto;max-width:720px;opacity:.95;font-size:clamp(15px,2.5vw,19px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
 .chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:13px}
-.hero .btn{margin-top:22px;background:#fff;color:#0f172a;font-weight:600}
+.hero .btn{margin-top:22px;background:#fffdf8;color:#2c2519;font-weight:600}
 /* layout */
 main{max-width:1000px;margin:0 auto;padding:18px 14px 90px}
 section{margin:34px 0;animation:fade .6s ease both}
@@ -68,7 +63,7 @@ details{background:var(--bg2);border-radius:10px;padding:8px 12px;margin:8px 0}
 summary{cursor:pointer;font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
 .tw{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
-th{background:var(--teal);color:#fff;text-align:left;padding:9px 10px}
+th{background:var(--teal);color:#fffdf8;text-align:left;padding:9px 10px}
 td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
 tr:nth-child(even) td{background:var(--bg)}
 ul{padding-left:20px;margin:6px 0} li{margin:3px 0}
@@ -106,11 +101,11 @@ svg text{fill:var(--text);font-family:inherit}
 .fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .fc.flip .fc-in{transform:rotateY(180deg)}
 .fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-weight:600;font-size:14.5px}
-.fc-f{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff}
+.fc-f{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fffdf8}
 .fc-b{background:var(--amber-bg);color:var(--text);transform:rotateY(180deg);font-weight:500}
 /* floating nav */
 #floatnav{position:fixed;bottom:14px;right:14px;display:flex;gap:8px;z-index:60}
-#floatnav .btn{box-shadow:var(--shadow);background:var(--teal);color:#fff;padding:10px 14px;font-weight:600}
+#floatnav .btn{box-shadow:var(--shadow);background:var(--teal);color:#fffdf8;padding:10px 14px;font-weight:600}
 .hl{background:#fde047;color:#000;border-radius:3px}
 .hidden{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
@@ -130,7 +125,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 }
 @media print{
   #topbar,#floatnav,.hero .btn,#scorebox,.no-print{display:none!important}
-  body{background:#fff;color:#000}
+  body{background:#fffdf8;color:#000}
   .hero{background:#0d9488!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px}
   .card,.q{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
   section{break-inside:auto;animation:none}
@@ -172,8 +167,8 @@ footer b{font-size:20px;color:var(--teal)}
 }
 
 /* tabfill: on a tablet the page fills the screen instead of ending in a white band */
-html{background:var(--bg,#f3f6fb)}
-body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+html{background:var(--bg,#faf6ee)}
+body{min-height:100dvh;background:var(--bg,#faf6ee)}
 @media screen and (min-width:560px){
   main{max-width:1180px;margin-left:auto;margin-right:auto}
   .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
@@ -643,16 +638,16 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
   <div class="card">
     <svg viewBox="0 0 760 560" role="img" aria-label="Mind map of emotion">
       <g stroke-width="3" fill="none">
-        <path d="M380 280 L130 90" stroke="#0d9488"/><path d="M380 280 L380 70" stroke="#7c3aed"/><path d="M380 280 L630 90" stroke="#dc2626"/>
-        <path d="M380 280 L130 470" stroke="#d97706"/><path d="M380 280 L630 470" stroke="#2563eb"/>
+        <path d="M380 280 L130 90" stroke="#0d9488"/><path d="M380 280 L380 70" stroke="#7a4a2c"/><path d="M380 280 L630 90" stroke="#dc2626"/>
+        <path d="M380 280 L130 470" stroke="#d97706"/><path d="M380 280 L630 470" stroke="#4a5d23"/>
       </g>
-      <ellipse cx="380" cy="280" rx="70" ry="40" fill="#7c3aed"/><text x="380" y="286" text-anchor="middle" font-weight="700" style="fill:#fff" font-size="17">Emotion</text>
+      <ellipse cx="380" cy="280" rx="70" ry="40" fill="#7a4a2c"/><text x="380" y="286" text-anchor="middle" font-weight="700" style="fill:#fffdf8" font-size="17">Emotion</text>
       <g font-size="12" text-anchor="middle">
-        <rect x="35" y="50" width="190" height="80" rx="12" fill="#0d9488"/><text x="130" y="78" style="fill:#fff" font-weight="700">Definition</text><text x="130" y="97" style="fill:#fff">Feeling · Mood · Affect</text><text x="130" y="114" style="fill:#fff">5 functions</text>
-        <rect x="285" y="20" width="190" height="70" rx="12" fill="#7c3aed"/><text x="380" y="46" style="fill:#fff" font-weight="700">Classification</text><text x="380" y="65" style="fill:#fff">Source · Response</text><text x="380" y="80" style="fill:#fff">Primary / secondary / tertiary</text>
-        <rect x="535" y="50" width="190" height="80" rx="12" fill="#dc2626"/><text x="630" y="78" style="fill:#fff" font-weight="700">11 Theories</text><text x="630" y="97" style="fill:#fff">James-Lange · Cannon-Bard</text><text x="630" y="114" style="fill:#fff">Lazarus · Plutchik …</text>
-        <rect x="35" y="430" width="190" height="80" rx="12" fill="#d97706"/><text x="130" y="458" style="fill:#fff" font-weight="700">Neuroscience</text><text x="130" y="477" style="fill:#fff">Amygdala · HPA axis</text><text x="130" y="494" style="fill:#fff">Serotonin · DA · NE · GABA</text>
-        <rect x="535" y="430" width="190" height="80" rx="12" fill="#2563eb"/><text x="630" y="458" style="fill:#fff" font-weight="700">Disorders</text><text x="630" y="477" style="fill:#fff">Yerkes–Dodson · 5 categories</text><text x="630" y="494" style="fill:#fff">Quantitative / Qualitative</text>
+        <rect x="35" y="50" width="190" height="80" rx="12" fill="#0d9488"/><text x="130" y="78" style="fill:#fffdf8" font-weight="700">Definition</text><text x="130" y="97" style="fill:#fffdf8">Feeling · Mood · Affect</text><text x="130" y="114" style="fill:#fffdf8">5 functions</text>
+        <rect x="285" y="20" width="190" height="70" rx="12" fill="#7a4a2c"/><text x="380" y="46" style="fill:#fffdf8" font-weight="700">Classification</text><text x="380" y="65" style="fill:#fffdf8">Source · Response</text><text x="380" y="80" style="fill:#fffdf8">Primary / secondary / tertiary</text>
+        <rect x="535" y="50" width="190" height="80" rx="12" fill="#dc2626"/><text x="630" y="78" style="fill:#fffdf8" font-weight="700">11 Theories</text><text x="630" y="97" style="fill:#fffdf8">James-Lange · Cannon-Bard</text><text x="630" y="114" style="fill:#fffdf8">Lazarus · Plutchik …</text>
+        <rect x="35" y="430" width="190" height="80" rx="12" fill="#d97706"/><text x="130" y="458" style="fill:#fffdf8" font-weight="700">Neuroscience</text><text x="130" y="477" style="fill:#fffdf8">Amygdala · HPA axis</text><text x="130" y="494" style="fill:#fffdf8">Serotonin · DA · NE · GABA</text>
+        <rect x="535" y="430" width="190" height="80" rx="12" fill="#4a5d23"/><text x="630" y="458" style="fill:#fffdf8" font-weight="700">Disorders</text><text x="630" y="477" style="fill:#fffdf8">Yerkes–Dodson · 5 categories</text><text x="630" y="494" style="fill:#fffdf8">Quantitative / Qualitative</text>
       </g>
     </svg>
   </div>
@@ -933,11 +928,11 @@ var F=[
     function pt(R,a){return (cx+R*Math.cos(a)).toFixed(1)+' '+(cy+R*Math.sin(a)).toFixed(1);}
     for(var i=0;i<8;i++){
       var a0=(i*45-112.5)*Math.PI/180,a1=((i+1)*45-112.5)*Math.PI/180,am=(a0+a1)/2;
-      h+='<path d="M'+pt(ri,a0)+' L'+pt(r,a0)+' A'+r+' '+r+' 0 0 1 '+pt(r,a1)+' L'+pt(ri,a1)+' A'+ri+' '+ri+' 0 0 0 '+pt(ri,a0)+' Z" fill="'+cols[i]+'" opacity=".85" stroke="#fff" stroke-width="2"/>';
+      h+='<path d="M'+pt(ri,a0)+' L'+pt(r,a0)+' A'+r+' '+r+' 0 0 1 '+pt(r,a1)+' L'+pt(ri,a1)+' A'+ri+' '+ri+' 0 0 0 '+pt(ri,a0)+' Z" fill="'+cols[i]+'" opacity=".85" stroke="#fffdf8" stroke-width="2"/>';
       var tx=cx+(r*0.66)*Math.cos(am),ty=cy+(r*0.66)*Math.sin(am);
       h+='<text x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="700" style="fill:#111">'+names[i]+'</text>';
     }
-    h+='<circle cx="200" cy="200" r="'+ri+'" fill="#7c3aed"/><text x="200" y="198" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">8 primary</text><text x="200" y="214" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fff">emotions</text></svg>';
+    h+='<circle cx="200" cy="200" r="'+ri+'" fill="#7a4a2c"/><text x="200" y="198" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fffdf8">8 primary</text><text x="200" y="214" text-anchor="middle" font-size="12" font-weight="700" style="fill:#fffdf8">emotions</text></svg>';
     box.innerHTML=h;
   })();
 })();
