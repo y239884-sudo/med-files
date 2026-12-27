@@ -5,12 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Psychology of Motivation - Yahya Ali</title>
 <style>
-:root{
-  --bg:#f4f7fb; --card:#ffffff; --text:#1d2433; --muted:#5b667a; --border:#e1e7f0;
-  --teal:#0f9d8f; --purple:#7c4dff; --red:#e5484d; --amber:#f5a623; --blue:#2f7df6;
-  --teal-bg:#e3f6f4; --purple-bg:#efe9ff; --red-bg:#fde8e9; --amber-bg:#fff3da; --blue-bg:#e4efff;
-  --shadow:0 4px 18px rgba(30,50,90,.08);
-}
+:root{--bg:#faf6ee;--card:#fffdf8;--text:#1d2433;--muted:#5b667a;--border:#e1e7f0;--teal:#0f9d8f;--purple:#7c4dff;--red:#e5484d;--amber:#f5a623;--blue:#2f7df6;--teal-bg:#e3f6f4;--purple-bg:#efe9ff;--red-bg:#fde8e9;--amber-bg:#fff3da;--blue-bg:#e4efff;--shadow:0 4px 18px rgba(30,50,90,.08)}
 :root[data-theme="dark"]{
   --bg:#0f1420; --card:#171e2e; --text:#e8edf7; --muted:#9aa6bd; --border:#27314a;
   --teal-bg:#10312f; --purple-bg:#2a2248; --red-bg:#3a1e22; --amber-bg:#3a2e14; --blue-bg:#152a4a;
@@ -22,7 +17,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-appl
 #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:100;background:linear-gradient(90deg,var(--teal),var(--blue),var(--purple),var(--red),var(--amber));transition:width .1s}
 
 /* Hero */
-.hero{background:linear-gradient(135deg,#0f9d8f 0%,#2f7df6 35%,#7c4dff 65%,#e5484d 100%);color:#fff;padding:54px 20px 40px;text-align:center;position:relative;overflow:hidden}
+.hero{background:linear-gradient(135deg,#0f9d8f 0%,#2f7df6 35%,#7c4dff 65%,#e5484d 100%);color:#fffdf8;padding:54px 20px 40px;text-align:center;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(255,255,255,.18),transparent 45%);pointer-events:none}
 .hero .icon{font-size:76px;animation:float 3.5s ease-in-out infinite;display:block}
 @keyframes float{50%{transform:translateY(-8px)}}
@@ -31,7 +26,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-appl
 .badge-big{display:inline-block;background:#ffd23f;color:#3a2a00;font-weight:800;font-size:clamp(18px,4.6vw,26px);padding:10px 26px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);margin:6px 0 16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px auto 20px;max-width:760px}
 .chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);padding:5px 13px;border-radius:999px;font-size:14px;backdrop-filter:blur(3px)}
-.btn{background:#fff;color:#2a2f8f;border:0;padding:12px 28px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .15s}
+.btn{background:#fffdf8;color:#2a2f8f;border:0;padding:12px 28px;border-radius:999px;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 
 /* Tabs */
@@ -39,7 +34,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-appl
 .tabs{flex:1;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .tab{flex:0 0 auto;border:1px solid var(--border);background:var(--bg);color:var(--text);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap;transition:.2s}
 .tab.done{border-color:var(--teal)}
-.tab.active{background:linear-gradient(90deg,var(--teal),var(--blue));color:#fff;border-color:transparent}
+.tab.active{background:linear-gradient(90deg,var(--teal),var(--blue));color:#fffdf8;border-color:transparent}
 .themebtn{flex:0 0 auto;margin:0 10px;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:15px}
 
 main{max-width:900px;margin:0 auto;padding:18px 14px 90px}
@@ -80,7 +75,7 @@ ul{padding-inline-start:22px;margin:6px 0} li{margin:4px 0}
 
 /* Pyramid */
 .pyr{display:flex;flex-direction:column;align-items:center;gap:4px;margin:14px 0}
-.lvl{color:#fff;text-align:center;padding:10px 8px;border-radius:8px;font-weight:700;font-size:14px}
+.lvl{color:#fffdf8;text-align:center;padding:10px 8px;border-radius:8px;font-weight:700;font-size:14px}
 .l6{width:34%;background:#7c4dff}.l5{width:46%;background:#2f7df6}.l4{width:58%;background:#0f9d8f}.l3{width:70%;background:#d98a00}.l2{width:82%;background:#e5742d}.l1{width:94%;background:#e5484d}
 .lvl small{display:block;font-weight:400;opacity:.92;font-size:12px}
 @media(max-width:560px){.l6{width:50%}.l5{width:60%}.l4{width:70%}.l3{width:80%}.l2{width:90%}.l1{width:100%}}
@@ -97,7 +92,7 @@ ul{padding-inline-start:22px;margin:6px 0} li{margin:4px 0}
 footer{text-align:center;padding:26px 14px 90px;color:var(--muted);border-top:1px solid var(--border)}
 footer .by{font-size:22px;font-weight:800;color:var(--purple)}
 .navbtns{display:flex;justify-content:space-between;gap:10px;margin:22px 0}
-.navbtns button{background:linear-gradient(90deg,var(--teal),var(--blue));color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer}
+.navbtns button{background:linear-gradient(90deg,var(--teal),var(--blue));color:#fffdf8;border:0;border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer}
 .navbtns button[disabled]{opacity:.35;cursor:default}
 .signature{position:fixed;right:10px;bottom:10px;z-index:95;background:#ffd23f;color:#3a2a00;font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
 
@@ -112,7 +107,7 @@ footer .by{font-size:22px;font-weight:800;color:var(--purple)}
 @media print{
   .tabbar,.hero .btn,.navbtns,#progress,.score{display:none!important}
   .sec{display:block!important;page-break-inside:avoid}
-  body{background:#fff}
+  body{background:#fffdf8}
   .signature{position:fixed;right:8px;bottom:8px}
 }
 </style>
@@ -138,8 +133,8 @@ footer .by{font-size:22px;font-weight:800;color:var(--purple)}
 }
 
 /* tabfill: on a tablet the page fills the screen instead of ending in a white band */
-html{background:var(--bg,#f3f6fb)}
-body{min-height:100dvh;background:var(--bg,#f3f6fb)}
+html{background:var(--bg,#faf6ee)}
+body{min-height:100dvh;background:var(--bg,#faf6ee)}
 @media screen and (min-width:560px){
   main{max-width:1180px;margin-left:auto;margin-right:auto}
   .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
@@ -487,7 +482,7 @@ body{min-height:100dvh;background:var(--bg,#f3f6fb)}
   <div class="slides">Questions are based only on the lecture text.</div>
   <div id="quiz"></div>
   <div class="score" id="score">Score: 0 / 0</div>
-  <button class="btn" style="margin-top:12px;background:linear-gradient(90deg,var(--teal),var(--blue));color:#fff" id="resetQuiz">Reset quiz</button>
+  <button class="btn" style="margin-top:12px;background:linear-gradient(90deg,var(--teal),var(--blue));color:#fffdf8" id="resetQuiz">Reset quiz</button>
 </section>
 
 <!-- 8 CHEAT SHEET -->
