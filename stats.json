@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-27T15:29:28+02:00",
- "today": 63,
- "week": 151,
- "total": 627,
+ "updated": "2026-12-27T17:50:47+02:00",
+ "today": 67,
+ "week": 155,
+ "total": 631,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 49
+   "count": 51
   },
   {
    "name": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
-   "count": 17
+   "count": 18
   },
   {
    "name": "CVS Physiology Complete Revision.html",
    "count": 11
   },
   {
-   "name": "CVS Anatomy Past Exams",
-   "count": 8
+   "name": "CVS Physiology",
+   "count": 9
   },
   {
-   "name": "CVS Physiology",
+   "name": "CVS Anatomy Past Exams",
    "count": 8
   },
   {
@@ -38,9 +38,9 @@
   }
  ],
  "visitors": {
-  "today": 17,
-  "week": 54,
-  "total": 242,
-  "updated": "2026-12-27T15:29:28+02:00"
+  "today": 19,
+  "week": 56,
+  "total": 244,
+  "updated": "2026-12-27T17:50:47+02:00"
  }
 }
