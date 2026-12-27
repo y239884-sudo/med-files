@@ -416,6 +416,15 @@
         "Explanation",
         "MCQ"
        ]
+      },
+      {
+       "file": "CVS_Micro_Summary.pdf",
+       "title": "كل ما تحتاجه في ميكرو CVS في 4 ورقات",
+       "desc": "كل ما تحتاجه في ميكرو CVS في 4 ورقات",
+       "icon": "pdf",
+       "dept": "Microbiology",
+       "type": "pdf",
+       "color": "#2e6f66"
       }
      ]
     },
