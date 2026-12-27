@@ -1,28 +1,28 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thinking · Yahya Ali</title>
 <style>
-:root{--bg:#faf6ee;--c:#fffdf8;--t:#4a5d23}.dark svg text{filter:brightness(1.8)}.dark{--bg:#2c2519;--c:#1d2739;--t:#eef2ff}
+:root{--bg:#f3f6fb;--c:#fff;--t:#172033}.dark svg text{filter:brightness(1.8)}.dark{--bg:#111827;--c:#1d2739;--t:#eef2ff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
 header{position:sticky;top:0;z-index:5;background:var(--c);padding:6px;box-shadow:0 2px 8px #0002}
 nav,.bar,.map{display:flex;gap:6px;overflow-x:auto}nav button{white-space:nowrap}
 button,input{font:inherit;border:1px solid #8886;border-radius:8px;background:var(--c);color:var(--t);padding:4px 10px}input{min-width:90px;flex:1}
-#pg{height:4px;background:#7a4a2c}main{max-width:900px;margin:auto;padding:12px 12px 100px}
-h2{background:var(--k);color:#fffdf8;padding:10px 14px;border-radius:10px}
+#pg{height:4px;background:#7c3aed}main{max-width:900px;margin:auto;padding:12px 12px 100px}
+h2{background:var(--k);color:#fff;padding:10px 14px;border-radius:10px}
 .card,.box,.q{background:var(--c);border-radius:10px;padding:10px 14px;margin:10px 0;border-top:4px solid var(--k);break-inside:avoid}
 .ar{direction:rtl;text-align:right;font-size:1.1em;line-height:2}.map{display:block;direction:ltr}svg{display:block;fill:var(--t);font-size:13px}
-.hero{background:linear-gradient(135deg,#4c1d95,#4a5d23);color:#fffdf8;padding:28px 18px;border-radius:16px}.badge{background:#fde047;color:#111;padding:6px 14px;border-radius:20px;font-weight:700;display:inline-block}
-.q button{display:block;width:100%;text-align:left;margin:4px 0}.q .ok{background:#15803d!important;color:#fffdf8}.q .no{background:#b91c1c!important;color:#fffdf8}
+.hero{background:linear-gradient(135deg,#4c1d95,#0e7490);color:#fff;padding:28px 18px;border-radius:16px}.badge{background:#fde047;color:#111;padding:6px 14px;border-radius:20px;font-weight:700;display:inline-block}
+.q button{display:block;width:100%;text-align:left;margin:4px 0}.q .ok{background:#15803d!important;color:#fff}.q .no{background:#b91c1c!important;color:#fff}
 .recall li{filter:blur(5px);cursor:pointer}.recall li.s{filter:none}
 .mark{position:fixed;left:8px;bottom:8px;font-size:12px;opacity:.7}.fl{position:fixed;right:10px;bottom:10px;display:flex;gap:6px}
 section{animation:f .3s}@keyframes f{from{opacity:0}}.js section{display:none}.js section.on,.js.find section{display:block}[hidden]{display:none!important}
-nav button{background:var(--tc);color:#fffdf8;border:0;border-radius:20px;padding:6px 14px;opacity:.75}
+nav button{background:var(--tc);color:#fff;border:0;border-radius:20px;padding:6px 14px;opacity:.75}
 nav button.act{opacity:1;box-shadow:inset 0 -4px 0 #fde047}
 .card{background:linear-gradient(var(--s,transparent),var(--s,transparent)),var(--c);border-inline-start:5px solid var(--k)}
 .card h3,.card summary{color:var(--t);border-bottom:2px solid var(--k)}
 .en,.eg,.mm,.jk,.wr{border:2px solid var(--b);border-top-width:6px;background:linear-gradient(var(--f),var(--f)),var(--c)}
-.en{--b:#4a5d23;--f:#2563eb1c}.eg{--b:#ea580c;--f:#ea580c1c}.mm{--b:#9333ea;--f:#9333ea1c}.jk{--b:#db2777;--f:#db27771c}.wr{--b:#ca8a04;--f:#eab30830}
+.en{--b:#2563eb;--f:#2563eb1c}.eg{--b:#ea580c;--f:#ea580c1c}.mm{--b:#9333ea;--f:#9333ea1c}.jk{--b:#db2777;--f:#db27771c}.wr{--b:#ca8a04;--f:#eab30830}
 body{background:linear-gradient(160deg,#ede9fe,#e0f2fe,#fef3c7) fixed}html.dark body{background:var(--bg)}
 .card,.q,.box{border:2px solid var(--k,#6d28d9);border-top-width:6px;background:linear-gradient(var(--s,#6d28d924),var(--s,#6d28d924)),var(--c)}
-.card>h3,.card>summary,.q>summary,.box>b:first-child{display:block;background:var(--k,#6d28d9);color:#fffdf8;border:0;border-radius:8px;padding:6px 12px;margin:0 0 8px}
+.card>h3,.card>summary,.q>summary,.box>b:first-child{display:block;background:var(--k,#6d28d9);color:#fff;border:0;border-radius:8px;padding:6px 12px;margin:0 0 8px}
 .en,.eg,.mm,.jk,.wr{border-color:var(--b);background:linear-gradient(var(--f),var(--f)),var(--c)}
 .en{--f:#2563eb33}.eg{--f:#ea580c33}.mm{--f:#9333ea33}.jk{--f:#db277733}.wr{--f:#eab30859}.ex2{--b:#0d9488;--f:#0d948838}
 .en>b:first-child,.eg>b:first-child,.mm>b:first-child{background:var(--b)}
@@ -48,8 +48,8 @@ body{background:linear-gradient(160deg,#ede9fe,#e0f2fe,#fef3c7) fixed}html.dark 
 }
 
 /* tabfill: on a tablet the page fills the screen instead of ending in a white band */
-html{background:var(--bg,#faf6ee)}
-body{min-height:100dvh;background:var(--bg,#faf6ee)}
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 @media screen and (min-width:560px){
   main{max-width:1180px;margin-left:auto;margin-right:auto}
   .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
@@ -83,18 +83,18 @@ var S=[
 [["Prof. Mohammed Elmahdi · الخريطة الأصلية",["التفكير","الإدراك","الوعي","الانتباه","الوجدان","الذاكرة","السلوك","كلام","حركة"]],
 ["Definition",["It is the process of internal mental imagination and processing of thoughts without pronouncing them out.","Or: It is the ability to mentally represent objects and events (mental image), i.e. concept formation."]],
 ["Concepts",["Thinking depends on the concepts that accumulate throughout our life experiences where we learn the characteristics and names of objects, and events, which are stored in the memory in order to be used in relevant situations."]]]],
-["Phases of concept formation","#4a5d23","A child first lumps things together, then tells them apart, then grasps what they share.","الطفل في الأول أي حاجة بأربع رجلين عنده كلب. بعدين يفرّق بين الكلب والقطة والحصان. بعدين يفهم إنهم كلهم حيوانات أليفة.","الترتيب: عمّم، فرّق، جرّد.","G → D → A","العيل شاف حصان وقال هاو هاو.. ده لسه في مرحلة التعميم 😂",
+["Phases of concept formation","#0e7490","A child first lumps things together, then tells them apart, then grasps what they share.","الطفل في الأول أي حاجة بأربع رجلين عنده كلب. بعدين يفرّق بين الكلب والقطة والحصان. بعدين يفهم إنهم كلهم حيوانات أليفة.","الترتيب: عمّم، فرّق، جرّد.","G → D → A","العيل شاف حصان وقال هاو هاو.. ده لسه في مرحلة التعميم 😂",
 [["1- Generalization",["It occurs usually during the first three years of life, e.g. children may perceive all four legged animals as dogs."]],
 ["2- Differentiation",["The individual is able to make distinction between different items , e.g. children begin to differentiate between dogs, cats, horses, etc."]],
 ["3- Abstraction",["it is the ability to grasp the essentials of a whole, and the common properties between items belonging to the same group, e.g. children later grasp the fact that they are all pets."]]]],
-["Brain networks & neurochemistry","#a8642f","The prefrontal cortex runs executive control. Other regions and neurotransmitters support and modulate it.","الـ prefrontal cortex هو المدير: فاكر الهدف ومتحكم في التصرف. وباقي المناطق موظفين معاه، والـ neurotransmitters بتظبط الأداء، بس مفيش واحد منهم مسؤول عن فكرة بعينها.","ظهر يخطط، وبطن يقيّم.","DLPFC = plan\nVMPFC = value","الـ DLPFC بيخطط للمذاكرة، والـ VMPFC شايف إن النوم قيمته أعلى 😂",
+["Brain networks & neurochemistry","#b45309","The prefrontal cortex runs executive control. Other regions and neurotransmitters support and modulate it.","الـ prefrontal cortex هو المدير: فاكر الهدف ومتحكم في التصرف. وباقي المناطق موظفين معاه، والـ neurotransmitters بتظبط الأداء، بس مفيش واحد منهم مسؤول عن فكرة بعينها.","ظهر يخطط، وبطن يقيّم.","DLPFC = plan\nVMPFC = value","الـ DLPFC بيخطط للمذاكرة، والـ VMPFC شايف إن النوم قيمته أعلى 😂",
 [["Prefrontal cortex",["Executive control: keeping goals in mind and regulating action."]],
 ["DLPFC",["Working memory","Planning","Cognitive flexibility","Dorsolateral prefrontal cortex: working memory, planning and cognitive flexibility."]],
 ["VMPFC / OFC",["Value and reward","Social-emotional decisions","Ventromedial/orbitofrontal regions: value, reward and social-emotional decisions."]],
 ["PFC NETWORKS",["Goal maintenance","Inhibitory control","Avoid treating these functions as isolated modules."]],
 ["Other key networks",["Attention • memory • language • salience","Parietal regions contribute attention and spatial integration","temporal regions support semantic knowledge and memory","anterior cingulate helps monitor conflict and errors","hippocampal systems support episodic memory."]],
 ["Neurochemistry of cognition",["Neurotransmitters modulate cognitive performance — they do not map one-to-one onto a single thought.","Dopamine: motivation, reward learning and flexibility.","Acetylcholine: attention and memory.","Noradrenaline: arousal and signal detection.","Glutamate/GABA: excitation-inhibition balance and plasticity.","Serotonin influences mood and aspects of cognitive control."]]]],
-["Types of thinking & controlled sequence","#a63a2f","Imaginative thinking drifts freely. Controlled thinking has a goal and moves through four stages.","السرحان وأحلام اليقظة تفكير من غير سايق ومبيتعبش. إنما حل المشكلة ليه بداية ونهاية: تفهمها، تجمع معلومات، تحل، تقيّم. زي تصليح عربية عطلانة.","أربع مراحل: حضّر، اجمع، حل، قيّم.","P → I → S → E","أحلام اليقظة مجانية: لا تركيز ولا تعب.. عشان كده الكل مشترك فيها 😂",
+["Types of thinking & controlled sequence","#be123c","Imaginative thinking drifts freely. Controlled thinking has a goal and moves through four stages.","السرحان وأحلام اليقظة تفكير من غير سايق ومبيتعبش. إنما حل المشكلة ليه بداية ونهاية: تفهمها، تجمع معلومات، تحل، تقيّم. زي تصليح عربية عطلانة.","أربع مراحل: حضّر، اجمع، حل، قيّم.","P → I → S → E","أحلام اليقظة مجانية: لا تركيز ولا تعب.. عشان كده الكل مشترك فيها 😂",
 [["Why is thinking important ?",[]],["Types of Thinking",["Immaginative (Autistic ) Thinking","Controled Thinking"]],
 ["Imaginative (autistic) thinking",["It is uncontrolled.","Sometimes unrealistic.","Not goal directed.","Does not need attention.","Does not cause mental exhaustion.","Examples: Day dreams , Imaginative play in children."]],
 ["Controlled thinking",["It is controlled (has a starting point and an end).","Goal directed.","Could be either imaginative(creative) or logic.","Examples: All forms of creation as in story writing, poems, and various forms of arts.","In scientific innovations.","Problem solving."]],
@@ -110,7 +110,7 @@ var S=[
 ["4- Finding analogue: التناظر",["find a problem analogous to your problem and solve that."]],
 ["Obstacles for effective problem solving",["Indefinite and ambiguous goal","Insufficient and irrelevant information","Use of incorrect strategies.","Some defects in the mental set as: Inattention, lack of motivation, lack of persistence, Failure of memory, Emotional factors."]],
 ["Thinking together (Brain storming)",[]]]],
-["Psychopathology of thought","#4a5d23","Assess thought form, content and possession separately.","اسأل تلات أسئلة: الكلام ماشي إزاي (form)؟ بيقول إيه (content)؟ وحاسس إن أفكاره ملكه ولا لأ (possession)؟","التقييم: شكل، محتوى، ملكية.","F C P","سألته الساعة كام، حكالك تاريخ الساعة من أيام الفراعنة وفي الآخر قالها: circumstantiality 😂",
+["Psychopathology of thought","#1d4ed8","Assess thought form, content and possession separately.","اسأل تلات أسئلة: الكلام ماشي إزاي (form)؟ بيقول إيه (content)؟ وحاسس إن أفكاره ملكه ولا لأ (possession)؟","التقييم: شكل، محتوى، ملكية.","F C P","سألته الساعة كام، حكالك تاريخ الساعة من أيام الفراعنة وفي الآخر قالها: circumstantiality 😂",
 [["Psychopathology: assess the thought",["Separate form, content and possession/ownership.","FORM: Organization and flow","CONTENT: Beliefs and preoccupations","POSSESSION: Ownership / control"]],
 ["Disorders of thought form",["How does the thought flow and connect?","FLIGHT OF IDEAS: Rapid shifts; links remain understandable","LOOSENING: Weak logical connections","TANGENTIALITY: Does not return to the question","CIRCUMSTANTIALITY: Excessive detail; reaches the point"]],
 ["More thought-form abnormalities",["Observe speech carefully and in context.","BLOCKING: Abrupt interruption","PERSEVERATION: Inappropriate repetition","NEOLOGISM: Idiosyncratic new word","INCOHERENCE: Speech difficult to follow"]],
@@ -180,7 +180,7 @@ var secs=d.getElementsByTagName("section");
 S.forEach(function(x,i){secs[i+1].firstChild.style.setProperty("--s",x[1]+"14")});
 [].forEach.call(d.querySelectorAll(".box"),function(b){var t=b.textContent,c=t.indexOf("Simple English")==0?"en":t.indexOf("بالمصري")==0?"eg":t.indexOf("🧠")==0?"mm":t.indexOf("😂")>-1?"jk":t.indexOf("⚠")==0?"wr":"";if(c)b.classList.add(c)});
 $("nav").innerHTML=names.map(function(n,i){return'<button data-t="'+i+'">'+n+'</button>'}).join("");
-var TC=["#334155"].concat(S.map(function(x){return x[1]}),["#a16207","#4a5d23","#9d174d","#4338ca"]);
+var TC=["#334155"].concat(S.map(function(x){return x[1]}),["#a16207","#0f766e","#9d174d","#4338ca"]);
 [].forEach.call($("nav").children,function(b,j){b.style.setProperty("--tc",TC[j])});
 function show(i){cur=Math.max(0,Math.min(names.length-1,i));[].forEach.call(secs,function(s,j){s.className=j==cur?"on":""});$("pg").style.width=(cur+1)/names.length*100+"%";[].forEach.call($("nav").children,function(b,j){b.classList.toggle("act",j==cur)});window.scrollTo(0,0)}
 function mem(){var n=0;S.forEach(function(s,i){var v=store("m"+i)=="1";if(v)n++;d.querySelector('[data-s="'+i+'"]').checked=v;$("nav").children[i+1].textContent=(v?"✓ ":"")+s[0]});$("mem").textContent="Memorized "+n+" / "+S.length}
@@ -202,7 +202,7 @@ $("pr").onclick=function(){window.print()};
 window.onbeforeprint=function(){[].forEach.call(d.querySelectorAll("details"),function(x){x.open=true});[].forEach.call(d.querySelectorAll(".ex"),function(x){x.hidden=false})};
 $("res").onclick=function(){var p=Math.round(score/Q.length*100);$("rm").textContent=score+" / "+Q.length+" = "+p+"% · "+(p>=80?"ممتاز يا بطل":"كمّل، إنت قربت")};
 $("rs").onclick=function(){ans=score=0;[].forEach.call(d.querySelectorAll("div.q"),function(q){q.done=0;q.lastChild.hidden=true;var u=q.querySelector(".you");if(u)u.parentNode.removeChild(u);[].forEach.call(q.getElementsByTagName("button"),function(b){b.className=""})});$("rm").textContent="";sc()};
-var PL=["#6d28d9","#4a5d23","#a8642f","#a63a2f","#15803d","#4a5d23"];
+var PL=["#6d28d9","#0e7490","#b45309","#be123c","#15803d","#1d4ed8"];
 function paint(el,c){el.style.setProperty("--k",c);el.style.setProperty("--s",c+"26")}
 [].forEach.call(secs,function(sec,i){var own=i>0&&i<=S.length?S[i-1][1]:null;
 [].forEach.call(sec.querySelectorAll(".card,.q,.box,li"),function(el,j){paint(el,own||PL[j%6])});
