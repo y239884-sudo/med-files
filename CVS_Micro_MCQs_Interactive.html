@@ -29,8 +29,9 @@ a{color:inherit}
 #progress{height:4px;background:linear-gradient(90deg,var(--teal),var(--purple),var(--red),var(--amber));width:0%}
 .bar-row{display:flex;align-items:center;gap:8px;padding:7px 10px}
 #nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
-#nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--text);cursor:pointer;border:1px solid transparent}
-#nav a.active{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+#nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:7px 14px;border-radius:999px;background:var(--cbg,var(--bg2));color:var(--c,var(--text));cursor:pointer;border:1px solid transparent;font-weight:600;letter-spacing:.1px;transition:transform .12s,box-shadow .12s,filter .12s}
+#nav a:hover{filter:brightness(.97);transform:translateY(-1px)}
+#nav a.active{background:var(--c,var(--teal));color:#fff;border-color:var(--c,var(--teal));font-weight:700;box-shadow:0 3px 10px rgba(15,23,42,.18)}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:14px}
 .btn:hover{filter:brightness(.97)}
 .btn.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -138,6 +139,7 @@ footer b{color:var(--text)}
 @media (min-width:760px){#nav{flex-wrap:wrap;overflow:visible}}
 @media (max-width:600px){body{font-size:16px}main{padding:16px 14px 90px}.card{padding:18px 16px;border-radius:14px}#search{width:92px}}
 @media print{.js main > section{display:block!important}#topbar,#floatnav{display:none!important}.card,.q{break-inside:avoid}}
+.byline a,footer a{color:inherit;text-decoration:none}
 </style>
 
 <style>
@@ -171,7 +173,7 @@ html.searching .q.hidden{display:none!important}
   <div class="chips">
     <span class="chip">108 MCQs</span><span class="chip">5 topics</span><span class="chip">Answers marked</span><span class="chip">Score</span><span class="chip">Wrong questions tab</span><span class="chip">Search</span><span class="chip">Dark mode</span><span class="chip">Print</span>
   </div>
-  <div class="byline">Prepared by <span>Yahya Ali</span></div>
+  <div class="byline">Prepared by <a href="https://t.me/JustYahya" target="_blank" rel="noopener"><span>Yahya Ali</span></a></div>
   </header>
 
 <main id="main">
@@ -223,7 +225,7 @@ html.searching .q.hidden{display:none!important}
 </section>
 </main>
 
-<footer>Prepared by <b>Yahya Ali</b> · CVS microbiology MCQ bank · answers as marked in the source</footer>
+<footer>Prepared by <a href="https://t.me/JustYahya" target="_blank" rel="noopener"><b>Yahya Ali</b></a> · CVS microbiology MCQ bank · answers as marked in the source</footer>
 
 <div id="floatnav"><button class="btn" id="prev">Prev</button><button class="btn" id="next">Next</button></div>
 
@@ -300,8 +302,12 @@ var DATA=[{"n":1,"s":0,"q":"Rheumatic fever usually follows an infection with:",
   var nav=$('#nav');
   secs.forEach(function(s,i){
     var a=document.createElement('a');
+    var PAL=[['--blue', '--blue-bg'], ['--teal', '--teal-bg'], ['--green', '--teal-bg'], ['--amber', '--amber-bg'], ['--purple', '--purple-bg'], ['--red', '--red-bg']];
     a.setAttribute('role','button'); a.setAttribute('tabindex','0');
     a.textContent=s.getAttribute('data-title')||s.id;
+    var pal=PAL[i%PAL.length];
+    a.style.setProperty('--c','var('+pal[0]+')');
+    a.style.setProperty('--cbg','var('+pal[1]+')');
     a.addEventListener('click',function(){show(i);});
     a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);}});
     nav.appendChild(a);
