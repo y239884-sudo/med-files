@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Psychology of Personality – Interactive Lecture</title>
 <style>
-:root{--bg:#faf6ee;--bg2:#e8eef7;--card:#fffdf8;--text:#1e293b;--muted:#64748b;--line:#e2e8f0;--teal:#0d9488;--purple:#7a4a2c;--red:#dc2626;--amber:#d97706;--blue:#4a5d23;--green:#16a34a;--teal-bg:#ccfbf1;--purple-bg:#ede9fe;--red-bg:#fee2e2;--amber-bg:#fef3c7;--blue-bg:#dbeafe;--shadow:0 4px 18px rgba(57,71,26,.08)}
+:root{
+  --bg:#f4f7fb; --bg2:#e8eef7; --card:#ffffff; --text:#1e293b; --muted:#64748b; --line:#e2e8f0;
+  --teal:#0d9488; --purple:#7c3aed; --red:#dc2626; --amber:#d97706; --blue:#2563eb; --green:#16a34a;
+  --teal-bg:#ccfbf1; --purple-bg:#ede9fe; --red-bg:#fee2e2; --amber-bg:#fef3c7; --blue-bg:#dbeafe;
+  --shadow:0 4px 18px rgba(30,41,59,.08);
+}
 :root[data-theme="dark"]{
   --bg:#0b1220; --bg2:#111a2e; --card:#16213a; --text:#e5ecf6; --muted:#94a3b8; --line:#263552;
   --teal-bg:#0f3b3a; --purple-bg:#2a2150; --red-bg:#3f1d1d; --amber-bg:#3d2f10; --blue-bg:#14284d;
@@ -21,18 +26,18 @@ a{color:inherit}
 .bar-row{display:flex;align-items:center;gap:8px;padding:6px 10px}
 #nav{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:thin}
 #nav a{white-space:nowrap;text-decoration:none;font-size:13px;padding:6px 11px;border-radius:999px;background:var(--bg2);color:var(--text)}
-#nav a.active{background:var(--teal);color:#fffdf8}
+#nav a.active{background:var(--teal);color:#fff}
 .btn{border:0;background:var(--bg2);color:var(--text);padding:7px 11px;border-radius:10px;cursor:pointer;font-size:14px}
 .btn:hover{filter:brightness(.95)}
-.btn.primary{background:var(--teal);color:#fffdf8}
+.btn.primary{background:var(--teal);color:#fff}
 #search{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);width:130px;font-size:14px}
 /* hero */
-.hero{background:linear-gradient(135deg,#0d9488 0%,#7a4a2c 55%,#dc2626 100%);color:#fffdf8;padding:54px 20px 60px;text-align:center}
+.hero{background:linear-gradient(135deg,#0d9488 0%,#7c3aed 55%,#dc2626 100%);color:#fff;padding:54px 20px 60px;text-align:center}
 .hero h1{margin:0 0 10px;font-size:clamp(28px,6vw,48px)}
 .hero p{margin:0 auto;max-width:720px;opacity:.95;font-size:clamp(15px,2.5vw,19px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
 .chip{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:13px}
-.hero .btn{margin-top:22px;background:#fffdf8;color:#2c2519;font-weight:600}
+.hero .btn{margin-top:22px;background:#fff;color:#0f172a;font-weight:600}
 /* layout */
 main{max-width:1000px;margin:0 auto;padding:18px 14px 90px}
 section{margin:34px 0;animation:fade .6s ease both}
@@ -63,7 +68,7 @@ details{background:var(--bg2);border-radius:10px;padding:8px 12px;margin:8px 0}
 summary{cursor:pointer;font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:14.5px;margin:10px 0}
 .tw{overflow-x:auto;border-radius:10px;border:1px solid var(--line)}
-th{background:var(--teal);color:#fffdf8;text-align:left;padding:9px 10px}
+th{background:var(--teal);color:#fff;text-align:left;padding:9px 10px}
 td{padding:9px 10px;border-top:1px solid var(--line);vertical-align:top}
 tr:nth-child(even) td{background:var(--bg)}
 ul{padding-left:20px;margin:6px 0} li{margin:3px 0}
@@ -101,11 +106,11 @@ svg text{fill:var(--text);font-family:inherit}
 .fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .fc.flip .fc-in{transform:rotateY(180deg)}
 .fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-weight:600;font-size:14.5px}
-.fc-f{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fffdf8}
+.fc-f{background:linear-gradient(135deg,var(--teal),var(--purple));color:#fff}
 .fc-b{background:var(--amber-bg);color:var(--text);transform:rotateY(180deg);font-weight:500}
 /* floating nav */
 #floatnav{position:fixed;bottom:14px;right:14px;display:flex;gap:8px;z-index:60}
-#floatnav .btn{box-shadow:var(--shadow);background:var(--teal);color:#fffdf8;padding:10px 14px;font-weight:600}
+#floatnav .btn{box-shadow:var(--shadow);background:var(--teal);color:#fff;padding:10px 14px;font-weight:600}
 .hl{background:#fde047;color:#000;border-radius:3px}
 .hidden{display:none!important}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
@@ -125,7 +130,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
 }
 @media print{
   #topbar,#floatnav,.hero .btn,#scorebox,.no-print{display:none!important}
-  body{background:#fffdf8;color:#000}
+  body{background:#fff;color:#000}
   .hero{background:#0d9488!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px}
   .card,.q{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
   section{break-inside:auto;animation:none}
@@ -167,8 +172,8 @@ footer b{font-size:20px;color:var(--teal)}
 }
 
 /* tabfill: on a tablet the page fills the screen instead of ending in a white band */
-html{background:var(--bg,#faf6ee)}
-body{min-height:100dvh;background:var(--bg,#faf6ee)}
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 @media screen and (min-width:560px){
   main{max-width:1180px;margin-left:auto;margin-right:auto}
   .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
@@ -349,15 +354,15 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
     <h3>a) Topographic model: the mind has 3 levels</h3>
     <svg viewBox="0 0 520 300" role="img" aria-label="Iceberg model of the mind">
       <rect x="0" y="0" width="520" height="300" rx="14" fill="#bae6fd" opacity=".35"/>
-      <polygon points="260,20 330,95 190,95" fill="#e0f2fe" stroke="#4a5d23" stroke-width="2"/>
-      <rect x="0" y="95" width="520" height="205" fill="#4a5d23" opacity=".18"/>
-      <polygon points="190,95 330,95 350,150 170,150" fill="#7dd3fc" stroke="#4a5d23" stroke-width="2"/>
+      <polygon points="260,20 330,95 190,95" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+      <rect x="0" y="95" width="520" height="205" fill="#0369a1" opacity=".18"/>
+      <polygon points="190,95 330,95 350,150 170,150" fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/>
       <polygon points="170,150 350,150 420,270 100,270" fill="#6d28d9" opacity=".75" stroke="#4c1d95" stroke-width="2"/>
-      <line x1="0" y1="95" x2="520" y2="95" stroke="#4a5d23" stroke-dasharray="6 4"/>
+      <line x1="0" y1="95" x2="520" y2="95" stroke="#0369a1" stroke-dasharray="6 4"/>
       <text x="260" y="75" text-anchor="middle" font-weight="700" font-size="14">CONSCIOUS</text>
       <text x="260" y="128" text-anchor="middle" font-weight="700" font-size="14">PRECONSCIOUS</text>
-      <text x="260" y="205" text-anchor="middle" font-weight="700" font-size="15" style="fill:#fffdf8">UNCONSCIOUS</text>
-      <text x="260" y="228" text-anchor="middle" font-size="12" style="fill:#fffdf8">repressed &amp; disturbing memories</text>
+      <text x="260" y="205" text-anchor="middle" font-weight="700" font-size="15" style="fill:#fff">UNCONSCIOUS</text>
+      <text x="260" y="228" text-anchor="middle" font-size="12" style="fill:#fff">repressed &amp; disturbing memories</text>
       <text x="8" y="88" font-size="11">water line</text>
     </svg>
     <div class="tw"><table>
@@ -517,8 +522,8 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
 
     <h4>Congruence vs Incongruence</h4>
     <svg viewBox="0 0 560 210" role="img" aria-label="Congruence and incongruence diagram">
-      <g><circle cx="105" cy="100" r="62" fill="#0d9488" opacity=".55"/><circle cx="165" cy="100" r="62" fill="#7a4a2c" opacity=".55"/>
-      <text x="75" y="105" font-size="12" text-anchor="middle">Self</text><text x="195" y="105" font-size="12" text-anchor="middle">Ideal</text><text x="135" y="105" font-size="11" text-anchor="middle" style="fill:#fffdf8;font-weight:700">overlap</text>
+      <g><circle cx="105" cy="100" r="62" fill="#0d9488" opacity=".55"/><circle cx="165" cy="100" r="62" fill="#7c3aed" opacity=".55"/>
+      <text x="75" y="105" font-size="12" text-anchor="middle">Self</text><text x="195" y="105" font-size="12" text-anchor="middle">Ideal</text><text x="135" y="105" font-size="11" text-anchor="middle" style="fill:#fff;font-weight:700">overlap</text>
       <text x="135" y="190" font-size="13" text-anchor="middle" font-weight="700">Large overlap = Self actualization</text></g>
       <g><circle cx="400" cy="100" r="62" fill="#0d9488" opacity=".55"/><circle cx="500" cy="100" r="62" fill="#dc2626" opacity=".45"/>
       <text x="365" y="105" font-size="12" text-anchor="middle">Self</text><text x="535" y="105" font-size="12" text-anchor="middle">Ideal /Reality</text>
@@ -602,17 +607,17 @@ body{min-height:100dvh;background:var(--bg,#faf6ee)}
   <div class="card">
     <svg viewBox="0 0 760 560" role="img" aria-label="Mind map of personality">
       <g stroke-width="3" fill="none">
-        <path d="M380 280 L130 90" stroke="#0d9488"/><path d="M380 280 L380 70" stroke="#7a4a2c"/><path d="M380 280 L630 90" stroke="#dc2626"/>
-        <path d="M380 280 L110 360" stroke="#d97706"/><path d="M380 280 L650 360" stroke="#4a5d23"/><path d="M380 280 L380 500" stroke="#16a34a"/>
+        <path d="M380 280 L130 90" stroke="#0d9488"/><path d="M380 280 L380 70" stroke="#7c3aed"/><path d="M380 280 L630 90" stroke="#dc2626"/>
+        <path d="M380 280 L110 360" stroke="#d97706"/><path d="M380 280 L650 360" stroke="#2563eb"/><path d="M380 280 L380 500" stroke="#16a34a"/>
       </g>
-      <ellipse cx="380" cy="280" rx="78" ry="42" fill="#7a4a2c"/><text x="380" y="285" text-anchor="middle" font-weight="700" style="fill:#fffdf8" font-size="16">Personality</text>
+      <ellipse cx="380" cy="280" rx="78" ry="42" fill="#7c3aed"/><text x="380" y="285" text-anchor="middle" font-weight="700" style="fill:#fff" font-size="16">Personality</text>
       <g font-size="12" text-anchor="middle">
-        <rect x="45" y="55" width="170" height="70" rx="12" fill="#0d9488"/><text x="130" y="82" style="fill:#fffdf8" font-weight="700">Basics</text><text x="130" y="100" style="fill:#fffdf8">Temperament + Character</text><text x="130" y="116" style="fill:#fffdf8">Factors (bio, geo, prenatal, social)</text>
-        <rect x="295" y="25" width="170" height="60" rx="12" fill="#7a4a2c"/><text x="380" y="50" style="fill:#fffdf8" font-weight="700">Traits (Eysenck)</text><text x="380" y="68" style="fill:#fffdf8">E · N · P · Big Five</text>
-        <rect x="545" y="55" width="170" height="70" rx="12" fill="#dc2626"/><text x="630" y="82" style="fill:#fffdf8" font-weight="700">Psychoanalytic</text><text x="630" y="100" style="fill:#fffdf8">Topographic · Structural</text><text x="630" y="116" style="fill:#fffdf8">Instincts · 5 stages</text>
-        <rect x="25" y="325" width="170" height="70" rx="12" fill="#d97706"/><text x="110" y="352" style="fill:#fffdf8" font-weight="700">Biological</text><text x="110" y="372" style="fill:#fffdf8">Sheldon: body structure</text>
-        <rect x="565" y="325" width="170" height="70" rx="12" fill="#4a5d23"/><text x="650" y="352" style="fill:#fffdf8" font-weight="700">Behavioral</text><text x="650" y="372" style="fill:#fffdf8">Classical · Operant · Social</text>
-        <rect x="285" y="470" width="190" height="70" rx="12" fill="#16a34a"/><text x="380" y="497" style="fill:#fffdf8" font-weight="700">Humanistic + Cognitive</text><text x="380" y="517" style="fill:#fffdf8">Rogers · Maslow · Kelly</text>
+        <rect x="45" y="55" width="170" height="70" rx="12" fill="#0d9488"/><text x="130" y="82" style="fill:#fff" font-weight="700">Basics</text><text x="130" y="100" style="fill:#fff">Temperament + Character</text><text x="130" y="116" style="fill:#fff">Factors (bio, geo, prenatal, social)</text>
+        <rect x="295" y="25" width="170" height="60" rx="12" fill="#7c3aed"/><text x="380" y="50" style="fill:#fff" font-weight="700">Traits (Eysenck)</text><text x="380" y="68" style="fill:#fff">E · N · P · Big Five</text>
+        <rect x="545" y="55" width="170" height="70" rx="12" fill="#dc2626"/><text x="630" y="82" style="fill:#fff" font-weight="700">Psychoanalytic</text><text x="630" y="100" style="fill:#fff">Topographic · Structural</text><text x="630" y="116" style="fill:#fff">Instincts · 5 stages</text>
+        <rect x="25" y="325" width="170" height="70" rx="12" fill="#d97706"/><text x="110" y="352" style="fill:#fff" font-weight="700">Biological</text><text x="110" y="372" style="fill:#fff">Sheldon: body structure</text>
+        <rect x="565" y="325" width="170" height="70" rx="12" fill="#2563eb"/><text x="650" y="352" style="fill:#fff" font-weight="700">Behavioral</text><text x="650" y="372" style="fill:#fff">Classical · Operant · Social</text>
+        <rect x="285" y="470" width="190" height="70" rx="12" fill="#16a34a"/><text x="380" y="497" style="fill:#fff" font-weight="700">Humanistic + Cognitive</text><text x="380" y="517" style="fill:#fff">Rogers · Maslow · Kelly</text>
       </g>
     </svg>
   </div>
