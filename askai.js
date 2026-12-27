@@ -286,10 +286,10 @@
     /* page arrows: one at each screen edge, vertically centred, clear of the text */
     + '#pv,#nx,#prev,#next,button.nav{position:fixed!important;top:50%!important;bottom:auto!important;'
     + 'transform:translateY(-50%)!important;margin:0!important;z-index:45!important;'
-    + 'height:42px!important;min-width:42px!important;padding:0 13px!important;'
+    + 'height:30px!important;min-width:30px!important;padding:0 8px!important;'
     + 'display:inline-flex!important;align-items:center!important;justify-content:center!important;'
     + 'border-radius:99px!important;box-shadow:0 6px 18px rgba(10,42,38,.22)!important;'
-    + 'font-size:13px!important;line-height:1!important;white-space:nowrap!important}'
+    + 'font-size:11px!important;line-height:1!important;white-space:nowrap!important}'
     + '#pv,#prev{left:8px!important;right:auto!important}'
     + '#nx,#next{right:8px!important;left:auto!important}'
     + '.nb{position:relative!important;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}'
@@ -304,8 +304,8 @@
     /* phones: smaller edge handles, set low enough to clear the sticky chip/search bar */
     + '@media (max-width:900px){html.has-nav #pv,html.has-nav #nx,html.has-nav #prev,html.has-nav #next,html.has-nav button.nav{'
     + 'top:63%!important;left:auto!important;right:auto!important;'
-    + 'height:34px!important;min-height:34px!important;max-height:34px!important;min-width:34px!important;max-width:34px!important;width:34px!important;'
-    + 'padding:0!important;font-size:12px!important;border-radius:99px!important;opacity:.94!important}'
+    + 'height:26px!important;min-height:26px!important;max-height:26px!important;min-width:26px!important;max-width:26px!important;width:26px!important;'
+    + 'padding:0!important;font-size:10px!important;border-radius:99px!important;opacity:.94!important}'
     + 'html.has-nav #pv,html.has-nav #prev{left:4px!important;right:auto!important}'
     + 'html.has-nav #nx,html.has-nav #next{right:4px!important;left:auto!important}'
     + 'html.has-nav main,html.has-nav #m,html.has-nav #main{padding-left:44px!important;padding-right:44px!important}}'
