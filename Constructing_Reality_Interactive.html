@@ -1,20 +1,20 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Constructing Reality – Yahya Ali</title>
 <style>
-:root{--bg:#faf6ee;--cd:#fffdf8;--tx:#2c2519;--mu:#5b6877;--bd:#e6dcc8;--c:#fffdf8}
+:root{--bg:#f6f4ee;--cd:#fff;--tx:#1d2733;--mu:#5b6877;--bd:#d9d6cc;--c:#2b6cb0}
 html.dark{--bg:#10161d;--cd:#1a232d;--tx:#e8edf2;--mu:#9aa8b6;--bd:#2c3945}
 *{box-sizing:border-box}html,body{margin:0;overflow-x:hidden}body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,Segoe UI,Arial,sans-serif;padding-bottom:70px}
 #pb{position:fixed;top:0;left:0;height:3px;background:#f6c90e;width:0;z-index:30;transition:width .3s}
 #nav{position:sticky;top:3px;z-index:20;background:var(--cd);border-bottom:1px solid var(--bd);display:flex;gap:6px;overflow-x:auto;padding:8px;-webkit-overflow-scrolling:touch}
 #nav button,.btn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:18px;padding:6px 12px;white-space:nowrap;cursor:pointer;font:inherit;font-size:14px}
-#nav button.on{background:var(--c);color:#fffdf8;border-color:var(--c)}
+#nav button.on{background:var(--c);color:#fff;border-color:var(--c)}
 #tools{display:flex;gap:6px;padding:8px;flex-wrap:wrap}#tools input{flex:1;min-width:140px;padding:7px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--cd);color:var(--tx)}
-.hero{background:linear-gradient(135deg,#2b6cb0,#805ad5 55%,#e53e3e);color:#fffdf8;padding:28px 16px;border-radius:0 0 22px 22px;animation:f .6s}
+.hero{background:linear-gradient(135deg,#2b6cb0,#805ad5 55%,#e53e3e);color:#fff;padding:28px 16px;border-radius:0 0 22px 22px;animation:f .6s}
 .hero h1{margin:0 0 6px;font-size:clamp(24px,6vw,40px)}.chip{display:inline-block;background:#ffffff30;border-radius:14px;padding:2px 10px;margin:3px 3px 0 0;font-size:13px}
 .badge{display:inline-block;background:#f6c90e;color:#222;font-weight:800;font-size:18px;border-radius:10px;padding:6px 14px;margin:12px 0}
 @keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
 .sec{padding:10px 12px;max-width:980px;margin:0 auto;animation:f .35s}
 .js .sec{display:none}.js .sec.on{display:block}
-.sec>h2{background:var(--c);color:#fffdf8;margin:6px 0 10px;padding:10px 14px;border-radius:10px;font-size:20px}
+.sec>h2{background:var(--c);color:#fff;margin:6px 0 10px;padding:10px 14px;border-radius:10px;font-size:20px}
 .card{background:var(--cd);border:1px solid var(--bd);border-top:4px solid var(--c);border-radius:10px;padding:10px 14px;margin:10px 0;break-inside:avoid}
 .card h4{margin:0 0 6px;color:var(--c)}.card ul{margin:4px 0;padding-left:20px}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:5px 8px;text-align:left}tr:nth-child(even){background:#8881}
@@ -22,10 +22,10 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);paddi
 .box{border-radius:8px;padding:9px 12px;margin:10px 0;border-left:5px solid}.imp{background:#3182ce22;border-color:#3182ce}.ex{background:#38a16922;border-color:#38a169}.wr{background:#e53e3e22;border-color:#e53e3e}.jk{background:#ed893622;border-color:#ed8936;direction:rtl;text-align:right}
 .steps{display:flex;flex-direction:column;gap:2px}.st{background:var(--cd);border:1px solid var(--c);border-radius:8px;padding:6px 10px}.ar2{text-align:center;color:var(--c)}
 .q{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;margin:10px 0}.o{display:block;width:100%;text-align:left;margin:5px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}
-.o.ok{background:#38a169;color:#fffdf8}.o.no{background:#e53e3e;color:#fffdf8}.e{display:none;margin-top:6px}.q.d .e{display:block}
+.o.ok{background:#38a169;color:#fff}.o.no{background:#e53e3e;color:#fff}.e{display:none;margin-top:6px}.q.d .e{display:block}
 #sc{position:sticky;bottom:60px;background:var(--cd);border:2px solid var(--c);border-radius:10px;padding:8px;margin:8px 0;z-index:5}
-.fc{perspective:700px;margin:8px 0;cursor:pointer}.fc div{background:var(--cd);border:2px solid var(--c);border-radius:12px;padding:20px 14px;min-height:80px;text-align:center}.fc div+div{display:none;background:var(--c);color:#fffdf8}.fc.f div{display:none}.fc.f div+div{display:block}
-.fl{position:fixed;bottom:14px;z-index:25;width:46px;height:46px;border-radius:50%;border:0;background:var(--c);color:#fffdf8;font-size:20px;box-shadow:0 2px 8px #0005}#pv{left:14px}#nx{right:14px}
+.fc{perspective:700px;margin:8px 0;cursor:pointer}.fc div{background:var(--cd);border:2px solid var(--c);border-radius:12px;padding:20px 14px;min-height:80px;text-align:center}.fc div+div{display:none;background:var(--c);color:#fff}.fc.f div{display:none}.fc.f div+div{display:block}
+.fl{position:fixed;bottom:14px;z-index:25;width:46px;height:46px;border-radius:50%;border:0;background:var(--c);color:#fff;font-size:20px;box-shadow:0 2px 8px #0005}#pv{left:14px}#nx{right:14px}
 #me{position:fixed;bottom:4px;left:50%;transform:translateX(-50%);font-size:11px;background:#f6c90e;color:#222;padding:1px 8px;border-radius:8px;z-index:24;font-weight:700}
 footer{text-align:center;color:var(--mu);padding:20px}.hide{display:none!important}svg text{fill:var(--tx);font:12px system-ui}
 
@@ -67,8 +67,8 @@ footer{text-align:center;color:var(--mu);padding:20px}.hide{display:none!importa
 }
 
 /* tabfill: on a tablet the page fills the screen instead of ending in a white band */
-html{background:var(--bg,#faf6ee)}
-body{min-height:100dvh;background:var(--bg,#faf6ee)}
+html{background:var(--bg,#f3f6fb)}
+body{min-height:100dvh;background:var(--bg,#f3f6fb)}
 @media screen and (min-width:560px){
   main{max-width:1180px;margin-left:auto;margin-right:auto}
   .grid,.cards,.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
@@ -186,7 +186,7 @@ var M=[["Perception differs from attention because perception…",["needs effort
 var W=[["Differentiate perception from attention.","Perception: automatic meaning without concentration. Attention: same with active concentration/effort."],["List the pipeline of a signal.","Receptor potential → action potential → pathway transmission → thalamus (crude) → cortex (Area 17 sees; 18 & 19 understand)."],["List the ten dimensions.","Visuals, auditory, space, time, ideas, conclusions, concepts, body image, mood, somatic functions."],["Describe the Visual Cliff experiment.","Gibson & Walk 1960: glass over shallow and deep checkered drops; infants refuse the deep side."],["Compare bottom-up and top-down theories.","Bottom-up (Gestalt) is data-driven; top-down (Gregory) is hypothesis-driven using past information."],["Name the six personal filters.","Mood & emotion, habit & familiarity, aesthetic, interest, need, mental set."],["Name the four mental sets.","Preparatory, start, continuous, situational."],["Types of reaction time?","Simple, choice, associative."],["State the Gestalt laws.","Proximity, similarity, closure, good continuation, common region, connectedness, common fate, synchrony."],["Binocular vs monocular cues?","Binocular: convergence, retinal disparity/stereopsis. Monocular: linear perspective, texture gradient, aerial perspective, height in field (+ occlusion, shadow, motion parallax)."],["Define perceptual constancy.","Stable perception of size, shape, location, brightness/hue despite changing retinal images."],["Compare illusion and hallucination.","Illusion: stimulus present but misinterpreted. Hallucination: no external stimulus, all 5 senses, normal or pathological causes."]];
 var F=[["Perception","Automatic meaning from raw sensation"],["Attention","Perception + concentration/effort"],["Thalamus","Rapid crude analysis"],["Area 17","'Sees' the object"],["Areas 18 & 19","'Understand' meaning"],["Visual Cliff","Gibson & Walk 1960"],["Top-down","Gregory – hypothesis-driven"],["Start set","Runner waiting for pistol"],["Associative reaction","Known nature, surprise details"],["Closure","Brain fills gaps"],["Retinal disparity","Two slightly different images → stereopsis"],["Autokinesis","Fixed dim light seems to move"],["Phi phenomenon","Motion from still images (Wertheimer)"],["Camouflage","Signal hidden"],["Hallucination","No external stimulus"]];
 var $=function(i){return document.getElementById(i)},app=$("app"),nav=$("nav"),cur=0,P=[],sc=0,an=0;
-function mm(t,br){var w=Math.max(br.length*130,300),h=110+Math.max.apply(null,br.map(function(b){return b[1].length}))*18,s='<svg width="'+w+'" height="'+h+'"><rect x="'+(w/2-70)+'" y="6" width="140" height="28" rx="8" fill="var(--c)"/><text x="'+w/2+'" y="25" text-anchor="middle" style="fill:#fffdf8;font-weight:700">'+t+'</text>';
+function mm(t,br){var w=Math.max(br.length*130,300),h=110+Math.max.apply(null,br.map(function(b){return b[1].length}))*18,s='<svg width="'+w+'" height="'+h+'"><rect x="'+(w/2-70)+'" y="6" width="140" height="28" rx="8" fill="var(--c)"/><text x="'+w/2+'" y="25" text-anchor="middle" style="fill:#fff;font-weight:700">'+t+'</text>';
 br.forEach(function(b,i){var x=65+i*130;s+='<path d="M'+w/2+' 34V50H'+x+'V62" stroke="var(--c)" fill="none"/><rect x="'+(x-58)+'" y="62" width="116" height="24" rx="6" fill="none" stroke="var(--c)"/><text x="'+x+'" y="78" text-anchor="middle" style="font-weight:700">'+b[0]+'</text>';b[1].forEach(function(l,j){s+='<text x="'+x+'" y="'+(106+j*18)+'" text-anchor="middle">• '+l+'</text>'})});return s+'</svg>'}
 function sec(h,c){var d=document.createElement("div");d.className="sec";d.style.setProperty("--c",c);d.innerHTML=h;app.appendChild(d);P.push(d);return d}
 var h='<h2>Overview</h2><div class="sx">'+mm("Constructing Reality",S.map(function(s){return[s.n,s.mm[1].slice(0,1).map(function(x){return x[0]})]}))+'</div><div class="card"><h4>Agenda</h4>Definition · Basics · What do we perceive · The development of perception · How does it work · Factors and Phenomena related · Abnormal perception</div>';
