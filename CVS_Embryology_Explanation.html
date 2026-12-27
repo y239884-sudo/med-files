@@ -78,7 +78,7 @@ thead th:not(:first-child),tbody td:not(:first-child){text-align:left}
        var i=+o.dataset.i;
        q.querySelectorAll('.opt').forEach(function(x){if(+x.dataset.i===ai)x.classList.add('right');});
        if(i!==ai){o.classList.add('wrong');if(wrong.indexOf(stem)<0){wrong.push(stem);save();}}
-       ans.textContent='الإجابة الصح: ('+'ABCD'[ai]+') — '+q.querySelectorAll('.opt')[ai].textContent.replace(/^[A-D]\s*/,'');
+       ans.textContent='Correct answer: ('+'ABCD'[ai]+') — '+q.querySelectorAll('.opt')[ai].textContent.replace(/^[A-D]\s*/,'');
        var e=q.querySelector('.exp');e.textContent=q.dataset.exp||'';
      });
    });

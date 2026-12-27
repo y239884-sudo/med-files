@@ -578,7 +578,7 @@ main, .wrap{counter-reset:q}
     var ro=card.querySelector('.opt[data-c="1"]');
     var rk=ro&&ro.querySelector('b')?ro.querySelector('b').textContent.trim():'';
     var rt=ro?(ro.textContent||'').replace(rk,'').trim():'';
-    v.textContent='الإجابة الصح: ('+rk+') — '+rt;
+    v.textContent='Correct answer: ('+rk+') — '+rt;
       v.className='verdict '+(ok?'ok':'no');
       card.classList.add('done');
       if(ok){ right++; upd(); }
