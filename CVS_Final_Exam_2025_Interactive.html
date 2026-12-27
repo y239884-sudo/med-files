@@ -27,7 +27,7 @@ ul.tx li{margin:0 0 5px;direction:ltr;text-align:left}
 .model{display:none;margin:10px 0 0;padding:10px 12px;border-top:1px dashed var(--bd);font-size:14.5px;line-height:1.8}
 .model p{margin:0 0 4px}
 .card.open .model{display:block}
-.card.open .rv{display:none}
+.card.open .rv{display:inline-block}
 .hash{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:#f4ecda;border:1px solid var(--bd);font-size:13.5px;color:#39471a;direction:rtl}
 .hash b{color:#a8642f}
 
@@ -124,6 +124,16 @@ document.addEventListener('click',function(e){
    else if(o===b)o.classList.add('bad');
  });
  c.classList.add('done');
+});
+</script>
+<script>
+/* essay reveal: open / close the model answer */
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.rv'):null;
+  if(!b) return;
+  var c=b.closest('.card'); if(!c) return;
+  var open=c.classList.toggle('open');
+  b.textContent=open?'إخفاء الإجابة':'اعرض الإجابة';
 });
 </script>
 <script src="exam-timer.js?v=20261227x19"></script>
