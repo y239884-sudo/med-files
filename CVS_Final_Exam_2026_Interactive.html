@@ -32,15 +32,14 @@ ul.tx li{margin:0 0 5px;direction:ltr;text-align:left}
 .hash b{color:#a8642f}
 
 /* qcard v2 */
-.card{position:relative;padding:0!important;overflow:hidden}
-.qbar{background:#12616f;color:#fff;font-weight:800;font-size:13.5px;letter-spacing:.3px;padding:7px 14px;display:block}
-.card>.qt{margin:0!important;padding:12px 14px 6px;color:#111;font-weight:700;background:transparent}
-.card>.opts{padding:4px 14px 12px}
-.card>.ans{padding:0 14px 14px;margin:0}
-.opt{background:#fff!important;border:1px solid #d7d7d7!important;border-radius:10px!important;margin:0 0 8px!important;padding:10px 12px!important}
-.opt:last-child{margin-bottom:0!important}
-.opt.pick{border:2px solid #2f6b4f!important;background:#eef6ea!important}
-@media (prefers-color-scheme:dark){.card>.qt{color:var(--tx)}.opt{background:#332c22!important;border-color:#5a4c3a!important}.opt.pick{background:#2b3a24!important;border-color:#a8c08a!important}}
+.card{position:relative;padding:0!important;overflow:hidden;border:2px solid var(--a)!important;border-radius:12px!important;background:color-mix(in srgb,var(--a) 6%,var(--c))!important}
+.qbar{background:var(--a);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;display:block}
+.card>.qt{margin:0!important;padding:12px 14px 4px;font-weight:700}
+.card>.opts{padding:2px 14px 10px}
+.card>.ans{padding:0 14px 12px;margin:0}
+.opt{background:var(--c)!important;border:1.5px solid var(--a)!important;border-radius:9px!important;margin:8px 0!important;padding:12px 14px!important}
+.opt.pick{border-width:2px!important;background:color-mix(in srgb,var(--t) 18%,var(--c))!important}
+@media (prefers-color-scheme:dark){.card{background:color-mix(in srgb,var(--a) 8%,var(--c))!important}.opt{background:var(--c)!important;border-color:var(--t)!important}.opt.pick{background:color-mix(in srgb,var(--t) 26%,var(--c))!important}}
 </style></head><body>
 <header class="top"><h1>فاينل CVS 2026</h1><p>امتحان CVS النهائي 2026 — الأسئلة كما وردت</p></header>
 <div class="wrap"><p class="note">19 سؤال اختيار من متعدد. اختار عشان تشوف الإجابة الصح.</p>
