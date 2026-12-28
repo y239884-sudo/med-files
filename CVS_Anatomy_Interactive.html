@@ -165,6 +165,14 @@ main>section:nth-child(10){--acc:var(--red);--accbg:var(--red-bg)}
 .card h3{color:var(--acc,var(--teal))!important}
 .card{border-top:2px solid var(--acc,var(--line))!important}
 .mcq h3{color:var(--text)!important}
+
+.opt.correct{background:var(--teal-bg);border-color:var(--green);font-weight:600}
+.opt.wrong{background:var(--red-bg);border-color:var(--red)}
+.verdict{margin:10px 0 2px;padding:9px 12px;border-radius:10px;font-weight:700;font-size:14.5px;line-height:1.6}
+.verdict.ok{background:var(--teal-bg);color:#0f766e;border:1px solid var(--green)}
+.verdict.no{background:var(--red-bg);color:#b91c1c;border:1px solid var(--red)}
+:root[data-theme="dark"] .verdict.ok{color:#5eead4}
+:root[data-theme="dark"] .verdict.no{color:#fca5a5}
 </style>
 
 </head>
@@ -231,58 +239,59 @@ main>section:nth-child(10){--acc:var(--red);--accbg:var(--red-bg)}
   });
   function show(id){
     var found=false;
-    tabs.forEach(function(t){
-      var on=(t.id===id); t.el.style.display=on?'':'none';
-      if(on) found=true;
-    });
+    tabs.forEach(function(t){var on=(t.id===id); t.el.style.display=on?'':'none'; if(on) found=true;});
     if(!found) return show(tabs[0].id);
-    var ti=tabs.findIndex(function(t){return t.id===id;});
-    var pal=PAL[(ti<0?0:ti)%PAL.length];
-    document.documentElement.style.setProperty('--acc','var('+pal[0]+')');
-    document.documentElement.style.setProperty('--accbg','var('+pal[1]+')');
     S.tab=id; save();
     [].forEach.call(nav.children,function(a){a.classList.toggle('active',a.dataset.tab===id);});
-    window.scrollTo({top:0,behavior:'instant'in document.documentElement.style?'instant':'auto'});
+    window.scrollTo(0,0);
     paint();
   }
 
-  /* ---- MCQ grading ---- */
+  /* ---------- MCQ marking ---------- */
+  function apply(card, sel, persist){
+    var id=card.dataset.qid;
+    var right=card.dataset.ans!==undefined?+card.dataset.ans:null;
+    var opts=[].slice.call(card.querySelectorAll('.opt'));
+    var ok=(right===null)?true:(sel===right);
+    opts.forEach(function(b,i){
+      b.classList.remove('correct','wrong','sel');
+      if(i===sel) b.classList.add(ok?'correct':'wrong');
+      if(!ok && i===right) b.classList.add('correct');
+    });
+    var fb=card.querySelector('.verdict');
+    if(!fb){ fb=document.createElement('p'); fb.className='verdict'; card.appendChild(fb); }
+    var rightTxt = (right!==null && opts[right]) ? opts[right].textContent.replace(/^[A-E]\s*/,'').trim() : '';
+    fb.className='verdict '+(ok?'ok':'no');
+    fb.textContent = ok ? '✓ إجابة صحيحة' : ('✗ إجابة غلط — الصح: '+rightTxt);
+    if(persist){
+      S.mcq[id]={sel:sel,ok:ok};
+      var w=S.wrong.indexOf(id);
+      if(!ok && w<0) S.wrong.push(id);
+      if(ok && w>=0) S.wrong.splice(w,1);
+      save();
+    }
+    return ok;
+  }
   document.querySelectorAll('.mcq').forEach(function(card){
-    var id=card.dataset.qid, st=S.mcq[id];
     card.querySelectorAll('.opt').forEach(function(btn){
-      btn.onclick=function(){
-        var k=+btn.dataset.opt;
-        var correct=card.dataset.ans!==undefined?+card.dataset.ans:null;
-        card.querySelectorAll('.opt').forEach(function(b){b.classList.remove('sel','good','bad');b.disabled=false;});
-        btn.classList.add('sel');
-        var isRight = correct===null ? true : (k===correct);
-        btn.classList.add(isRight?'good':'bad');
-        if(!isRight){
-          var c=card.querySelector('.opt[data-opt="'+correct+'"]');
-          if(c)c.classList.add('good');
-        }
-        S.mcq[id]={sel:k,ok:isRight};
-        var w=S.wrong.indexOf(id);
-        if(!isRight && w<0) S.wrong.push(id);
-        if(isRight && w>=0) S.wrong.splice(w,1);
-        save(); paint();
+      btn.onclick=function(ev){
+        ev.preventDefault();
+        apply(card, +btn.dataset.opt, true);
+        paint();
       };
     });
   });
 
-  /* ---- flashcards ---- */
+  /* ---------- flashcards ---------- */
   document.querySelectorAll('.fc').forEach(function(f){
     var id=f.dataset.qid;
     f.querySelector('.fc-in').onclick=function(){f.classList.toggle('flip');};
     f.querySelectorAll('[data-fc]').forEach(function(b){
-      b.onclick=function(ev){
-        ev.stopPropagation();
-        S.flash[id]={known:b.dataset.fc==='1'}; save(); paint();
-      };
+      b.onclick=function(ev){ev.stopPropagation(); S.flash[id]={known:b.dataset.fc==='1'}; save(); paint();};
     });
   });
 
-  /* ---- wrong list ---- */
+  /* ---------- wrong list ---------- */
   function renderWrong(){
     var box=document.getElementById('wronglist');
     if(!box) return;
@@ -294,48 +303,43 @@ main>section:nth-child(10){--acc:var(--red);--accbg:var(--red-bg)}
       if(!src) return;
       var q=src.querySelector('h3'), opts=[].slice.call(src.querySelectorAll('.opt'));
       var mine=S.mcq[id].sel, right=+src.dataset.ans;
-      h+='<article class="card"><div class="qbadge">MCQ</div><h3>'+q.innerHTML+'</h3>'+
-         '<p>Your answer: <b style="color:var(--red)">'+(opts[mine]?opts[mine].textContent:'—')+'</b></p>'+
-         '<p>Correct: <b style="color:var(--green)">'+(opts[right]?opts[right].textContent:'—')+'</b></p>'+
+      h+='<article class="card"><div class="qbadge">MCQ</div><h3>'+(q?q.innerHTML:'')+'</h3>'+
+         '<p class="ans-p">Your answer: <b style="color:var(--red)">'+(opts[mine]?opts[mine].textContent.trim():'—')+'</b></p>'+
+         '<p class="ans-p">Correct: <b style="color:var(--green)">'+(opts[right]?opts[right].textContent.trim():'—')+'</b></p>'+
          '<button class="btn" data-clear="'+id+'">Clear</button></article>';
     });
     box.innerHTML=h;
     box.querySelectorAll('[data-clear]').forEach(function(b){
-      b.onclick=function(){delete S.mcq[b.dataset.clear]; save(); paint(); renderWrong();};
+      b.onclick=function(){delete S.mcq[b.dataset.clear]; save(); paint();};
     });
   }
 
-  /* ---- progress ---- */
+  /* ---------- paint ---------- */
   function paint(){
     var tot=document.querySelectorAll('.mcq').length;
-    var ans=Object.keys(S.mcq).length, ok=Object.keys(S.mcq).filter(function(k){return S.mcq[k].ok;}).length;
-    var pct=tot?Math.round(ans/tot*100):0;
+    var ans=Object.keys(S.mcq).length;
+    var ok=Object.keys(S.mcq).filter(function(k){return S.mcq[k].ok;}).length;
     var bar=document.getElementById('progress');
-    if(bar)bar.style.width=pct+'%';
+    if(bar) bar.style.width=(tot?Math.round(ans/tot*100):0)+'%';
     var chip=document.getElementById('pcount');
     if(!chip){
       chip=document.createElement('span'); chip.id='pcount'; chip.className='chip';
-      var hero=document.querySelector('.hero .chips');
-      if(hero)hero.appendChild(chip);
+      var hero=document.querySelector('.hero .chips'); if(hero) hero.appendChild(chip);
     }
-    chip.textContent='MCQs: '+ok+'/'+ans+' correct ('+pct+'% answered)';
+    chip.textContent='MCQs: '+ok+'/'+ans+' correct of '+tot;
+    document.querySelectorAll('.mcq').forEach(function(c){
+      var st=S.mcq[c.dataset.qid];
+      if(st) apply(c, st.sel, false);
+    });
     document.querySelectorAll('.fc').forEach(function(f){
       var s=S.flash[f.dataset.qid];
       f.classList.toggle('known',!!(s&&s.known));
       f.classList.toggle('unknown',!!(s&&!s.known));
     });
-    document.querySelectorAll('.mcq').forEach(function(c){
-      var st=S.mcq[c.dataset.qid];
-      if(!st)return;
-      c.querySelectorAll('.opt').forEach(function(b){
-        if(+b.dataset.opt===st.sel){b.classList.add('sel',st.ok?'good':'bad');}
-        if(!st.ok && +b.dataset.opt===+c.dataset.ans){b.classList.add('good');}
-      });
-    });
     renderWrong();
   }
 
-  /* ---- search ---- */
+  /* ---------- search ---------- */
   var box=document.getElementById('search');
   if(box) box.oninput=function(){
     var q=box.value.trim().toLowerCase();
@@ -346,20 +350,21 @@ main>section:nth-child(10){--acc:var(--red);--accbg:var(--red-bg)}
     });
   };
 
-  /* ---- theme / reset / print ---- */
+  /* ---------- theme / reset / print ---------- */
   var th=document.getElementById('theme');
   function setTheme(t){document.documentElement.setAttribute('data-theme',t);S.theme=t;save();}
-  if(S.theme)setTheme(S.theme);
-  if(th)th.onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};
+  if(S.theme) setTheme(S.theme);
+  if(th) th.onclick=function(){setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');};
   var rs=document.getElementById('reset');
-  if(rs)rs.onclick=function(){
+  if(rs) rs.onclick=function(){
     if(!confirm('Reset all your progress on this page?'))return;
     S.mcq={};S.wrong=[];S.flash={};save();
-    document.querySelectorAll('.opt').forEach(function(b){b.classList.remove('sel','good','bad');});
+    document.querySelectorAll('.verdict').forEach(function(v){v.remove();});
+    document.querySelectorAll('.opt').forEach(function(b){b.classList.remove('correct','wrong','sel');});
     paint();
   };
   var pr=document.getElementById('print');
-  if(pr)pr.onclick=function(){window.print();};
+  if(pr) pr.onclick=function(){window.print();};
 
   show(S.tab||'ch1');
 })();
