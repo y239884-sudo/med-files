@@ -186,7 +186,7 @@
     var tools = document.querySelector('.tools') || document.querySelector('.top');
     if (!tools) return false;
     tools.insertBefore(lockup(), tools.firstChild);
-    tools.appendChild(makeBell());
+    /* the notifications bell lives on the home page only */
     return true;
   }
 
