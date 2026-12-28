@@ -633,6 +633,13 @@
           ]
         },
         {
+          "id": "pharmacology",
+          "title": "Pharmacology",
+          "icon": "pill",
+          "accent": "#3f4a8a",
+          "items": []
+        },
+        {
           "id": "exams",
           "title": "Final Revision & Exams",
           "icon": "target",
@@ -881,6 +888,20 @@
               "color": "#2e6f66"
             }
           ]
+        },
+        {
+          "id": "parasitology",
+          "title": "Parasitology",
+          "icon": "bug",
+          "accent": "#5b7a3a",
+          "items": []
+        },
+        {
+          "id": "pharmacology",
+          "title": "Pharmacology",
+          "icon": "pill",
+          "accent": "#3f4a8a",
+          "items": []
         },
         {
           "id": "exams",
