@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-28T18:44:18+02:00",
- "today": 36,
- "week": 251,
- "total": 732,
+ "updated": "2026-12-28T19:48:32+02:00",
+ "today": 41,
+ "week": 256,
+ "total": 737,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 86
+   "count": 87
   },
   {
    "name": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
@@ -21,6 +21,10 @@
    "count": 13
   },
   {
+   "name": "CVS Anatomy Department Book.html",
+   "count": 11
+  },
+  {
    "name": "CVS Anatomy Past Exams",
    "count": 10
   },
@@ -31,17 +35,13 @@
   {
    "name": "ميكروبيولوجي القلب والأوعية",
    "count": 8
-  },
-  {
-   "name": "CVS Anatomy Department Book.html",
-   "count": 7
   }
  ],
  "visitors": {
   "today": 43,
-  "week": 90,
-  "total": 282,
-  "updated": "2026-12-28T18:44:18+02:00"
+  "week": 92,
+  "total": 284,
+  "updated": "2026-12-28T19:48:32+02:00"
  },
  "history": [
   {
@@ -51,8 +51,8 @@
   },
   {
    "date": "2026-12-28",
-   "total": 732,
-   "visitors": 282
+   "total": 737,
+   "visitors": 284
   }
  ]
 }
