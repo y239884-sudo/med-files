@@ -67,6 +67,33 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
 [data-theme=dark] .opt.right{background:rgba(168,192,138,.26)!important;border-color:#a8c08a!important;box-shadow:inset 0 0 0 2px #a8c08a!important}
 [data-theme=dark] .opt.right b{color:#c8e0ad!important}
 [data-theme=dark] .verdict.ok{color:#c8e0ad!important}
+
+/* ---- coloured section tabs, one accent family, short-answer block ---- */
+.bar .rtabs{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:2px}
+.rtab{border:1px solid var(--cbd,rgba(107,92,70,.35));background:var(--cbg,#f1ece1);color:var(--c,#6b5c46);font:inherit;font-size:13.5px;font-weight:800;padding:8px 15px;border-radius:999px;cursor:pointer;transition:transform .12s,box-shadow .12s;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.rtab:hover{transform:translateY(-1px)}
+.rtab.on{background:var(--c)!important;color:#fffdf8!important;border-color:var(--c)!important;box-shadow:0 3px 10px rgba(0,0,0,.18)!important}
+#list{--acc:#4a5d23;--accbg:#eef2e2;--accbd:rgba(74,93,35,.35);--accbgd:rgba(74,93,35,.18)}
+.card{border-inline-start:3px solid var(--acc)!important}
+.num{background:var(--accbg)!important;color:var(--acc)!important;border-color:var(--accbd)!important}
+.opt b{color:var(--acc)!important}
+.exp{display:block!important;margin:12px 0 0!important;padding:12px 14px!important;font-size:14.5px!important;line-height:1.75!important;color:var(--tx)!important;background:var(--accbg)!important;border:1px solid var(--accbd)!important;border-inline-start:4px solid var(--acc)!important;border-radius:12px!important;text-align:left!important;direction:ltr!important;font-weight:500!important}
+.exp::before{content:"Explanation";display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--acc);margin-bottom:5px;direction:ltr;text-align:left}
+.card:not(.done) .exp{display:none!important}
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme=light]) .rtab{background:var(--cbgd,rgba(255,255,255,.07));border-color:rgba(255,255,255,.18);color:#f2ead9}
+ :root:not([data-theme=light]) .rtab.on{background:var(--c)!important;color:#fffdf8!important;border-color:var(--c)!important}
+ :root:not([data-theme=light]) #list{--accbg:var(--accbgd);--accbd:rgba(255,255,255,.22)}
+ :root:not([data-theme=light]) .num{color:#f7f0e2!important}
+ :root:not([data-theme=light]) .opt b{color:#f0cf94!important}
+ :root:not([data-theme=light]) .exp::before{color:#f0cf94}
+}
+[data-theme=dark] .rtab{background:var(--cbgd,rgba(255,255,255,.07));border-color:rgba(255,255,255,.18);color:#f2ead9}
+[data-theme=dark] .rtab.on{background:var(--c)!important;color:#fffdf8!important;border-color:var(--c)!important}
+[data-theme=dark] #list{--accbg:var(--accbgd);--accbd:rgba(255,255,255,.22)}
+[data-theme=dark] .num{color:#f7f0e2!important}
+[data-theme=dark] .opt b{color:#f0cf94!important}
+[data-theme=dark] .exp::before{color:#f0cf94}
 </style>
 </head>
 <body>
@@ -79,6 +106,13 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
   <div class="bar">
     <input class="search" id="q" type="search" placeholder="بحث…">
     <span class="score" id="score">0 / 121</span>
+    <div class="rtabs" id="rtabs" role="tablist" aria-label="أقسام الأسئلة">
+      <button type="button" class="rtab on" role="tab" data-r="all" style="--c:#6b5c46;--cbg:#f1ece1">الكل</button>
+      <button type="button" class="rtab" role="tab" data-r="1-30" style="--c:#4a5d23;--cbg:#eef2e2">1 – 30</button>
+      <button type="button" class="rtab" role="tab" data-r="31-60" style="--c:#8a6b16;--cbg:#f7efd8">31 – 60</button>
+      <button type="button" class="rtab" role="tab" data-r="61-90" style="--c:#33604a;--cbg:#e6f0ea">61 – 90</button>
+      <button type="button" class="rtab" role="tab" data-r="91-121" style="--c:#9a5b2a;--cbg:#f7e9dd">91 – 121</button>
+    </div>
   </div>
   <main id="list">
 <article class="card" data-t="The highest branch from RT coronary.">
@@ -837,7 +871,51 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
   upd();
 })();
 </script>
-<script src="progress.js?v=1"></script>
+<script>
+/* local progress save: remembers the tab, answered MCQs, revealed answers, checkboxes and theme */
+(function () {
+  try {
+    var KEY = 'medicosis:progress:' + location.pathname.split('/').pop();
+    var store = JSON.parse(localStorage.getItem(KEY) || '{}');
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+    function pathOf(el) {
+      var parts = [];
+      while (el && el !== document.body && parts.length < 8) {
+        var i = 1, s = el;
+        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
+        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+        el = el.parentElement;
+      }
+      return parts.join('>');
+    }
+    function byPath(p) { try { return document.querySelector(p); } catch (e) { return null; } }
+    var clicked = store.clicked || [];
+    clicked.forEach(function (p) { var el = byPath(p); if (el && !el.disabled) { try { el.click(); } catch (e) {} } });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('.opt,.reveal,.tab,.key,button,input[type=checkbox]');
+      if (!t || t.id === 'yn-reset-progress') return;
+      var p = pathOf(t);
+      if (clicked.indexOf(p) < 0) { clicked.push(p); store.clicked = clicked; save(); }
+    }, true);
+    var cbState = store.checks || {};
+    Object.keys(cbState).forEach(function (p) { var el = byPath(p); if (el && el.type === 'checkbox') el.checked = cbState[p]; });
+    document.addEventListener('change', function (e) {
+      var t = e.target; if (t.type !== 'checkbox') return;
+      cbState[pathOf(t)] = t.checked; store.checks = cbState; save();
+    }, true);
+    var bar = document.querySelector('.bar') || document.querySelector('#topbar .bar-row') || document.body;
+    var btn = document.createElement('button');
+    btn.id = 'yn-reset-progress'; btn.type = 'button'; btn.textContent = 'Reset progress';
+    btn.style.cssText = 'font:inherit;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.8';
+    btn.addEventListener('click', function () {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      location.reload();
+    });
+    bar.appendChild(btn);
+  } catch (e) {}
+})();
+
+</script>
 <script>
 /* wrong-answers tab: lists the MCQs you answered wrong, drills them alone, and remembers what you fixed */
 (function () {
@@ -854,7 +932,16 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
     if (!cards.length) return;
     cards.forEach(function (c, i) { c.setAttribute('data-wid', i); });
 
-    var pathOf = window.__mprogPathOf;
+    function pathOf(el) {
+      var parts = [];
+      while (el && el !== document.body && parts.length < 8) {
+        var i = 1, s = el;
+        while ((s = s.previousElementSibling)) { if (s.tagName === el.tagName) i++; }
+        parts.unshift(el.tagName.toLowerCase() + ':nth-of-type(' + i + ')');
+        el = el.parentElement;
+      }
+      return parts.join('>');
+    }
     function txt(el) { return el ? (el.innerText || el.textContent || '').trim() : ''; }
     function correctOpt(c) { return c.querySelector('.opt[data-c="1"]'); }
     function chosenOpt(c) { return c.querySelector('.opt.wrong'); }
@@ -1026,6 +1113,58 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
   } catch (err) {}
 })();
 
+</script>
+
+<script>
+/* section tabs: filter the questions by number, carry the tab colour into the cards */
+(function(){
+  var list=document.getElementById('list'); if(!list) return;
+  var tabs=[].slice.call(document.querySelectorAll('.rtab'));
+  function rgb(hex){ hex=hex.replace('#',''); if(hex.length===3) hex=hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+    return [parseInt(hex.slice(0,2),16),parseInt(hex.slice(2,4),16),parseInt(hex.slice(4,6),16)]; }
+  function paint(btn){
+    var c=btn.style.getPropertyValue('--c').trim(), bg=btn.style.getPropertyValue('--cbg').trim();
+    var p=rgb(c);
+    list.style.setProperty('--acc',c);
+    list.style.setProperty('--accbg',bg);
+    list.style.setProperty('--accbd','rgba('+p[0]+','+p[1]+','+p[2]+',.35)');
+    list.style.setProperty('--accbgd','rgba('+p[0]+','+p[1]+','+p[2]+',.18)');
+  }
+  function range(){
+    var b=document.querySelector('.rtab.on'); if(!b) return [0,9999];
+    if(b.dataset.r==='all') return [0,9999];
+    var s=b.dataset.r.split('-'); return [+s[0],+s[1]];
+  }
+  function apply(){
+    var r=range();
+    var q=(document.getElementById('q').value||'').trim().toLowerCase();
+    list.querySelectorAll('.card').forEach(function(c){
+      var n=+(c.querySelector('.num')||{textContent:'0'}).textContent.trim();
+      var inR = n>=r[0] && n<=r[1];
+      var inQ = !q || (c.dataset.t||'').toLowerCase().indexOf(q)>=0;
+      c.style.display = (inR&&inQ)?'':'none';
+    });
+  }
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); x.setAttribute('aria-selected','false'); });
+      b.classList.add('on'); b.setAttribute('aria-selected','true');
+      paint(b);
+      var panel=document.getElementById('yn-wrong-panel');
+      if(panel && panel.style.display!=='none'){ panel.style.display='none'; list.style.display=''; }
+      apply();
+      try{ localStorage.setItem('dept:tab', b.dataset.r); }catch(e){}
+    });
+  });
+  var q=document.getElementById('q');
+  if(q) q.addEventListener('input', function(){ setTimeout(apply,0); });
+  try{
+    var saved=localStorage.getItem('dept:tab');
+    if(saved){ var b=tabs.filter(function(x){return x.dataset.r===saved;})[0]; if(b) b.click(); }
+  }catch(e){}
+  var first=document.querySelector('.rtab.on'); if(first) paint(first);
+  apply();
+})();
 </script>
 <script src="askai.js?v=20261226x7"></script>
 </body>
