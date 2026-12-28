@@ -167,6 +167,28 @@ header.top p{margin:0 0 18px;color:#f4ecda;font-size:15px;max-width:46ch}
 
 /* the breadcrumb pill must hug its text instead of stretching across the header */
 header.top .badge{width:fit-content;max-width:100%}
+
+/* ===== dark mode: header UI is neutral cream so it never reads as the answer green or red ===== */
+@media (prefers-color-scheme:dark){
+ :root:not([data-theme=light]) header.top{border-bottom:3px solid rgba(246,241,231,.28)!important}
+ :root:not([data-theme=light]) .mk-word,:root:not([data-theme=light]) .cl-lock{color:#f6f1e7!important}
+ :root:not([data-theme=light]) .mk-tile rect{stroke:#f6f1e7!important;stroke-opacity:.5!important}
+ :root:not([data-theme=light]) .cl-bell{color:#f6f1e7!important;background:rgba(255,255,255,.10)!important;border-color:rgba(246,241,231,.28)!important}
+ :root:not([data-theme=light]) .cl-home{color:#f6f1e7!important;background:rgba(255,255,255,.08)!important;border-color:rgba(246,241,231,.34)!important}
+ :root:not([data-theme=light]) .badge{color:#f6f1e7!important;background:rgba(255,255,255,.10)!important;border-color:rgba(246,241,231,.30)!important}
+ :root:not([data-theme=light]) .badge svg{stroke:#f6f1e7!important}
+ :root:not([data-theme=light]) header.top h1{color:#f8f4ec!important}
+ :root:not([data-theme=light]) header.top p{color:#ded7c9!important}
+}
+[data-theme=dark] header.top{border-bottom:3px solid rgba(246,241,231,.28)!important}
+[data-theme=dark] .mk-word,[data-theme=dark] .cl-lock{color:#f6f1e7!important}
+[data-theme=dark] .mk-tile rect{stroke:#f6f1e7!important;stroke-opacity:.5!important}
+[data-theme=dark] .cl-bell{color:#f6f1e7!important;background:rgba(255,255,255,.10)!important;border-color:rgba(246,241,231,.28)!important}
+[data-theme=dark] .cl-home{color:#f6f1e7!important;background:rgba(255,255,255,.08)!important;border-color:rgba(246,241,231,.34)!important}
+[data-theme=dark] .badge{color:#f6f1e7!important;background:rgba(255,255,255,.10)!important;border-color:rgba(246,241,231,.30)!important}
+[data-theme=dark] .badge svg{stroke:#f6f1e7!important}
+[data-theme=dark] header.top h1{color:#f8f4ec!important}
+[data-theme=dark] header.top p{color:#ded7c9!important}
 </style>
 </head>
 <body>
