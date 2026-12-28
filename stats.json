@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-28T23:21:11+02:00",
- "today": 49,
- "week": 264,
- "total": 745,
+ "updated": "2026-12-29T00:31:50+02:00",
+ "today": 0,
+ "week": 262,
+ "total": 747,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 89
+   "count": 87
   },
   {
    "name": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
-   "count": 39
+   "count": 40
   },
   {
    "name": "CVS Physiology Complete Revision.html",
@@ -40,8 +40,8 @@
  "visitors": {
   "today": 43,
   "week": 93,
-  "total": 285,
-  "updated": "2026-12-28T23:21:11+02:00"
+  "total": 286,
+  "updated": "2026-12-29T00:31:50+02:00"
  },
  "history": [
   {
@@ -53,6 +53,11 @@
    "date": "2026-12-28",
    "total": 745,
    "visitors": 285
+  },
+  {
+   "date": "2026-12-29",
+   "total": 747,
+   "visitors": 286
   }
  ]
 }
