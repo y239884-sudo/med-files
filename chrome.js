@@ -304,25 +304,49 @@
     });
   }
 
+  /* news.json is re-read on every visit, on tab return and every minute while the page
+     stays open, so a file added now shows in the bell without a reload */
+  var lastFetch = 0;
+  function loadNews(first) {
+    lastFetch = Date.now();
+    return fetch('news.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        BASE = d.base ? new Date(d.base).getTime() : 0;
+        news = (d.items || []).slice();
+        news.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
+        syncCount(); markNew();
+        if (panel && !panel.hidden) paintPanel();
+        if (first) {
+          var app = document.getElementById('app');
+          if (app && window.MutationObserver) {
+            new MutationObserver(function () { markNew(); }).observe(app, { childList: true, subtree: true });
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
+  function refreshNews(force) {
+    if (document.visibilityState === 'hidden') return;
+    if (!force && Date.now() - lastFetch < 15000) return;
+    loadNews(false);
+  }
+
   function boot() {
     addCSS();
     var isHome = !!document.querySelector('.topbar');
     if (isHome) placeHome(); else placeLecture();
     placeHomeBtn();
     buildPanel();
-    fetch('news.json?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        BASE = (d && d.base) ? new Date(d.base).getTime() : 0;
-        news = (d && d.items) || [];
-        news.sort(function (a, b) { return new Date(b.at) - new Date(a.at); });
-        syncCount(); markNew();
-        var app = document.getElementById('app');
-        if (app && window.MutationObserver) {
-          new MutationObserver(function () { markNew(); }).observe(app, { childList: true, subtree: true });
-        }
-      })
-      .catch(function () {});
+    loadNews(true);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible') refreshNews(true);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) refreshNews(true); });
+    window.addEventListener('focus', function () { refreshNews(false); });
+    setInterval(function () { refreshNews(false); }, 60000);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
