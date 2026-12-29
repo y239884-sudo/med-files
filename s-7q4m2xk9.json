@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-29T17:36:50+02:00",
- "today": 46,
- "week": 310,
- "total": 795,
+ "updated": "2026-12-29T20:42:37+02:00",
+ "today": 65,
+ "week": 329,
+ "total": 814,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 116
+   "count": 124
   },
   {
    "name": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
-   "count": 44
+   "count": 46
   },
   {
    "name": "CVS Physiology Complete Revision.html",
-   "count": 27
+   "count": 28
   },
   {
    "name": "CVS Physiology",
-   "count": 14
+   "count": 15
   },
   {
    "name": "CVS Anatomy Department Book.html",
@@ -33,15 +33,15 @@
    "count": 10
   },
   {
-   "name": "CVS Doctors Questions",
-   "count": 8
+   "name": "ميكروبيولوجي القلب والأوعية",
+   "count": 10
   }
  ],
  "visitors": {
   "today": 43,
-  "week": 120,
-  "total": 315,
-  "updated": "2026-12-29T17:05:10+02:00"
+  "week": 129,
+  "total": 324,
+  "updated": "2026-12-29T20:42:37+02:00"
  },
  "history": [
   {
@@ -56,8 +56,8 @@
   },
   {
    "date": "2026-12-29",
-   "total": 795,
-   "visitors": 315
+   "total": 814,
+   "visitors": 324
   }
  ]
 }
