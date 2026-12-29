@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="theme-color" content="#12433a">
+<title>إحصائيات</title>
+<style>
+:root{--ink:#12211d;--mut:#5d6f68;--line:#e2e8e3;--bg:#f4f7f4;--card:#ffffff;--acc:#12433a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{font-family:"Segoe UI","Noto Naskh Arabic","Cairo",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.5}
+.wrap{max-width:520px;margin:0 auto;padding:18px 14px 34px}
+header{background:var(--acc);color:#fff;border-radius:18px;padding:18px 16px 16px;box-shadow:0 6px 18px rgba(18,67,58,.18)}
+header h1{margin:0;font-size:19px;font-weight:700}
+header p{margin:6px 0 0;font-size:12.5px;color:#cfe3db}
+.list{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.prow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .lab{font-size:14px;color:var(--mut)}
+.pvals{display:flex;gap:14px}
+.pv{text-align:center;min-width:56px}
+.pv b{display:block;font-size:19px;font-weight:800;color:var(--acc)}
+.pv span{font-size:11px;color:var(--mut)}
+h2{font-size:14.5px;margin:20px 4px 8px;color:var(--acc)}
+.rows{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border-bottom:0}
+.row .n{font-weight:800;color:var(--acc)}
+.empty{padding:16px;color:var(--mut);font-size:13px;text-align:center}
+.note{font-size:12px;color:var(--mut);margin:12px 4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Medicosis — إحصائيات الموقع</h1>
+    <p id="upd">بيتم التحميل…</p>
+  </header>
+
+  <div class="list">
+    <div class="prow">
+      <div class="lab">النهاردة</div>
+      <div class="pvals">
+        <div class="pv"><b id="v-today">—</b><span>مشاهدة</span></div>
+        <div class="pv"><b id="u-today">—</b><span>زائر</span></div>
+      </div>
+    </div>
+    <div class="prow">
+      <div class="lab">آخر ٧ أيام</div>
+      <div class="pvals">
+        <div class="pv"><b id="v-week">—</b><span>مشاهدة</span></div>
+        <div class="pv"><b id="u-week">—</b><span>زائر</span></div>
+      </div>
+    </div>
+    <div class="prow">
+      <div class="lab">الإجمالي</div>
+      <div class="pvals">
+        <div class="pv"><b id="v-total">—</b><span>مشاهدة</span></div>
+        <div class="pv"><b id="u-total">—</b><span>زائر</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>أكتر المحاضرات اللي بتتفتح</h2>
+  <div class="rows" id="top"><div class="empty">بيتم التحميل…</div></div>
+
+  <p class="note" id="vnote">الأرقام دي خاصة بيك لوحدك.</p>
+</div>
+
+<script>
+var DATA = "s-7q4m2xk9.json";
+function stamp(d){
+  var months=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+  var h=d.getHours(),m=d.getMinutes(),ap=h<12?"ص":"م";
+  h=h%12; if(h===0) h=12;
+  return d.getDate()+" "+months[d.getMonth()]+" "+d.getFullYear()+"، "+h+":"+(m<10?"0"+m:m)+" "+ap;
+}
+function put(id,v){ document.getElementById(id).textContent=(v===null||v===undefined||v==="")?"—":v; }
+function show(S){
+  put("v-today",S.today); put("v-week",S.week); put("v-total",S.total);
+  var V=S.visitors||{};
+  put("u-today",V.today); put("u-week",V.week); put("u-total",V.total);
+  var box=document.getElementById("top");
+  var rows=S.top||[];
+  if(!rows.length){ box.innerHTML='<div class="empty">لسه مفيش زيارات متسجلة</div>'; }
+  else{
+    box.innerHTML=rows.map(function(r){
+      return '<div class="row"><div class="name">'+r.name+'</div><div class="n">'+r.count+'</div></div>';
+    }).join("");
+  }
+  document.getElementById("upd").textContent = S.updated ? ("آخر تحديث: "+stamp(new Date(S.updated))) : "آخر تحديث غير معروف";
+}
+function load(){
+  fetch(DATA+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(show).catch(function(){
+    document.getElementById("top").innerHTML='<div class="empty">مش قادر أجيب الأرقام دلوقتي</div>';
+  });
+}
+load();
+setInterval(load, 60000);
+</script>
+</body>
+</html>
