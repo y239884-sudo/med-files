@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Refresh stats.json
+      - name: Refresh s-7q4m2xk9.json
         env:
           GC_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: |
@@ -73,7 +73,7 @@ jobs:
 
           old = {}
           try:
-              old = json.load(open("stats.json", encoding="utf-8"))
+              old = json.load(open("s-7q4m2xk9.json", encoding="utf-8"))
           except Exception:
               pass
 
@@ -203,7 +203,7 @@ jobs:
               except Exception:
                   pass
 
-          with open("stats.json", "w", encoding="utf-8") as f:
+          with open("s-7q4m2xk9.json", "w", encoding="utf-8") as f:
               json.dump(out, f, ensure_ascii=False, indent=1)
               f.write("\n")
           print(json.dumps(out, ensure_ascii=False))
@@ -213,9 +213,9 @@ jobs:
         run: |
           git config user.name "medicosis-stats"
           git config user.email "actions@users.noreply.github.com"
-          git add stats.json
+          git add s-7q4m2xk9.json
           if git diff --cached --quiet; then
-            echo "stats.json unchanged, nothing to commit"
+            echo "s-7q4m2xk9.json unchanged, nothing to commit"
           else
             git commit -m "stats: refresh"
             git push
