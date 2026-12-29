@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-29T17:05:10+02:00",
- "today": 43,
- "week": 307,
- "total": 792,
+ "updated": "2026-12-29T17:36:50+02:00",
+ "today": 46,
+ "week": 310,
+ "total": 795,
  "top": [
   {
    "name": "الصفحة الرئيسية",
-   "count": 114
+   "count": 116
   },
   {
    "name": "أسئلة وأجوبة فسيولوجي القلب والأوعية",
@@ -14,7 +14,7 @@
   },
   {
    "name": "CVS Physiology Complete Revision.html",
-   "count": 26
+   "count": 27
   },
   {
    "name": "CVS Physiology",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-29",
-   "total": 792,
+   "total": 795,
    "visitors": 315
   }
  ]
