@@ -1,3 +1,33 @@
+/* Study progress: load the shared saver on any page that has answerable questions.
+   Pages that already include progress.js skip this; pages that do not get it from
+   here, so answers, the wrong-question list and the resume point work everywhere. */
+(function () {
+  if (window.__mprogBoot) return;
+  window.__mprogBoot = 1;
+  var tries = 0;
+  function needs() {
+    try {
+      if (window.__mprogLoaded) return false;
+      if (document.querySelector('script[src*="progress.js?v=2"]')) return false;
+      return !!document.querySelector('.opt,.o,.choice,[data-l],[data-c]');
+    } catch (e) { return false; }
+  }
+  function load() {
+    if (!needs()) return;
+    var s = document.createElement('script');
+    s.src = 'progress.js?v=2';
+    s.async = true;
+    (document.head || document.documentElement).appendChild(s);
+  }
+  function tick() {
+    if (window.__mprogLoaded) return;
+    if (needs()) { load(); return; }
+    if (tries++ < 24) setTimeout(tick, 500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick);
+  else tick();
+})();
+
 /* Home button for every page.
    It is always placed inside a real control row (bell row, top bar, tools row) so it
    never sits on top of content. If the page has no such row, it takes a reserved slot
