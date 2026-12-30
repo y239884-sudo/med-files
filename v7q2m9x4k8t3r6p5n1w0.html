@@ -84,8 +84,12 @@ h2{font-size:14.5px;margin:20px 4px 8px;color:var(--acc)}
 
 <script>
 var DATA = "s-7q4m2xk9.json";
-var STALE_MIN = 120;           // بعد ساعتين الرقم يبقى قديم وبنقولها صريحة
-var loadedAt = 0;
+var LIVE = "https://script.google.com/macros/s/AKfycbx37zgNaIYY8jh3OqyIOSNQ9h2TmUXMbMlTlbeDlEq2pMSw6d7EiGUc0_qGAheg_by4/exec";
+var STALE_MIN = 120;
+
+var fileData = null;      // آخر نسخة من ملف السيرفر
+var liveData = null;      // الأرقام المباشرة من GoatCounter
+var liveState = "waiting"; // waiting | ok | failed
 
 function stamp(d){
   var months=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
@@ -109,14 +113,22 @@ function minsSince(iso){
   return Math.max(0, Math.round((Date.now()-t)/60000));
 }
 function put(id,v){ document.getElementById(id).textContent=(v===null||v===undefined||v==="")?"—":v; }
-function show(S){
-  loadedAt = Date.now();
-  put("v-today",S.today); put("v-week",S.week); put("v-total",S.total);
-  var V=S.visitors||{};
-  put("u-today",V.today); put("u-week",V.week); put("u-total",V.total);
 
+function paint(){
+  var views = null, vis = null, when = null, live = false;
+  if (liveData && liveData.views) {
+    views = liveData.views; vis = liveData.visitors || null; when = liveData.server_time; live = true;
+  } else if (fileData) {
+    views = fileData; vis = fileData.visitors || null; when = fileData.updated;
+  }
+  if (!views) return;
+
+  put("v-today", views.today); put("v-week", views.week); put("v-total", views.total);
+  put("u-today", vis ? vis.today : null); put("u-week", vis ? vis.week : null); put("u-total", vis ? vis.total : null);
+
+  // قائمة أكتر المحاضرات بتيجي من ملف السيرفر دايمًا
   var box=document.getElementById("top");
-  var rows=S.top||[];
+  var rows=(fileData && fileData.top) || [];
   if(!rows.length){ box.innerHTML='<div class="empty">لسه مفيش زيارات متسجلة</div>'; }
   else{
     box.innerHTML=rows.map(function(r){
@@ -124,36 +136,42 @@ function show(S){
     }).join("");
   }
 
-  var mins = minsSince(S.updated);
-  document.getElementById("upd").textContent = S.updated ? stamp(new Date(S.updated)) : "مش معروف";
-  document.getElementById("age").textContent = S.updated
-      ? (ageText(mins) + " — الصفحة بتسأل عن الأرقام كل ما تفتحها")
-      : "مش قادر أقرأ وقت آخر تحديث";
+  var mins = minsSince(when);
+  document.getElementById("upd").textContent = when ? stamp(new Date(when)) : "مش معروف";
+  document.getElementById("age").textContent = live
+      ? ("مباشر من GoatCounter — " + ageText(mins))
+      : ("من ملف السيرفر — " + ageText(mins));
 
   var b=document.getElementById("fresh");
   b.hidden=false;
-  if(mins===null){
+  if (live) {
+    b.className="banner ok";
+    b.innerHTML="<b>الأرقام مباشرة.</b> الصفحة سألت GoatCounter دلوقتي، والأرقام دي هي اللي على السيرفر في اللحظة دي.";
+  } else if (liveState === "failed" && fileData) {
+    b.className = (mins!==null && mins>STALE_MIN) ? "banner warn" : "banner ok";
+    b.innerHTML = "<b>الأرقام مش مباشرة.</b> الاتصال بالأرقام المباشرة فشل دلوقتي، فالصفحة بتعرض آخر نسخة محفوظة على السيرفر"
+      + (mins!==null ? (" (آخر تحديث "+ageText(mins)+")") : "") + ".";
+  } else if (mins!==null && mins>STALE_MIN) {
     b.className="banner warn";
-    b.innerHTML="<b>مش عارف الأرقام دي من إمتى.</b> جرّب تعمل تحديث للصفحة.";
-  } else if(mins>STALE_MIN){
-    b.className="banner warn";
-    b.innerHTML="<b>الأرقام دي قديمة.</b> آخر تحديث كان "+ageText(mins)+"، يعني مش لحظة فتحك للصفحة. "
-      +"الموقع بيحدّث الأرقام لوحده على فترات، فلو الرقم واقف استنى شوية أو افتح الصفحة تاني.";
+    b.innerHTML="<b>الأرقام دي قديمة.</b> آخر تحديث كان "+ageText(mins)+"، يعني مش لحظة فتحك للصفحة.";
   } else {
     b.className="banner ok";
-    b.innerHTML="<b>الأرقام محدّثة.</b> آخر تحديث "+ageText(mins)+".";
+    b.innerHTML="<b>بيتم تحديث الأرقام.</b>";
   }
 
-  var vm = minsSince(V.updated);
-  document.getElementById("vnote").textContent = V.updated
-      ? ("أرقام الزوار آخر تحديث لها " + ageText(vm) + " (بتتحدث على فترات أطول من المشاهدات).")
-      : "الأرقام دي خاصة بيك لوحدك.";
+  var vm = vis ? minsSince(vis.updated) : null;
+  var vnote = "الأرقام دي خاصة بيك لوحدك.";
+  if (vis) {
+    vnote = "أرقام الزوار آخر تحديث لها " + ageText(vm) + " (بتتحدث على فترات أطول من المشاهدات).";
+    if (vis.stale && vis.source === "workflow-file") vnote = "أرقام الزوار من آخر نسخة على السيرفر، " + ageText(vm) + ".";
+  }
+  document.getElementById("vnote").textContent = vnote;
 }
-function load(){
-  // ?v= بكسر الكاش: الطلب بيروح للسيرفر كل مرة، مش نسخة محفوظة
-  fetch(DATA+"?v="+Date.now(),{cache:"no-store"})
+
+function loadFile(){
+  return fetch(DATA+"?v="+Date.now(),{cache:"no-store"})
     .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
-    .then(show)
+    .then(function(d){ fileData=d; paint(); })
     .catch(function(){
       var b=document.getElementById("fresh");
       b.hidden=false; b.className="banner warn";
@@ -161,8 +179,23 @@ function load(){
       document.getElementById("top").innerHTML='<div class="empty">مش قادر أجيب الأرقام دلوقتي</div>';
     });
 }
+
+function loadLive(){
+  var ctl = window.AbortController ? new AbortController() : null;
+  var timer = setTimeout(function(){ if(ctl) ctl.abort(); }, 9000);
+  fetch(LIVE+"?t="+Date.now(), ctl ? {cache:"no-store", signal: ctl.signal} : {cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("http "+r.status); return r.json(); })
+    .then(function(d){
+      clearTimeout(timer);
+      if (d && d.ok && d.views) { liveData=d; liveState="ok"; } else { liveState="failed"; }
+      paint();
+    })
+    .catch(function(){ clearTimeout(timer); liveState="failed"; paint(); });
+}
+
+function load(){ loadFile(); loadLive(); }
 load();
-setInterval(load, 60000);
+setInterval(load, 120000);
 document.addEventListener("visibilitychange", function(){ if(!document.hidden) load(); });
 window.addEventListener("focus", load);
 </script>
