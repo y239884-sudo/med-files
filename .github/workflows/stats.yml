@@ -80,8 +80,9 @@ jobs:
                           pass
                       last = "HTTP %s on %s: %s" % (e.code, path, " ".join(body.split()))
                       print(last)
-                      # only 408/425/429/5xx are worth another try; a 4xx is our own bug
-                      if e.code not in (408, 425, 429, 500, 502, 503, 504):
+                      # retry transient trouble only. 404 belongs here because GoatCounter's CDN
+                      # intermittently 404s the same stats URL; 401/403 are real permission problems
+                      if e.code not in (404, 408, 425, 429, 500, 502, 503, 504):
                           raise
                   except Exception as e:
                       last = "%s %s: %r" % (method, path, e)
