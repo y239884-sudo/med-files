@@ -15,6 +15,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -23,12 +24,13 @@ jobs:
           GC_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
         run: |
           python3 - <<'PY'
-          import json, os, csv, gzip, io, time, urllib.request, urllib.parse, datetime
+          import json, os, csv, gzip, io, time, datetime, urllib.request, urllib.error, urllib.parse
           from zoneinfo import ZoneInfo
 
           TZ = ZoneInfo("Africa/Cairo")
           API = "https://yahya-medicosis.goatcounter.com/api/v0"
           TOK = os.environ["GC_TOKEN"]
+          FILE = "s-7q4m2xk9.json"
 
           AR = {
               "/med-files": "الصفحة الرئيسية",
@@ -54,98 +56,150 @@ jobs:
               "/med-files/Memory_Interactive.html": "الذاكرة",
           }
 
-          def req(path, method="GET"):
-              r = urllib.request.Request(API + path, method=method, headers={
-                  "Authorization": "Bearer " + TOK,
-                  "Content-Type": "application/json",
-              }, data=b'{"format":"csv"}' if method == "POST" else None)
-              return urllib.request.urlopen(r, timeout=60)
+
+          def warn(msg):
+              print("::warning::" + " ".join(str(msg).split())[:900])
+
+
+          def call(path, method="GET", attempts=5):
+              """One API call, retried on transient network / server errors."""
+              last = None
+              for i in range(attempts):
+                  try:
+                      req = urllib.request.Request(API + path, method=method, headers={
+                          "Authorization": "Bearer " + TOK,
+                          "Content-Type": "application/json",
+                          "Accept": "*/*",
+                      }, data=b'{"format":"csv"}' if method == "POST" else None)
+                      return urllib.request.urlopen(req, timeout=60)
+                  except urllib.error.HTTPError as e:
+                      body = ""
+                      try:
+                          body = e.read()[:300].decode("utf-8", "replace")
+                      except Exception:
+                          pass
+                      last = "HTTP %s on %s: %s" % (e.code, path, " ".join(body.split()))
+                      print(last)
+                      # only 408/425/429/5xx are worth another try; a 4xx is our own bug
+                      if e.code not in (408, 425, 429, 500, 502, 503, 504):
+                          raise
+                  except Exception as e:
+                      last = "%s %s: %r" % (method, path, e)
+                      print(last)
+                  if i < attempts - 1:
+                      time.sleep(min(30, 3 * (2 ** i)))
+              raise RuntimeError(last or "request failed")
+
 
           def get(path):
-              return json.load(req(path))
+              with call(path) as r:
+                  return json.load(r)
+
 
           def window(a, b):
               return (urllib.parse.quote(a.isoformat()) + "&end=" + urllib.parse.quote(b.isoformat()))
 
-          now = datetime.datetime.now(TZ)
-          today = now.replace(hour=0, minute=0, second=0, microsecond=0)
-          week = today - datetime.timedelta(days=6)
 
-          old = {}
-          try:
-              old = json.load(open("s-7q4m2xk9.json", encoding="utf-8"))
-          except Exception:
-              pass
+          def main():
+              now = datetime.datetime.now(TZ)
+              today = now.replace(hour=0, minute=0, second=0, microsecond=0)
+              week = today - datetime.timedelta(days=6)
 
-          # ---- pageviews, every run ----
-          total = get("/stats/total?start=" + window(datetime.datetime(2026, 12, 12, tzinfo=TZ), now))["total"]
-          day = get("/stats/total?start=" + window(today, now))
-          wk = get("/stats/total?start=" + window(week, now))
-          hits = get("/stats/hits?start=" + window(week, now) + "&limit=50")
-
-          rows = []
-          for h in hits.get("hits", []):
-              path = h["path"]
-              if "?v=" in path:
-                  continue
-              n = sum(s.get("daily", 0) for s in h.get("stats", []))
-              if n <= 0:
-                  continue
-              name = AR.get(path)
-              if not name:
-                  name = path.rsplit("/", 1)[-1].replace("_Interactive.html", "").replace("_", " ")
-              rows.append({"name": name, "count": n})
-          rows.sort(key=lambda r: -r["count"])
-
-          out = {
-              "updated": now.isoformat(timespec="seconds"),
-              "today": sum(s.get("daily", 0) for s in day.get("stats", [])),
-              "week": sum(s.get("daily", 0) for s in wk.get("stats", [])),
-              "total": total,
-              "top": rows[:8],
-          }
-
-          # the public total only ever goes up: never publish a smaller number than the
-          # one already published, even if the analytics API returns a shorter range
-          try:
-              prev_total = int(old.get("total") or 0)
-          except Exception:
-              prev_total = 0
-          try:
-              cur_total = int(out["total"] or 0)
-          except Exception:
-              cur_total = 0
-          out["total"] = max(prev_total, cur_total)
-
-          # ---- visitors, at most once an hour (GoatCounter allows one export per hour) ----
-          prev = old.get("visitors") if isinstance(old.get("visitors"), dict) else None
-          need = True
-          if prev and prev.get("updated"):
+              old = {}
               try:
-                  need = (now - datetime.datetime.fromisoformat(prev["updated"])) > datetime.timedelta(minutes=60)
+                  with open(FILE, encoding="utf-8") as f:
+                      old = json.load(f)
+              except Exception as e:
+                  warn("could not read the previous %s (%r); starting from what the API gives" % (FILE, e))
+
+              out = dict(old) if isinstance(old, dict) else {}
+              fetched = 0
+
+              # ---- pageviews: each number is independent, one failing call keeps the old value ----
+              try:
+                  out["total"] = get("/stats/total?start=" + window(datetime.datetime(2026, 12, 12, tzinfo=TZ), now))["total"]
+                  fetched += 1
+              except Exception as e:
+                  warn("total failed, keeping the previous value: %r" % e)
+
+              try:
+                  out["today"] = sum(s.get("daily", 0) for s in get("/stats/total?start=" + window(today, now)).get("stats", []))
+                  fetched += 1
+              except Exception as e:
+                  warn("today failed, keeping the previous value: %r" % e)
+
+              try:
+                  out["week"] = sum(s.get("daily", 0) for s in get("/stats/total?start=" + window(week, now)).get("stats", []))
+                  fetched += 1
+              except Exception as e:
+                  warn("week failed, keeping the previous value: %r" % e)
+
+              try:
+                  hits = get("/stats/hits?start=" + window(week, now) + "&limit=50")
+                  rows = []
+                  for h in hits.get("hits", []):
+                      path = h["path"]
+                      if "?v=" in path:
+                          continue
+                      n = sum(s.get("daily", 0) for s in h.get("stats", []))
+                      if n <= 0:
+                          continue
+                      name = AR.get(path)
+                      if not name:
+                          name = path.rsplit("/", 1)[-1].replace("_Interactive.html", "").replace("_", " ")
+                      rows.append({"name": name, "count": n})
+                  rows.sort(key=lambda r: -r["count"])
+                  out["top"] = rows[:8]
+                  fetched += 1
+              except Exception as e:
+                  warn("top pages failed, keeping the previous list: %r" % e)
+
+              if not fetched:
+                  # nothing came back at all: leave the file exactly as it is, so no number is lost
+                  warn("the analytics API answered nothing this run; %s left untouched" % FILE)
+                  return
+
+              # the public total only ever goes up: never publish a smaller number than the
+              # one already published, even if the analytics API returns a shorter range
+              try:
+                  out["total"] = max(int(old.get("total") or 0), int(out.get("total") or 0))
               except Exception:
-                  need = True
+                  pass
 
-          vis = None
-          if need:
-              try:
-                  eid = json.load(req("/export", "POST"))["id"]
-                  for _ in range(20):
-                      st = json.load(req("/export/%s" % eid))
-                      if st.get("finished_at"):
-                          break
-                      time.sleep(2)
-                  raw = req("/export/%s/download" % eid).read()
+              # ---- visitors: at most once an hour (GoatCounter allows one export per hour) ----
+              prev = old.get("visitors") if isinstance(old.get("visitors"), dict) else None
+              need = True
+              if prev and prev.get("updated"):
                   try:
-                      raw = gzip.decompress(raw)
+                      need = (now - datetime.datetime.fromisoformat(prev["updated"])) > datetime.timedelta(minutes=60)
                   except Exception:
-                      pass
-                  rdr = csv.DictReader(io.StringIO(raw.decode("utf-8", "replace")))
-                  cols = {(c or "").strip().lower().replace(" ", "-"): c for c in (rdr.fieldnames or [])}
-                  sc = cols.get("session")
-                  tc = cols.get("date") or cols.get("created-at") or cols.get("created_at") or cols.get("time") or cols.get("created")
-                  bc = cols.get("bot")
-                  if sc and tc:
+                      need = True
+
+              vis = None
+              if need:
+                  try:
+                      eid = json.load(call("/export", "POST"))["id"]
+                      done = False
+                      for _ in range(20):
+                          st = json.load(call("/export/%s" % eid))
+                          if st.get("finished_at"):
+                              done = True
+                              break
+                          time.sleep(2)
+                      if not done:
+                          raise RuntimeError("export %s did not finish in time" % eid)
+                      raw = call("/export/%s/download" % eid).read()
+                      try:
+                          raw = gzip.decompress(raw)
+                      except Exception:
+                          pass
+                      rdr = csv.DictReader(io.StringIO(raw.decode("utf-8", "replace")))
+                      cols = {(c or "").strip().lower().replace(" ", "-"): c for c in (rdr.fieldnames or [])}
+                      sc = cols.get("session")
+                      tc = cols.get("date") or cols.get("created-at") or cols.get("created_at") or cols.get("time") or cols.get("created")
+                      bc = cols.get("bot")
+                      if not (sc and tc):
+                          raise RuntimeError("export columns not recognised: %s" % (rdr.fieldnames,))
                       t_set, w_set, a_set = set(), set(), set()
                       for row in rdr:
                           if bc and (row.get(bc) or "0").strip() not in ("0", ""):
@@ -169,54 +223,99 @@ jobs:
                       vis = {"today": len(t_set), "week": len(w_set), "total": len(a_set),
                              "updated": now.isoformat(timespec="seconds")}
                       print("visitors from export:", vis)
-                  else:
-                      print("export columns not recognised:", rdr.fieldnames)
-              except Exception as e:
-                  print("export failed (rate limit or error):", e)
+                  except Exception as e:
+                      # rate limit or any other export trouble: keep the last good visitors block
+                      warn("visitors export skipped, keeping the previous numbers: %r" % e)
 
-          if vis:
-              if prev:
-                  for k in ("today", "week", "total"):
-                      try:
-                          vis[k] = max(int(vis.get(k) or 0), int(prev.get(k) or 0))
-                      except Exception:
-                          pass
-              out["visitors"] = vis
-          elif prev:
-              out["visitors"] = prev
+              def prev_date(block):
+                  try:
+                      return datetime.datetime.fromisoformat(block.get("updated", "")).astimezone(TZ).date()
+                  except Exception:
+                      return None
 
-          # one small daily record for reporting the change since the last check
-          hist = old.get("history") if isinstance(old.get("history"), list) else []
-          hist = [h for h in hist if isinstance(h, dict) and h.get("date") != now.date().isoformat()]
-          entry = {"date": now.date().isoformat(), "total": out["total"]}
-          if isinstance(out.get("visitors"), dict):
-              entry["visitors"] = out["visitors"].get("total", 0)
-          hist.append(entry)
-          hist.sort(key=lambda h: str(h.get("date")))
-          out["history"] = hist[-180:]
+              if vis:
+                  if prev:
+                      # visitors only ever grow inside a day/week/all-time window; keep the bigger
+                      # number so a short or late export never makes the published figure drop
+                      for k in ("week", "total"):
+                          try:
+                              vis[k] = max(int(vis.get(k) or 0), int(prev.get(k) or 0))
+                          except Exception:
+                              pass
+                      if prev_date(prev) == now.date():
+                          try:
+                              vis["today"] = max(int(vis.get("today") or 0), int(prev.get("today") or 0))
+                          except Exception:
+                              pass
+                  out["visitors"] = vis
+              elif prev:
+                  # export skipped or failed: keep the last good block, but yesterday's "today"
+                  # is not today's number, so blank it instead of showing a stale one
+                  pv = dict(prev)
+                  if prev_date(prev) != now.date():
+                      pv["today"] = None
+                  out["visitors"] = pv
 
-          same = all(old.get(k) == out.get(k) for k in ("today", "week", "total", "top", "visitors", "history"))
-          if same and old.get("updated"):
-              try:
-                  if (now - datetime.datetime.fromisoformat(old["updated"])) < datetime.timedelta(minutes=55):
-                      out["updated"] = old["updated"]
-              except Exception:
-                  pass
+              # one small daily record for reporting the change since the last check
+              hist = old.get("history") if isinstance(old.get("history"), list) else []
+              hist = [h for h in hist if isinstance(h, dict) and h.get("date") != now.date().isoformat()]
+              entry = {"date": now.date().isoformat(), "total": out.get("total", 0)}
+              if isinstance(out.get("visitors"), dict):
+                  entry["visitors"] = out["visitors"].get("total", 0)
+              hist.append(entry)
+              hist.sort(key=lambda h: str(h.get("date")))
+              out["history"] = hist[-180:]
 
-          with open("s-7q4m2xk9.json", "w", encoding="utf-8") as f:
-              json.dump(out, f, ensure_ascii=False, indent=1)
-              f.write("\n")
-          print(json.dumps(out, ensure_ascii=False))
+              # keep the timestamp from moving when nothing actually changed (no commit churn)
+              keys = ("today", "week", "total", "top", "visitors", "history")
+              same = all(old.get(k) == out.get(k) for k in keys)
+              if same and old.get("updated"):
+                  try:
+                      if (now - datetime.datetime.fromisoformat(old["updated"])) < datetime.timedelta(minutes=55):
+                          out["updated"] = old["updated"]
+                      else:
+                          out["updated"] = now.isoformat(timespec="seconds")
+                  except Exception:
+                      out["updated"] = now.isoformat(timespec="seconds")
+              else:
+                  out["updated"] = now.isoformat(timespec="seconds")
+
+              # keep the field order stable so the diff stays readable
+              ordered = {k: out[k] for k in ("updated", "today", "week", "total", "top", "visitors", "history") if k in out}
+              for k in out:
+                  if k not in ordered:
+                      ordered[k] = out[k]
+
+              with open(FILE, "w", encoding="utf-8") as f:
+                  json.dump(ordered, f, ensure_ascii=False, indent=1)
+                  f.write("\n")
+              print(json.dumps(ordered, ensure_ascii=False))
+
+
+          try:
+              main()
+          except Exception as e:
+              # never fail the job: a failed run loses the commit step and freezes the numbers
+              warn("stats refresh hit an unexpected error and left the file untouched: %r" % e)
           PY
 
       - name: Commit
+        if: always()
         run: |
           git config user.name "medicosis-stats"
           git config user.email "actions@users.noreply.github.com"
           git add s-7q4m2xk9.json
           if git diff --cached --quiet; then
             echo "s-7q4m2xk9.json unchanged, nothing to commit"
-          else
-            git commit -m "stats: refresh"
-            git push
+            exit 0
           fi
+          git commit -m "stats: refresh"
+          for i in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            sleep 3
+            git pull --rebase --autostash origin main || true
+          done
+          echo "::warning::could not push the refreshed stats file"
+          exit 0
