@@ -111,7 +111,17 @@
       '#mres-btns button{flex:1;border-radius:10px;padding:11px 8px;font:600 14px/1 inherit;cursor:pointer}' +
       '#mres-again{background:#39471a;color:#fffdf8;border:1px solid #39471a}' +
       '#mres-close{background:#fffdf8;color:#6b5c46;border:1px solid #e6dcc8}' +
-      '@media(max-width:480px){#mres-card{padding:16px 14px 12px}#mres-score{font-size:34px}}';
+      '#mres-rev{margin-top:12px;border-top:1px solid #f0e8d6;padding-top:4px}' +
+      '.mres-rh{font-size:13px;font-weight:700;color:#39471a;margin:10px 0 6px}' +
+      '.mres-rl{margin:0;list-style:none;padding:0 10px 0 10px;font-size:12.5px;color:#2c2519;max-height:32vh;overflow-y:auto;overflow-x:hidden;' +
+      'border:1px solid #f0e8d6;border-radius:10px;background:#fdfaf3;padding:8px 12px 8px 8px}' +
+      '.mres-rl li{margin:0 0 8px;line-height:1.5;overflow-wrap:anywhere}' +
+      '.mres-q{display:block;color:#2c2519;direction:ltr;text-align:left;unicode-bidi:plaintext;overflow-wrap:anywhere}' +
+      '.mres-a{display:flex;gap:6px;align-items:baseline;color:#2e6f4a;font-weight:600;font-size:12px}' +
+      '.mres-a b{flex:0 0 auto}' +
+      '.mres-a span{direction:ltr;text-align:left;unicode-bidi:plaintext;flex:1 1 auto;overflow-wrap:anywhere}' +
+      '.mres-more{font-size:12px;color:#6b5c46;margin-top:6px}' +
+      '@media(max-width:480px){#mres-card{padding:16px 14px 12px}#mres-score{font-size:34px}.mres-rl{max-height:26vh}}';
     document.head.appendChild(css);
 
     var chip = document.createElement('button');
@@ -120,6 +130,38 @@
     chip.textContent = 'نتيجتي';
     chip.addEventListener('click', open);
     window.__mresChip = chip;
+  }
+
+  /* the result opens by itself once the last unanswered question is answered */
+  var AUTO = 'medfiles_auto:' + location.pathname;
+  var autoDone = false;
+  try { autoDone = localStorage.getItem(AUTO) === '1'; } catch (e) {}
+  var lastAnswered = null, timerFired = false;
+
+  function setAuto(v) {
+    autoDone = v;
+    try { if (v) { localStorage.setItem(AUTO, '1'); } else { localStorage.removeItem(AUTO); } } catch (e) {}
+  }
+
+  function checkDone() {
+    var tm = document.getElementById('tm-done');
+    if (tm && tm.classList && tm.classList.contains('show') && !timerFired) {
+      timerFired = true; setAuto(true); open(); return;
+    }
+    var s = score(), total = Math.max(s.total, pageTotal());
+    if (!total) { return; }
+    if (s.answered < total) {
+      if (autoDone) { setAuto(false); }
+      lastAnswered = s.answered;
+      return;
+    }
+    if (lastAnswered === null) {            /* opened with the attempt already finished */
+      lastAnswered = s.answered;
+      if (!autoDone) { setAuto(true); }
+      return;
+    }
+    if (autoDone) { return; }
+    if (s.answered > lastAnswered) { setAuto(true); open(); }
   }
 
   /* pages that build their questions with JS get the chip as soon as they exist */
@@ -131,9 +173,49 @@
       var has = groups().length > 0;
       if (has && !chip.parentNode) { document.body.appendChild(chip); }
       if (!has && chip.parentNode) { chip.parentNode.removeChild(chip); }
+      if (has) { try { checkDone(); } catch (e) {} }
       tries++;
-      if (tries < 60) { setTimeout(tick, 800); }
+      setTimeout(tick, tries < 60 ? 800 : 1500);
     })();
+  }
+
+  function esc(x) {
+    return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function qText(g) {
+    var kids = g.querySelectorAll(OPT), opts = [], i, t;
+    for (i = 0; i < kids.length; i++) {
+      t = (kids[i].textContent || '').replace(/\s+/g, ' ').trim();
+      if (t) { opts.push(t); }
+    }
+    var stem = (g.textContent || '').replace(/\s+/g, ' ').trim();
+    for (i = 0; i < opts.length; i++) { stem = stem.split(opts[i]).join(' '); }
+    stem = stem.replace(/\s+/g, ' ').trim();
+    if (stem.length < 8) {
+      var p = g.previousElementSibling;
+      if (p) {
+        var head = (p.textContent || '').replace(/\s+/g, ' ').trim();
+        if (!/^chapter\b/i.test(head)) { stem = head; }
+      }
+    }
+    if (!stem) { stem = opts.join(' \u00b7 '); }
+    stem = stem.replace(/\s*\d+\.\s*$/, '').trim();
+    return stem.length > 170 ? stem.slice(0, 169).replace(/[\s,;:.-]+$/, '') + '\u2026' : stem;
+  }
+
+  /* what he got wrong, and what he left blank */
+  function review() {
+    var gs = groups(), bad = [], left = [];
+    for (var i = 0; i < gs.length; i++) {
+      var kids = gs[i].querySelectorAll(OPT), okEl = null, no = false;
+      for (var j = 0; j < kids.length; j++) {
+        if (!okEl && has(kids[j], CORRECT)) { okEl = kids[j]; }
+        if (has(kids[j], WRONG)) { no = true; }
+      }
+      if (no) { bad.push({ q: qText(gs[i]), a: okEl ? (okEl.textContent || '').replace(/\s+/g, ' ').trim() : '' }); }
+      else if (!okEl) { left.push({ q: qText(gs[i]) }); }
+    }
+    return { bad: bad, left: left };
   }
 
   var ov = null;
@@ -162,6 +244,24 @@
       ? '<div id="mres-last">آخر نتيجة: <b>' + prev.s + ' / ' + prev.t + '</b> (' + prev.p + '٪) يوم ' + fmt(prev.ts) + delta + '</div>'
       : '<div id="mres-last">دي أول نتيجة ليك على الصفحة دي، وهنحفظها ونقارنها باللي بعدها.</div>';
 
+    var rv = review(), CAP = 60, revHtml = '';
+    if (rv.bad.length) {
+      revHtml += '<div id="mres-rev"><div class="mres-rh">اللي غلطت فيه (' + rv.bad.length + ')</div><ol class="mres-rl">' +
+        rv.bad.slice(0, CAP).map(function (x) {
+          return '<li><span class="mres-q">' + esc(x.q) + '</span>' +
+                 (x.a ? '<span class="mres-a"><b>الصح:</b><span>' + esc(x.a) + '</span></span>' : '') + '</li>';
+        }).join('') + '</ol>' +
+        (rv.bad.length > CAP ? '<div class="mres-more">و' + (rv.bad.length - CAP) + ' كمان في صفحة الأسئلة نفسها.</div>' : '') +
+        '</div>';
+    }
+    if (rv.left.length) {
+      revHtml += '<div class="mres-rh">لسه مجاوبتهاش (' + rv.left.length + ')</div><ol class="mres-rl">' +
+        rv.left.slice(0, CAP).map(function (x) {
+          return '<li><span class="mres-q">' + esc(x.q) + '</span></li>';
+        }).join('') + '</ol>' +
+        (rv.left.length > CAP ? '<div class="mres-more">و' + (rv.left.length - CAP) + ' كمان في صفحة الأسئلة نفسها.</div>' : '');
+    }
+
     ov.innerHTML =
       '<div id="mres-card">' +
       '<h3>نتيجتك في الصفحة دي</h3>' +
@@ -174,6 +274,7 @@
       lastHtml +
       '<div id="mres-btns"><button id="mres-again" type="button">احسب تاني</button>' +
       '<button id="mres-close" type="button">إغلاق</button></div>' +
+      revHtml +
       '</div>';
     document.body.appendChild(ov);
     ov.addEventListener('click', function (e) { if (e.target === ov) { close(); } });
@@ -192,13 +293,18 @@
     ov = null;
   }
 
-  /* the page's own "Show result" trigger is replaced by the one screen */
-  function hideOld() {
+  /* the page's own "Show result" / submit button opens the one screen instead */
+  function hookOld() {
     var btns = document.querySelectorAll('button,a');
     for (var i = 0; i < btns.length; i++) {
-      var t = (btns[i].textContent || '').trim();
-      if (/^(show result|عرض النتيجة|اعرض النتيجة|النتيجة)$/i.test(t) && btns[i].id !== 'mres-chip') {
-        btns[i].style.display = 'none';
+      var b = btns[i];
+      if (b.id === 'mres-chip' || b.__mresHooked) { continue; }
+      var t = (b.textContent || '').trim();
+      if (/^(show result|عرض النتيجة|اعرض النتيجة|النتيجة|إنهاء|انهاء الامتحان)$/i.test(t)) {
+        b.__mresHooked = true;
+        b.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation(); setAuto(true); open();
+        }, true);
       }
     }
   }
@@ -207,9 +313,10 @@
     if (!document.body) { return setTimeout(boot, 50); }
     build();
     watch();
-    setTimeout(hideOld, 300);
-    setTimeout(hideOld, 1500);
-    setTimeout(hideOld, 4000);
+    setTimeout(hookOld, 300);
+    setTimeout(hookOld, 1500);
+    setTimeout(hookOld, 4000);
+    setTimeout(hookOld, 9000);
   }
 
   if (document.readyState === 'loading') {
