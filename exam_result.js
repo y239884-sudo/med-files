@@ -74,7 +74,7 @@
 
   function fmt(ts) {
     try {
-      return new Date(ts).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' });
+      return new Date(ts).toLocaleDateString('ar-EG-u-nu-latn', { day: 'numeric', month: 'long' });
     } catch (e) { return ''; }
   }
 
@@ -138,6 +138,7 @@
 
   var ov = null;
   function open() {
+    if (ov && ov.parentNode) { ov.parentNode.removeChild(ov); ov = null; }
     var s = score(), c = counters();
     var total = Math.max(s.total, pageTotal(), c.tot || 0);
     if (!s.answered && c.ans) {
