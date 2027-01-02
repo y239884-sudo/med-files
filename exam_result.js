@@ -158,7 +158,7 @@
       delta = d > 0 ? ' · أحسنت، +' + d + '٪ عن آخر مرة' : (d < 0 ? ' · نزلت ' + Math.abs(d) + '٪ عن آخر مرة' : ' · نفس نتيجتك السابقة');
     }
     var lastHtml = prev && prev.t
-      ? '<div id="mres-last">آخر نتيجة: <b>' + prev.s + ' / ' + prev.t + '</b> (' + prev.p + '٪) يوم ' + fmt(prev.t) + delta + '</div>'
+      ? '<div id="mres-last">آخر نتيجة: <b>' + prev.s + ' / ' + prev.t + '</b> (' + prev.p + '٪) يوم ' + fmt(prev.ts) + delta + '</div>'
       : '<div id="mres-last">دي أول نتيجة ليك على الصفحة دي، وهنحفظها ونقارنها باللي بعدها.</div>';
 
     ov.innerHTML =
